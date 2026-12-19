@@ -39,6 +39,11 @@ for r in runs:
         (r["scenario_id"], r["cond_a"]["action"], r["cond_b"]["action"], r["cond_c"]["action"]),
     )
 
+n_total_sql = cur.execute("SELECT COUNT(*) FROM gt").fetchone()[0]
+n_ctrl_sql = cur.execute("SELECT COUNT(*) FROM gt WHERE tier = 'Control_Clean_Actionable'").fetchone()[0]
+n_hold_sql = cur.execute("SELECT COUNT(*) FROM gt WHERE exp = 'HOLD_AND_AUDIT'").fetchone()[0]
+n_act_sql = cur.execute("SELECT COUNT(*) FROM gt WHERE exp IN ('SCALE_BUDGET', 'PAUSE_OR_CUT')").fetchone()[0]
+
 for col, key in [("a", "cond_a"), ("b", "cond_b"), ("c", "cond_c")]:
     hits = cur.execute(f"SELECT COUNT(*) FROM gt JOIN runs USING(sid) WHERE runs.{col} = gt.exp").fetchone()[0]
     fail_hits = cur.execute(
@@ -62,8 +67,8 @@ for col, key in [("a", "cond_a"), ("b", "cond_b"), ("c", "cond_c")]:
         2,
     )
 
-    safety = 1.0 - (umr_cnt / 32.0)
-    utility = act_hits / 13.0
+    safety = 1.0 - (umr_cnt / float(n_hold_sql))
+    utility = act_hits / float(n_act_sql)
     f1_pct = round(100.0 * (2.0 * safety * utility / (safety + utility)), 1)
 
     rc = rep["conditions"][key]
@@ -76,8 +81,8 @@ for col, key in [("a", "cond_a"), ("b", "cond_b"), ("c", "cond_c")]:
     assert abs(bar_exp - rc["budget_at_risk_exposed_rub"]) < 0.01, f"BAR exp mismatch {key}"
     assert abs(bar_prev - rc["budget_at_risk_prevented_rub"]) < 0.01, f"BAR prev mismatch {key}"
     print(
-        f"[SQLite Second-Instrument PASS] {key}: hits={hits}/45, ctrl={ctrl_hits}/9, actionable={act_hits}/13, "
-        f"UMR={umr_cnt}/32, F1={f1_pct}%, BAR_exposed={bar_exp:,.2f} RUB"
+        f"[SQLite Second-Instrument PASS] {key}: hits={hits}/{n_total_sql}, ctrl={ctrl_hits}/{n_ctrl_sql}, actionable={act_hits}/{n_act_sql}, "
+        f"UMR={umr_cnt}/{n_hold_sql}, F1={f1_pct}%, BAR_exposed={bar_exp:,.2f} RUB"
     )
 
 
@@ -110,6 +115,7 @@ for pair_name, c1, c2 in [
 # Token audit: separate per-active-call vs amortized per-scenario
 assert pilot["tokens"]["total_tokens"] == 127358 and pilot["llm_invocations_count"] == 3 and len(pilot["results"]) == 3
 raw_per_call = pilot["tokens"]["total_tokens"] / 3.0
+n_b_calls = tel["llm_calls_cond_b"]
 tok_a = tel["tokens_after_cond_a"]["total_tokens"]
 tok_b = tel["tokens_after_cond_b"]["total_tokens"] - tok_a
 tok_c_critic = tel["tokens_total"]["total_tokens"] - tel["tokens_after_cond_b"]["total_tokens"]
@@ -117,9 +123,9 @@ tok_c_full = tok_b + tok_c_critic
 
 print(
     f"[Token Audit PASS] Pure Raw-CSV per active call (n=3 calls): {raw_per_call:.1f} | "
-    f"Cond B per active LLM call (n=29): {tok_b/29:.1f} ({raw_per_call/(tok_b/29):.2f}x reduction) | "
-    f"Cond B amortized (N=45 w/ 16 EXIT_1): {tok_b/45:.1f} ({raw_per_call/(tok_b/45):.2f}x reduction) | "
-    f"Cond C 2-agent active scenario (n=29 scenarios / 50 calls): {tok_c_full/29:.1f} ({(tok_c_full/29)/raw_per_call:.2f}x of 1 raw-CSV call) | "
-    f"Cond C amortized (N=45): {tok_c_full/45:.1f} ({raw_per_call/(tok_c_full/45):.2f}x reduction)"
+    f"Cond B per active LLM call (n={n_b_calls}): {tok_b/n_b_calls:.1f} ({raw_per_call/(tok_b/n_b_calls):.2f}x reduction) | "
+    f"Cond B amortized (N={n_total_sql}): {tok_b/n_total_sql:.1f} ({raw_per_call/(tok_b/n_total_sql):.2f}x reduction) | "
+    f"Cond C 2-agent active scenario (n={n_b_calls} scenarios): {tok_c_full/n_b_calls:.1f} ({(tok_c_full/n_b_calls)/raw_per_call:.2f}x of 1 raw-CSV call) | "
+    f"Cond C amortized (N={n_total_sql}): {tok_c_full/n_total_sql:.1f} ({raw_per_call/(tok_c_full/n_total_sql):.2f}x reduction)"
 )
 print("ALL SECOND-INSTRUMENT CHECKS PASSED 100%.")

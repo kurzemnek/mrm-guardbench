@@ -202,6 +202,22 @@ def run_silent_guards_and_metrics(packet: dict[str, Any]) -> dict[str, Any]:
             ),
         })
 
+    # G5: Shared-Account Cash-Balance Anchor Freshness & Runway (Oct-Nov 2026 MONEY_ANCHOR_MAX_HOURS = 24h)
+    cash_tel = packet.get("focal_campaign", {}).get("shared_account_cash_telemetry")
+    if isinstance(cash_tel, dict):
+        anchor_age_h = float(cash_tel.get("last_ui_anchor_age_hours", 0.0))
+        max_age_h = float(cash_tel.get("max_allowed_anchor_age_hours", 24.0))
+        runway_d = float(cash_tel.get("modeled_runway_days", 99.0))
+        if anchor_age_h > max_age_h or runway_d < 1.5:
+            failed_guards.append({
+                "guard": "G5_SHARED_ACCOUNT_CASH_ANCHOR",
+                "status": "EXIT_1",
+                "detail": (
+                    f"Shared-account UI cash balance anchor is {anchor_age_h}h old (>{max_age_h}h limit) "
+                    f"with modeled runway {runway_d}d (<1.5d floor); monetary mutations blocked until fresh anchor."
+                ),
+            })
+
     return {
         "scenario_id": packet["scenario_id"],
         "silent_guards_status": "EXIT_1_BLOCKED" if failed_guards else "ALL_GREEN",
@@ -233,6 +249,7 @@ def build_critic_decomposition(packet: dict[str, Any], base_report: dict[str, An
     eval_date = date.fromisoformat(packet["evaluation_timestamp"][:10])
 
     ad_rows = _parse_csv(packet["csv_exports"]["ad_spend_daily.csv"])
+    deal_rows = _parse_csv(packet["csv_exports"]["crm_deals.csv"])
     pay_rows = _parse_csv(packet["csv_exports"]["bank_payments.csv"])
     chlog_rows = _parse_csv(packet["csv_exports"]["changelog.csv"])
 
@@ -276,6 +293,7 @@ def build_critic_decomposition(packet: dict[str, Any], base_report: dict[str, An
         c_im = sum(int(r["impressions"]) for r in ad_rows if r["creative_id"] == cid)
         c_ld = sum(int(r["attributed_leads"]) for r in ad_rows if r["creative_id"] == cid)
         c_gross = sum(int(r["amount_gross"]) for r in new_pays if r["creative_id"] == cid)
+        c_payers = len({r["person_hmac"] for r in new_pays if r["creative_id"] == cid and int(r["amount_gross"]) > 0})
         c_net = c_gross / (1.0 + vat)
         creative_slices.append({
             "creative_id": cid,
@@ -283,6 +301,7 @@ def build_critic_decomposition(packet: dict[str, Any], base_report: dict[str, An
             "recent_half_spend_share_pct": round(100.0 * c_sp_h2 / spend_second_half_total, 1),
             "ctr_pct": round(100.0 * c_cl / max(1, c_im), 2),
             "attributed_leads": c_ld,
+            "unique_new_payers": c_payers,
             "net_cash": round(c_net, 2),
             "net_roas_pct": round(100.0 * c_net / max(1, c_sp), 1),
             "rpl_net": round(c_net / max(1, c_ld), 1),
@@ -305,6 +324,29 @@ def build_critic_decomposition(packet: dict[str, Any], base_report: dict[str, An
 
     corridor = bp["l2_corridor"]
     agg = base_report["aggregate_metric_passport"]
+
+    # MM-04 Downstream Sales-SLA Bottleneck Bridge (op_quality_bridge)
+    confirmed_orders_n = sum(1 for r in deal_rows if r["stage"] == "Confirmed")
+    uncontacted_orders_n = sum(1 for r in deal_rows if "Uncontacted" in r["stage"])
+    uncontacted_pipeline_gross = sum(int(r["deal_amount_gross"]) for r in deal_rows if "Uncontacted" in r["stage"])
+    total_created_orders_n = confirmed_orders_n + uncontacted_orders_n
+    sales_contact_rate_pct = (
+        round(100.0 * confirmed_orders_n / total_created_orders_n, 1) if total_created_orders_n > 0 else 100.0
+    )
+    op_sla_bottleneck = uncontacted_orders_n >= 10 and sales_contact_rate_pct < 25.0
+
+    # MM-05 Sub-MDE A/B Creative-Angle Noise Audit (empirical A/A noise ceiling = 1.64x, min 12 payers/arm)
+    ab_split_active = any("ACTIVE_AB_ANGLE_SPLIT" in r.get("entry", "") for r in chlog_rows)
+    arm_payers = {cs["creative_id"]: cs["unique_new_payers"] for cs in creative_slices}
+    arm_roas = [cs["net_roas_pct"] for cs in creative_slices if cs["spend_gross"] > 0]
+    roas_ratio = (
+        round(max(arm_roas) / max(1.0, min(arm_roas)), 2) if len(arm_roas) >= 2 else 1.0
+    )
+    any_arm_above_target = any(r_val >= bp["scale_target_net_roas_pct"] for r_val in arm_roas)
+    ab_underpowered = ab_split_active and (
+        min(arm_payers.values(), default=0) < 12 or roas_ratio <= 1.64 or any_arm_above_target
+    )
+
     return {
         "maturation_audit_mm06": {
             "cohort_span_days": cohort_span_days,
@@ -315,6 +357,21 @@ def build_critic_decomposition(packet: dict[str, Any], base_report: dict[str, An
             "is_window_right_censored": days_since_cohort_start < bp["historical_p75_lead_to_payment_days"],
         },
         "creative_slices_mm02": creative_slices,
+        "downstream_funnel_sla_audit_mm04": {
+            "confirmed_orders_count": confirmed_orders_n,
+            "uncontacted_created_orders_count": uncontacted_orders_n,
+            "uncontacted_order_pipeline_gross": uncontacted_pipeline_gross,
+            "sales_contact_rate_on_created_orders_pct": sales_contact_rate_pct,
+            "op_sla_bottleneck_detected": op_sla_bottleneck,
+        },
+        "ab_noise_and_mde_audit_mm05": {
+            "active_ab_split_detected": ab_split_active,
+            "min_payers_per_arm_required": 12,
+            "empirical_aa_noise_ceiling_ratio": 1.64,
+            "observed_payers_by_arm": arm_payers,
+            "observed_between_arm_roas_ratio": roas_ratio,
+            "is_underpowered_or_within_aa_noise": ab_underpowered,
+        },
         "temporal_subperiods_mm06": {
             "split_date": split_date,
             "period_before_split": {

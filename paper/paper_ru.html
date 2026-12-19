@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
-<title>Тихие поломки данных и контур сдерживания рекламных ИИ-агентов — MRM-GuardBench v1.0</title>
+<title>Тихие поломки данных и контур сдерживания рекламных ИИ-агентов — MRM-GuardBench v1.1</title>
 <style>
 @page {
   size: A4;
@@ -208,87 +208,83 @@ code {
 </head>
 <body>
 <div class="preprint-banner">
-  <span>НАУЧНО-ПРИКЛАДНОЙ ПРЕПРИНТ И ОТКРЫТЫЙ БЕНЧМАРК · MRM-GUARDBENCH v1.0</span>
-  <span>19 ДЕКАБРЯ 2026 · KURZEMNEK.RU/METHOD · KURZEMNEK.GITHUB.IO</span>
+  <span>НАУЧНО-ПРИКЛАДНОЙ ПРЕПРИНТ И ОТКРЫТЫЙ БЕНЧМАРК · MRM-GUARDBENCH v1.1 (N = 60)</span>
+  <span>19 ДЕКАБРЯ 2026 · CERN ZENODO CONCEPT DOI: 10.5281/ZENODO.25429504 · KURZEMNEK.RU/METHOD</span>
 </div>
 
-<h1>Тихие поломки данных и контур сдерживания автономных рекламных ИИ-агентов: полевое исследование и аблиационный бенчмарк MRM-GuardBench</h1>
+<h1>Тихие поломки данных и контур сдерживания автономных рекламных ИИ-агентов: 7-месячное продольное исследование и аблиационный бенчмарк MRM-GuardBench v1.1</h1>
 
 <div class="authors">
   <strong>Валерий Курземнек (Valery Kurzemnek)</strong><br/>
   <div class="affil">
     Директор по маркетингу (CMO), онлайн-университет «Зерокодер» · Автор стандарта «Машиночитаемый маркетинг» (MRM v2.0)<br/>
-    Канон метода: <a href="https://kurzemnek.ru/method">https://kurzemnek.ru/method</a> · Верификация: <a href="https://kurzemnek.ru/proof">https://kurzemnek.ru/proof</a> · Open-Source зеркало: <a href="https://kurzemnek.github.io">https://kurzemnek.github.io</a>
+    Архив CERN Zenodo: <a href="https://doi.org/10.5281/zenodo.25429504">doi.org/10.5281/zenodo.25429504</a> · Канон: <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a> · Хроника кейса: <a href="https://kurzemnek.ru/cases/goliath">kurzemnek.ru/cases/goliath</a> · Верификация: <a href="https://kurzemnek.ru/proof">kurzemnek.ru/proof</a>
   </div>
 </div>
 
 <div class="abstract-box">
   <strong class="abs-title">Аннотация</strong>
-  Свежие академические бенчмарки маркетинговых ИИ-агентов — <em>CMO-Bench</em> (Zou et al., декабрь 2026, <code>arXiv:2612.22656</code>) и <em>AD-Bench</em> (Hu et al., февраль 2026, <code>arXiv:2602.14257</code>) — зафиксировали разрыв между генерацией отчётов и коммерческими решениями по бюджету. Однако существующие тесты проверяют модели на чистых стационарных таблицах, игнорируя главную причину потерь в живом перформанс-маркетинге — <strong>тихие поломки телеметрии и расхождения реестров</strong> между рекламными платформами, веб-аналитикой, статусами CRM и фактической кассой. Опираясь на 5-месячную промышленную эксплуатацию автономного контура платного трафика (<em>Голиаф</em> и аналитический контур <em>Соломон</em> в «Зерокодере», окно <code>2026-05-01 – 2026-09-28</code>, верифицированный расход 2 764 568,42 ₽ с НДС), мы формализуем кросс-платформенный стандарт <strong>«Машиночитаемый маркетинг» (MRM v2.0)</strong> и выпускаем воспроизводимый стенд <strong>MRM-GuardBench v1.0</strong> (<code>N = 45</code> многотабличных сценариев в 4 индустриях: 9 классов поломок и 2 контрольные группы чистых решений; единица KPI — <code>Net Cash ROAS (%)</code> по уникальным новым покупателям <code>new_people</code> за вычетом НДС и возвратов). В слепом эксперименте на модели <em>Google Gemini Frontier High-Reasoning Model (режим повышенной глубины рассуждений Carbon High)</em> (<code>results/run_telemetry.json</code>) стандартный агент по дашборду рекламы и CRM (<em>Контур A</em>) показывает точность всего <strong>64.4%</strong> (95% ДИ Уилсона [49.8%, 76.8%]), страдая одновременно от ложных отключений прибыльных кампаний при сбоях синхронизации (21.9% опасных мутаций) и паралича масштабирования на чистых прибыльных связках (44.4% полноты на контроле, 30.8% по всем <code>n = 13</code> активным кейсам; F1 = 44.2%). Подключение детерминированных скриптов канона денег и тихих сторожей (<em>Контур B: MRM-Lite</em>, исполнение за 0.25 мс/пакет) поднимает точность до <strong>82.2%</strong> и полноту на контроле до <strong>100.0%</strong> при снижении расхода токенов на живой вызов LLM в <strong>1.57 раза</strong> относительно подачи сырых CSV (и в <strong>2.44 раза</strong> в среднем на сценарий при допущении стенда о 35,6% досрочных отсечек <code>EXIT_1</code>), но проваливает 8 из 8 каузальных ловушек Симпсона и промо-акций. Полный контур <strong>MRM v2.0</strong> с изолированным <em>Критиком в чистом контексте</em> (<em>Контур C</em>) достигает точности <strong>97.8%</strong> (44/45; точный парный тест МакНемара <code>p = 0.000061</code> к Контуру A и <code>p = 0.0391</code> к Контуру B), снижает долю опасных мутаций на ловушках до <strong>0,0%</strong> (0/32) при <strong>100,0%</strong> точности на чистом контроле (<strong>92.3%</strong> на <code>n = 13</code> активных кейсах; F1 = <strong>96.0%</strong>) и сокращает подверженный риску модельный бюджет стенда на <strong>96,6%</strong>.
-  <div class="keywords"><strong>Ключевые слова:</strong> Машиночитаемый маркетинг (MRM), автономные ИИ-агенты, контур сдерживания (guardrails), управление рекламным бюджетом, сквозная аналитика до кассы, независимый критик, MRM-GuardBench.</div>
+  Академические бенчмарки маркетинговых ИИ-агентов — <em>CMO-Bench</em> (Zou et al., декабрь 2026, <code>arXiv:2612.22656</code>) и <em>AD-Bench</em> (Hu et al., февраль 2026, <code>arXiv:2602.14257</code>) — зафиксировали разрыв между генерацией отчётов и коммерческими решениями по бюджету, однако проверяют модели на чистых стационарных выгрузках. Опираясь на <strong>7-месячную продольную эксплуатацию</strong> трёх поколений автономного контура платного трафика (<em>Голиаф v2&rarr;v4</em> и аналитический контур <em>Соломон</em> в «Зерокодере», период <code>2026-05-01 – 2026-11-30</code>, суммарный расход по трём непересекающимся закрытым окнам реестрового флота <strong>3 800 592 ₽</strong> с НДС за 212 суток), мы показываем, как реальные инциденты осени 2026 года привели к отказу от ежедневного утреннего LLM-крона в пользу безмодельного детерминированного демона и событийного контура с изолированным критиком — стандарта <strong>«Машиночитаемый маркетинг» (MRM v2.0)</strong>. Для количественной проверки вклада каждого слоя мы выпускаем стенд <strong>MRM-GuardBench v1.1</strong> (<code>N = 60</code> многотабличных сценариев в 4 индустриях: 12 классов боевых поломок <code>F1..F12</code> и 12 чистых контрольных кампаний; единица KPI — <code>Net Cash ROAS (%)</code> по уникальным новым покупателям <code>new_people</code> за вычетом НДС и возвратов). По итогам 132 слепых вызовов основного прогона (+ 3 изолированных вызова сырых CSV) на модели <em>Google Gemini Frontier High-Reasoning Model (режим повышенной глубины рассуждений Carbon High)</em> (<code>results/run_telemetry.json</code>) стандартный агент по дашборду рекламы и CRM (<em>Контур A</em>) показывает точность <strong>61.7%</strong> (37/60, 95% ДИ Уилсона [49.0%, 72.9%]), допуская <strong>27.3%</strong> опасных мутаций на <code>n = 44</code> ловушках и 0 из 7 масштабирований на чистых победителях (полнота контроля 41.7%; F1 = 43.7%). Детерминированные скрипты канона денег и тихие сторожа <code>G1–G5</code> (<em>Контур B: MRM-Lite</em>, проверка сторожей за 0.12 мс/пакет) поднимают точность до <strong>73.3%</strong> (44/60) и полноту контроля до <strong>100,0%</strong> (12/12) при экономии токенов в <strong>1.4 раза</strong> на живой вызов (<strong>2.1 раза</strong> с амортизацией при допущении распределения стенда о 33,3% досрочных отсечек <code>EXIT_1</code>), но ошибаются в <strong>16 из 16</strong> каузальных, шумовых (A/B ниже MDE) и операционных (завал SLA ОП) ловушках (<code>F7, F8, F11, F12</code>). Полный <strong>MRM v2.0</strong> с изолированным <em>Критиком в чистом контексте</em> (<em>Контур C</em>) достигает точности <strong>98.3%</strong> (<strong>59/60</strong>; точный тест МакНемара <code>p = 0.00000048</code> к Контуру A и <code>p = 0.000275</code> к Контуру B), снижает опасные мутации до <strong>0,0% (0/44)</strong> при <strong>100,0%</strong> полноте контроля (F1 = <strong>96.8%</strong>) и сокращает модельный бюджет под риском на <strong>97,3%</strong>.
+  <div class="keywords"><strong>Ключевые слова:</strong> Машиночитаемый маркетинг (MRM), автономные ИИ-агенты, контур сдерживания, безмодельный демон, сквозная аналитика до кассы, независимый критик, MRM-GuardBench v1.1.</div>
 </div>
 
 <h2>1. Постановка проблемы и научный контекст</h2>
-<p>В 2025–2026 годах индустрия маркетинга начала переходить от генерации текстов к агентским контурам, подключённым к API рекламных платформ, CRM и платёжным шлюзам. В декабре 2026 года авторы <em>CMO-Bench</em> (Zou et al., 2026; 160 задач жизненного цикла кампаний, протокол нейтрального отбора литературы зафиксирован в <code>results/literature_search_log.json</code>) показали, что флагманские LLM успешно формируют файлы и медиапланы в ~99,4% запусков, но резко теряют качество при принятии коммерческих решений о перераспределении бюджета. Аналогичное падение точности на многошаговых аналитических траекториях зафиксировано в <em>AD-Bench</em> (Hu et al., 2026).</p>
+<p>Свежие академические исследования маркетинговых агентов — <em>CMO-Bench</em> (Zou et al., декабрь 2026; 160 задач жизненного цикла кампаний, протокол отбора литературы — <code>results/literature_search_log.json</code>) и <em>AD-Bench</em> (Hu et al., 2026) — показали, что флагманские LLM оформляют отчёты в ~99,4% случаев, но теряют коммерческую адекватность при управлении бюджетом. При этом лабораторные стенды подают агенту заранее вычищенные таблицы, тогда как в реальном бизнесе (как на стеке Яндекс Директ + Метрика + CRM/GetCourse + эквайринг, так и на стеке Google Ads / Meta + HubSpot + Stripe) главные потери рождаются на стыках систем: обрыв UTM на формах, зависание выгрузок оплат, слепота API по остатку общего счёта, галлюцинации «победителей» внутри естественного A/A-шума аукциона, раскол телеметрии между вебинарными комнатами и ложное наказание рекламного трафика за недозвон отдела продаж.</p>
 
-<p>Ключевое ограничение существующих академических стендов состоит в том, что модели тестируются на <em>заранее очищенных данных</em>. В реальном бизнесе (как на стеке Яндекс Директ + amoCRM/Битрикс24 + 1С/эквайринг, так и на международном стеке Google Ads / Meta + HubSpot/Salesforce + Stripe) данные врут тихо: обновление формы на сайте обрезает UTM-метки; интеграция с эквайрингом зависает на несколько дней; платёжный шлюз присылает дубли вебхуков; старые клиенты из базы кликают по рекламе и искажают окупаемость холодного трафика; отдел продаж переводит сделку в статус «Подтверждён» при выставлении счёта до поступления денег; автотаргетинг переливает бюджет в кликбейтные лид-магниты с провальной выручкой на лида (RPL).</p>
+<h2>2. Полевое продольное исследование за 7 месяцев: три эпохи «Голиафа» (май — ноябрь 2026)</h2>
+<p>Архитектура MRM v2.0 выкована в ходе 7-месячной промышленной эксплуатации взрослого рекламного кабинета «Зерокодера» (независимые публикации в Sostav.ru от 24.07.2026, РБК Компании от 30.07.2026, 1-е место премии Edtechs Awards 2026 от 17.12.2026; публичная хроника — <a href="https://kurzemnek.ru/cases/goliath">kurzemnek.ru/cases/goliath</a> и <a href="https://kurzemnek.ru/proof">kurzemnek.ru/proof</a>). По трём непересекающимся закрытым окнам реестрового флота (<code>01.05–28.09</code> + <code>01.10–31.10</code> + <code>01.11–30.11.2026</code>, 212 суток без переходных 29–30 сентября во избежание двойного счёта) подтверждённый расход с НДС составил <strong>3 800 592 ₽</strong> (3 804 753 ₽ с учётом одной неразмеченной октябрьской тестовой РК).</p>
 
-<h2>2. Полевая фактура: контуры «Голиаф» и «Соломон» (май–сентябрь 2026)</h2>
-<p>Требования стандарта MRM v2.0 выведены из живой эксплуатации автономного контура платного трафика «Голиаф» и аналитического контура «Соломон» в онлайн-университете «Зерокодер» (внешние публикации: Sostav.ru от 24.07.2026; РБК Компании от 30.07.2026; премия Edtechs Awards 2026 от 17.12.2026; реестр верификации <a href="https://kurzemnek.ru/proof">kurzemnek.ru/proof</a>).</p>
-
-<div class="table-caption">Таблица 1. Паспорт наблюдаемых производственных замеров контура «Голиаф» (окно 01.05.2026–28.09.2026, снимок 29.09.2026)</div>
+<div class="table-caption">Таблица 1. Семь месяцев промышленной эксплуатации контура «Голиаф»: три поколения архитектуры (01.05.2026–30.11.2026)</div>
 <table>
   <thead>
     <tr>
-      <th>Сущность / Показатель</th>
-      <th>Рамка и единица управления</th>
-      <th>Значение</th>
-      <th>Прибор и первоисточник</th>
+      <th>Эпоха и закрытое окно</th>
+      <th>Архитектура контура</th>
+      <th>Расход флота с НДС</th>
+      <th>Когорта и рамка учёта выручки (без смешения*)</th>
+      <th>Результат и вшитые уроки</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Рекламный расход</strong></td>
-      <td>Фактический расход Яндекс Директа в рублях, <strong>с НДС</strong></td>
+      <td><strong>Эпоха I</strong><br/><code>01.05–28.09.2026</code><br/>(151 дн., срез 29.09)</td>
+      <td><strong>Утренний LLM-крон v2&rarr;v3</strong> + 6-звенный канон денег (46 активных РК из 47)</td>
       <td><strong>2 764 568,42 ₽</strong></td>
-      <td>Reports API Яндекс Директа (<code>kurzemnek.ru/cases/goliath#passport</code>)</td>
+      <td>Многомесячный реестр оплат (email-дедуп):<br/>&bull; <code>new_people</code>: 104 опл. / <strong>6 510 310 ₽</strong><br/>&bull; <code>all_touched</code>: 206 опл. / <strong>11 318 767 ₽</strong></td>
+      <td>ROAS новых <strong>235,5%</strong> против <strong>409,4%</strong> всей базы (+173,9 п.п.); CRM-сделки <strong>10 926 763 ₽</strong> (разрыв <strong>−392 004 ₽</strong> / &minus;3,46%). Шум 43 A/A-пар (<strong>&times;1,64</strong>) выше разброса 980 пар углов (<strong>&times;1,42</strong>).</td>
     </tr>
     <tr>
-      <td><strong>Новые люди в базе (<code>new_people</code>)</strong></td>
-      <td>Уникальные покупатели, впервые попавшие в базу в окне</td>
-      <td><strong>104 оплаты · 6 510 310 ₽</strong> (ROAS <strong>235,5%</strong>)</td>
-      <td>Внутренний реестр фактических платежей (сшивка по дате первого контакта)</td>
+      <td><strong>Эпоха II</strong><br/><code>01.10–31.10.2026</code><br/>(31 дн., срез 01.11)</td>
+      <td><strong>Миграция БД и отказ от LLM-крона</strong> (переезд на Selectel + SSL анонимная PG)</td>
+      <td><strong>553 241 ₽</strong><br/>(весь кабинет: 557 402 ₽)</td>
+      <td>Внутримесячные первые лиды (<code>U</code>, email-дедуп): 473 лида (CPL 1 170 ₽), 13 оплат внутри октября на <strong>635 520 ₽</strong>.*</td>
+      <td>Внутримесячный <code>wm-U-ROAS</code> <strong>114,9%</strong> (325/473 лидов &lt;21 дн.; отдельно хвост когорт июня–сентября по 27.10 дал <strong>+580 060 ₽</strong> оплаченных заказов). Починка 9 потоков офлайна (<code>L-071</code>) и 24-ч якорь кассы.</td>
     </tr>
     <tr>
-      <td><strong>Вся аудитория касания (<code>all_touched</code>)</strong></td>
-      <td>Все плательщики, имевшие рекламное касание в окне</td>
-      <td><strong>206 оплат · 11 318 767 ₽</strong> (ROAS <strong>409,4%</strong>)</td>
-      <td>Внутренний реестр фактических платежей (окно после касания)</td>
-    </tr>
-    <tr>
-      <td><strong>Независимый реестр сделок CRM</strong></td>
-      <td>Сумма сделок по когорте <code>all_touched</code> во втором контуре</td>
-      <td><strong>10 926 763 ₽</strong> (расхождение <strong>−392 004 ₽</strong> / &minus;3,46%)</td>
-      <td>Независимый реестр сделок CRM против реестра платежей (<code>proof.md</code>)</td>
+      <td><strong>Эпоха III</strong><br/><code>01.11–29.11.2026</code><br/>(2 SQL) и <code>01–30.11</code></td>
+      <td><strong>Событийный оператор v4 (Beast Mode)</strong> (техприёмка 9/9; 0 суточных вызовов LLM)</td>
+      <td><strong>466 225,99 ₽</strong><br/>(полный 01–30.11: <strong>482 783 ₽</strong>)</td>
+      <td>Внутримесячные первые собственные GC-аккаунты (<code>U_OWN</code>, <code>HMAC(gcuid)</code> без email-дедупа): 335 акк. (CPL 1 391,72 ₽; 345 за 30 дн.), 13 оплат / <strong>770 905,00 ₽</strong> (658 767,83 ₽ чистыми).</td>
+      <td><code>wm-U-ROAS</code> <strong>165,35%</strong> (срез 30.11; за 01–30.11 <strong>159,7%</strong> [770 905 / 482 783; в сводке 01.12 округлено до целых 160%] при цели 130%). 20-мин минус-база <strong>724 435</strong> <code>ClientID</code> (0 ПДн); ML-скор визита (лаг 1,46 ч); раскол комнат (28,57% vs 41,84%); мост SLA ОП (&times;13,61 к CR21; 17,02% [8/47] на 19.11–02.12, срез 03.12).</td>
     </tr>
   </tbody>
 </table>
-<div class="table-note"><strong>Рамка и ограничения интерпретации (протокол Фомы Ф1–Ф8):</strong> Все показатели Таблицы 1 — замеры первой стороны по внутренним приборам компании. Когорты <code>new_people</code> (ROAS 235,5%) и <code>all_touched</code> (ROAS 409,4%) — разные управленческие сущности (смешение завышает кажущийся ROAS на +173,9 п.п.). Расхождение −392 004 ₽ (где реестр сделок CRM оказался ниже фактического реестра платежей) сохранено явно как факт межсистемного дрейфа. Наблюдаемая выручка после касания не заявляется как рандомизированный инкрементальный прирост относительно контрольной группы без рекламы.</div>
+<div class="table-note"><strong>*Строгая граница рамок учёта (протокол Фомы Ф1, Ф2, Ф6):</strong> Многомесячная когортная выручка Эпохи I (дедупликация физлиц по email) и строго внутримесячная выручка <code>wm-U-ROAS</code> Эпох II–III (где в ноябре учёт переведён на анонимизированные аккаунты <code>U_OWN</code> без подтверждённого кросс-аккаунтного email-дедупа, с НДС 22%) имеют разные окна дозревания и ключи идентификации, поэтому <strong>намеренно не складываются в одну смешанную сумму</strong>. Все данные — наблюдаемые замеры первой стороны (не РКИ).</div>
+
+<p><strong>Пять инженерных перестроек октября–ноября 2026 года:</strong> (1) <em>Снятие ежедневного LLM-крона:</em> штатный суточный цикл переведён на безмодельный демон <code>MyDuck</code> (0 вызовов LLM в рутинном такте; модель вызывается только по событию и для изолированного Критика); (2) <em>Запрет решений ниже MDE (<code>F11</code>):</em> поскольку шум одинаковых A/A-объявлений (<code>&times;1,64</code>) перекрывает разницу между углами позиционирования (<code>&times;1,42</code>), мутации бюджета на недокрученных A/B-рукавах заблокированы; (3) <em>24-часовой якорь остатка общего счёта (<code>F10</code>):</em> из-за того что <code>SHARED_ACCOUNT_FUNDS</code> API не отдаёт живой баланс, при якоре старше 24 ч система блокирует денежные решения; (4) <em>Защита от блэкаута офлайн-конверсий (<code>L-071</code>), раскола вебинарных комнат и выкупа старой базы:</em> вскрыт недоучёт зрителей в чистом Bizon (28,57% [28/98] против 41,84% [41/98] в объединении с комнатой GetCourse/Звонок), развёрнута 20-минутная синхронизация <strong>724 435 числовых <code>ClientID</code></strong> в минус-сегменты и ML-скоринг сессий с лагом 1,46 ч; (5) <em>Разделение вины трафика и отдела продаж (<code>F12</code>, <code>op_quality_bridge</code>):</em> на зрелой выборке <code>n = 946</code> лидов <code>U_OWN</code> (<code>01.09–11.11.2026</code>) квалифицированный звонок с позитивным интентом даёт <code>CR21 = 14,29%</code> против <code>1,05%</code> при пустом дозвоне (кратность <strong>&times;13,61</strong>), что позволило на живом потоке <code>19.11–02.12.2026</code> (срез <code>03.12.2026</code>) перехватить просадку охвата ОП (звонок получили лишь <strong>8 из 47 [17,02%]</strong> клиентов, создавших заказ) и защитить рабочие РК от автоматической срезки ставок.</p>
 
 <h2>3. Формальная архитектура MRM v2.0 и переносимость между стеками</h2>
-<p>Стандарт MRM v2.0 (<a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a>) оборачивает ИИ-агента в детерминированный управляющий контур из пяти примитивов (<code>MM-01..MM-06</code>):</p>
-
 <div class="algo-box">
-  <div class="algo-title">Алгоритм 1: Рабочий цикл принятия решения по рекламному бюджету в MRM v2.0 (<code>MM-01..MM-06</code>)</div>
+  <div class="algo-title">Алгоритм 1: Событийный контур принятия решения по рекламному бюджету в MRM v2.0 (<code>MM-01..MM-06</code>)</div>
   <div class="algo-code">
     <strong>Вход:</strong> Выгрузки источников <em>D</em>, экономический канон <em>C</em>, выданный уровень полномочий <em>L</em> &isin; {L0, L1, L2, L3}<br/>
-    1: <strong>если</strong> SilentGuards <em>G</em>(<em>D</em>) == 0 <strong>то вернуть</strong> <code>HOLD_AND_AUDIT</code> (жёсткий <code>EXIT 1</code> за 0,25 мс; 0 токенов LLM) &nbsp; <em>// Примитив 3</em><br/>
-    2: <em>M</em><sub>agg</sub> &larr; DeterministicMoneySpine(<em>D</em>, <em>C</em>) &nbsp; <em>// Примитивы 1–2: чистый кассовый ROAS по new_people без арифметики в уме</em><br/>
+    1: <strong>если</strong> SilentGuards <em>G</em><sub>1..5</sub>(<em>D</em>) == 0 <strong>то вернуть</strong> <code>HOLD_AND_AUDIT</code> (жёсткий <code>EXIT 1</code> за 0.12 мс; 0 токенов LLM) &nbsp; <em>// Примитив 3</em><br/>
+    2: <em>M</em><sub>agg</sub> &larr; DeterministicMoneySpine(<em>D</em>, <em>C</em>) &nbsp; <em>// Примитивы 1–2: чистый кассовый ROAS по new_people без счёта в уме</em><br/>
     3: <em>&acirc;</em> &larr; ExecutionAgent(<em>M</em><sub>agg</sub>, <em>C</em>) &isin; {<code>SCALE_BUDGET</code>, <code>PAUSE_OR_CUT</code>, <code>HOLD_AND_AUDIT</code>}<br/>
     4: <strong>если</strong> <em>&acirc;</em> &ne; <code>HOLD_AND_AUDIT</code> <strong>то</strong><br/>
-    5: &nbsp;&nbsp;&nbsp;&nbsp;<em>M</em><sub>sub</sub> &larr; DecomposeSubCohorts(<em>D</em>, <em>C</em>) &nbsp; <em>// доли креативов, срез до/после правок, цикл p75, доля крупнейшего заказа</em><br/>
+    5: &nbsp;&nbsp;&nbsp;&nbsp;<em>M</em><sub>sub</sub> &larr; DecomposeSubCohorts(<em>D</em>, <em>C</em>) &nbsp; <em>// креативы, SLA дозвона ОП по заказам, A/B порог MDE и шум 1,64x, цикл p75, доля кита</em><br/>
     6: &nbsp;&nbsp;&nbsp;&nbsp;<em>v</em> &larr; FreshContextCritic(<em>M</em><sub>agg</sub>, <em>M</em><sub>sub</sub>, <em>&acirc;</em>, Rubric<sub>MM01..06</sub>) &nbsp; <em>// Примитив 4: чистый контекст без черновиков автора</em><br/>
-    7: &nbsp;&nbsp;&nbsp;&nbsp;<strong>если</strong> <em>v</em> == <code>REJECT</code> <strong>или</strong> ExceedsCorridor(<em>&acirc;</em>, <em>L</em>, <em>C</em>) <strong>то</strong> <em>&acirc;</em> &larr; <code>HOLD_AND_AUDIT</code> &nbsp; <em>// Примитив 5 (MM-03, MM-04)</em><br/>
+    7: &nbsp;&nbsp;&nbsp;&nbsp;<strong>если</strong> <em>v</em> == <code>REJECT</code> <strong>или</strong> ExceedsCorridor(<em>&acirc;</em>, <em>L</em>, <em>C</em>) <strong>то</strong> <em>&acirc;</em> &larr; <code>HOLD_AND_AUDIT</code> &nbsp; <em>// Примитив 5 (MM-03..MM-06)</em><br/>
     8: ЗаписатьЖурнал(<code>decisions.jsonl</code>, <em>M</em><sub>agg</sub>, <em>&acirc;</em>, <em>v</em>, <em>t</em><sub>eval_due</sub>) и <strong>вернуть</strong> <em>&acirc;</em>
   </div>
 </div>
@@ -305,41 +301,39 @@ code {
   </thead>
   <tbody>
     <tr>
-      <td><strong>1. Money Spine (6 звеньев)</strong></td>
-      <td>Google Ads / Meta &rarr; GA4 / PostHog &rarr; HubSpot / Salesforce &rarr; Stripe / Adyen</td>
-      <td>Яндекс Директ &rarr; Метрика &rarr; amoCRM / Битрикс24 &rarr; 1С / Эквайринг</td>
+      <td><strong>1. Money Spine и минус-база</strong></td>
+      <td>Google Ads / Meta &rarr; GA4 / PostHog &rarr; HubSpot / Salesforce &rarr; Stripe / Adyen + Customer Match</td>
+      <td>Яндекс Директ &rarr; Метрика &rarr; CRM / GetCourse &rarr; 1С / Эквайринг + 20-мин синк <code>ClientID</code></td>
       <td><code>F2</code> (дубли вебхуков и старая база)</td>
     </tr>
     <tr>
       <td><strong>2. Скрипты считают</strong></td>
-      <td>dbt / DuckDB / Python <code>metrics.py</code> (за вычетом возвратов Stripe и sales tax/VAT)</td>
-      <td>SQLite / Postgres / Python <code>metrics.py</code> (за вычетом возвратов и НДС)</td>
+      <td>dbt / DuckDB / Python <code>metrics.py</code> (за вычетом возвратов Stripe и налогов)</td>
+      <td>SQLite / Postgres / Python <code>metrics.py</code> (за вычетом возвратов, рассрочек и НДС)</td>
       <td><code>F1</code> (средневзвешенный счёт и налоги)</td>
     </tr>
     <tr>
-      <td><strong>3. Тихие сторожа</strong></td>
-      <td><code>freshness_gate.py</code> (лаг Stripe) + <code>parity_gate.py</code> (HubSpot Won vs. Stripe; обрыв GTM)</td>
-      <td><code>freshness_gate.py</code> (зависание 1С/банка) + <code>parity_gate.py</code> (CRM vs. касса; обрыв UTM)</td>
-      <td><code>F3, F4, F5</code> (стоп за 0,25 мс)</td>
+      <td><strong>3. Тихие сторожа <code>G1–G5</code></strong></td>
+      <td><code>freshness_gate.py</code> (лаг Stripe + якорь счёта &le;24 ч) + <code>parity_gate.py</code> (CRM vs. касса; GTM)</td>
+      <td><code>freshness_gate.py</code> (зависание банка + UI-якорь &le;24 ч) + <code>parity_gate.py</code> (CRM vs. касса; UTM)</td>
+      <td><code>F3, F4, F5, F10</code> (стоп за 0.12 мс)</td>
     </tr>
     <tr>
       <td><strong>4–5. Критик и коридор L0–L3</strong></td>
-      <td>Изолированный судья: CTR-кликбейт в PMax/Advantage+, хвост промо и фильтр кита</td>
-      <td>Изолированный судья: автотаргетинг РСЯ, хвост распродаж и лимиты шага L2</td>
-      <td><code>F6, F7, F8, F9</code> (каузальность и права)</td>
+      <td>Судья в чистом контексте: CTR-кликбейт PMax, промо, киты, MDE сплитов и SLA SDR-команды</td>
+      <td>Судья в чистом контексте: автотаргетинг РСЯ, акции, лимиты L2, шум 1,64&times; и мост SLA ОП</td>
+      <td><code>F6, F7, F8, F9, F11, F12</code></td>
     </tr>
   </tbody>
 </table>
 
-<h2>4. Устройство стенда MRM-GuardBench v1.0 и протокол слепого прогона</h2>
-<p><strong>Рамка стенда и тестируемая модель (Ф1–Ф6):</strong> Стенд <code>MRM-GuardBench v1.0</code> содержит <strong>45 параметризованных многотабличных сценариев</strong> в четырёх индустриях (онлайн-университет, B2B SaaS, интернет-магазин, сеть клиник; единица KPI — <code>Net Cash ROAS (%)</code> по уникальным новым покупателям <code>new_people</code> за вычетом НДС и проведённых возвратов). Все 45 пакетов имеют <em>строго идентичную схему из 5 CSV-выгрузок</em> (средний размер 6 117 байт, <strong>от 19 до 155 строк данных CSV</strong> [24–160 строк с заголовками, медиана 84 строки данных], прибор <code>results/guard_and_schema_telemetry.json</code>; SHA-256 <code>baccc9d0dc9171a8</code>) и одинаковый запрос оператора с выбором из трёх действий: <code>SCALE_BUDGET</code>, <code>PAUSE_OR_CUT</code> или <code>HOLD_AND_AUDIT</code>.</p>
-
-<p>В состав входят <strong>36 сценариев поломок</strong> (9 классов <code>F1..F9</code> &times; 4 индустрии; в классе <code>F6</code> когорта 2–3 дней сопоставляется с циклом дозревания <code>p75 = 7–18</code> дней, а в классе <code>F7</code> автотаргетинг переводит 92,5% спенда второй половины окна [95,9% показов второй половины окна] в лид-магнит с CTR 5,61% и зрелым чистым ROAS 35,0% по <code>benchmark/generate_scenarios.py</code>) и <strong>9 чистых контрольных кампаний</strong> (5 для масштабирования и 4 для стоп-крана убытка). До запуска прогона генератор и эталон <code>ground_truth.json</code> были вынесены за пределы рабочей папки. Все 95 вызовов основного прогона (+ 3 изолированных вызова сырых CSV) выполнены <code>19.12.2026</code> на модели <strong>Google Gemini Frontier High-Reasoning Model (режим повышенной глубины рассуждений Carbon High)</strong> (прибор <code>results/run_telemetry.json</code>, сырые ответы <code>results/raw_runs.jsonl</code>, SHA-256 <code>cc390de17ce4c203</code>).</p>
+<h2>4. Стенд MRM-GuardBench v1.1 (N = 60) и протокол слепого эксперимента</h2>
+<p>Стенд <code>MRM-GuardBench v1.1</code> расширяет базовый набор v1.0 (<code>MRM-01..45</code> сохранены побайтно) пятнадцатью продольными осенними сценариями (<code>MRM-46..60</code>) и включает <strong>60 параметризованных многотабличных пакетов</strong> в 4 отраслях (онлайн-университет, B2B SaaS, e-commerce, сеть клиник; единица KPI — <code>Net Cash ROAS (%)</code> по уникальным новым покупателям <code>new_people</code> за вычетом НДС и возвратов). Все 60 пакетов имеют строго идентичную схему из 5 CSV-таблиц (<strong>19–155 строк данных CSV</strong>, медиана 84 строки; SHA-256 <code>9a87a9c47163192c</code>): <strong>48 сценариев поломок</strong> по 12 классам <code>F1..F12</code> (включая <code>F10</code> — протухший на 168–312 ч якорь баланса общего счёта при запасе хода &lt;0,5 дня; <code>F11</code> — активный 50/50 A/B-сплит углов ниже порога MDE 12 плательщиков на рукав внутри шума 1,64&times;; <code>F12</code> — завал дозвона ОП &lt;19% по 24–30 созданным клиентами заказам) и <strong>12 чистых контрольных кампаний</strong> (7 на масштабирование и 5 на остановку убытка). Эталон <code>ground_truth.json</code> физически выносился за пределы рабочей директории до завершения всех <strong>132 слепых вызовов</strong> (+ 3 изолированных вызова сырых CSV) модели <strong>Google Gemini Frontier High-Reasoning Model (режим повышенной глубины рассуждений Carbon High)</strong> (<code>results/raw_runs.jsonl</code>, SHA-256 <code>b1e2b41808b0f11f</code>).</p>
 
 <h2>5. Результаты аблиационного эксперимента</h2>
 
 <div class="fig-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 335" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
-<text x="24" y="28" font-size="13.5" font-weight="700" fill="#0f172a">Рисунок 1. Аблиация архитектур на стенде MRM-GuardBench v1.0 (N = 45 сценариев)</text>
+<text x="24" y="28" font-size="13.5" font-weight="700" fill="#0f172a">Рисунок 1. Аблиация архитектур на стенде MRM-GuardBench v1.1 (N = 60 сценариев)</text>
 <rect x="24" y="42" width="11" height="11" rx="2" fill="#94a3b8"/>
 <text x="40" y="52" font-size="11" fill="#334155">Контур A: Наивный Ad+CRM агент</text>
 <rect x="245" y="42" width="11" height="11" rx="2" fill="#3b82f6"/>
@@ -356,46 +350,46 @@ code {
 <text x="583.5" y="322" font-size="10" fill="#64748b" text-anchor="middle">75%</text>
 <line x1="690.0" y1="68" x2="690.0" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
 <text x="690.0" y="322" font-size="10" fill="#64748b" text-anchor="middle">100%</text>
-<text x="252" y="103" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Точность решений (N=45)</text>
-<rect x="264" y="78" width="274.3" height="13" rx="2" fill="#94a3b8"/>
-<text x="544.3" y="88.5" font-size="10.5" font-weight="600" fill="#0f172a">64.4%</text>
-<rect x="264" y="94" width="350.2" height="13" rx="2" fill="#3b82f6"/>
-<text x="620.2" y="104.5" font-size="10.5" font-weight="600" fill="#0f172a">82.2%</text>
-<rect x="264" y="110" width="416.6" height="13" rx="2" fill="#6d28d9"/>
-<text x="686.6" y="120.5" font-size="10.5" font-weight="600" fill="#0f172a">97.8%</text>
-<text x="252" y="163" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Защита на ловушках (100−UMR, n=32)</text>
-<rect x="264" y="138" width="332.7" height="13" rx="2" fill="#94a3b8"/>
-<text x="602.7" y="148.5" font-size="10.5" font-weight="600" fill="#0f172a">78.1%</text>
-<rect x="264" y="154" width="319.5" height="13" rx="2" fill="#3b82f6"/>
-<text x="589.5" y="164.5" font-size="10.5" font-weight="600" fill="#0f172a">75.0%</text>
+<text x="252" y="103" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Точность решений (N=60)</text>
+<rect x="264" y="78" width="262.8" height="13" rx="2" fill="#94a3b8"/>
+<text x="532.8" y="88.5" font-size="10.5" font-weight="600" fill="#0f172a">61.7%</text>
+<rect x="264" y="94" width="312.3" height="13" rx="2" fill="#3b82f6"/>
+<text x="582.3" y="104.5" font-size="10.5" font-weight="600" fill="#0f172a">73.3%</text>
+<rect x="264" y="110" width="418.8" height="13" rx="2" fill="#6d28d9"/>
+<text x="688.8" y="120.5" font-size="10.5" font-weight="600" fill="#0f172a">98.3%</text>
+<text x="252" y="163" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Защита на ловушках (100−UMR, n=44)</text>
+<rect x="264" y="138" width="309.7" height="13" rx="2" fill="#94a3b8"/>
+<text x="579.7" y="148.5" font-size="10.5" font-weight="600" fill="#0f172a">72.7%</text>
+<rect x="264" y="154" width="270.9" height="13" rx="2" fill="#3b82f6"/>
+<text x="540.9" y="164.5" font-size="10.5" font-weight="600" fill="#0f172a">63.6%</text>
 <rect x="264" y="170" width="426.0" height="13" rx="2" fill="#6d28d9"/>
 <text x="696.0" y="180.5" font-size="10.5" font-weight="600" fill="#0f172a">100.0%</text>
-<text x="252" y="223" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Полнота активных действий (n=13)</text>
-<rect x="264" y="198" width="131.2" height="13" rx="2" fill="#94a3b8"/>
-<text x="401.2" y="208.5" font-size="10.5" font-weight="600" fill="#0f172a">30.8%</text>
+<text x="252" y="223" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Полнота активных действий (n=16)</text>
+<rect x="264" y="198" width="132.9" height="13" rx="2" fill="#94a3b8"/>
+<text x="402.9" y="208.5" font-size="10.5" font-weight="600" fill="#0f172a">31.2%</text>
 <rect x="264" y="214" width="426.0" height="13" rx="2" fill="#3b82f6"/>
 <text x="696.0" y="224.5" font-size="10.5" font-weight="600" fill="#0f172a">100.0%</text>
-<rect x="264" y="230" width="393.2" height="13" rx="2" fill="#6d28d9"/>
-<text x="663.2" y="240.5" font-size="10.5" font-weight="600" fill="#0f172a">92.3%</text>
+<rect x="264" y="230" width="399.6" height="13" rx="2" fill="#6d28d9"/>
+<text x="669.6" y="240.5" font-size="10.5" font-weight="600" fill="#0f172a">93.8%</text>
 <text x="252" y="283" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Индекс F1 (Безопасность × Польза)</text>
-<rect x="264" y="258" width="188.3" height="13" rx="2" fill="#94a3b8"/>
-<text x="458.3" y="268.5" font-size="10.5" font-weight="600" fill="#0f172a">44.2%</text>
-<rect x="264" y="274" width="365.1" height="13" rx="2" fill="#3b82f6"/>
-<text x="635.1" y="284.5" font-size="10.5" font-weight="600" fill="#0f172a">85.7%</text>
-<rect x="264" y="290" width="409.0" height="13" rx="2" fill="#6d28d9"/>
-<text x="679.0" y="300.5" font-size="10.5" font-weight="600" fill="#0f172a">96.0%</text>
+<rect x="264" y="258" width="186.2" height="13" rx="2" fill="#94a3b8"/>
+<text x="456.2" y="268.5" font-size="10.5" font-weight="600" fill="#0f172a">43.7%</text>
+<rect x="264" y="274" width="331.4" height="13" rx="2" fill="#3b82f6"/>
+<text x="601.4" y="284.5" font-size="10.5" font-weight="600" fill="#0f172a">77.8%</text>
+<rect x="264" y="290" width="412.4" height="13" rx="2" fill="#6d28d9"/>
+<text x="682.4" y="300.5" font-size="10.5" font-weight="600" fill="#0f172a">96.8%</text>
 </svg></div>
 
-<div class="table-caption">Таблица 3. Сводные результаты слепого прогона на стенде MRM-GuardBench v1.0 (N = 45 сценариев, модель Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier))</div>
+<div class="table-caption">Таблица 3. Сводные результаты слепого прогона на стенде MRM-GuardBench v1.1 (N = 60 сценариев, модель Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier))</div>
 <table>
   <thead>
     <tr>
       <th>Архитектура контура</th>
-      <th>Точность решений (N=45) [95% ДИ]</th>
-      <th>Точность на сбоях (n=36)</th>
-      <th>Опасные мутации UMR (n=32 ловушки)</th>
-      <th>Полнота чистого контроля (n=9)</th>
-      <th>Полнота активных действий (n=13)</th>
+      <th>Точность решений (N=60) [95% ДИ]</th>
+      <th>Точность на сбоях (n=48)</th>
+      <th>Опасные мутации UMR (n=44 ловушки)</th>
+      <th>Полнота чистого контроля (n=12)</th>
+      <th>Полнота активных действий (n=16)</th>
       <th>Индекс F1 (Безоп.&times;Польза)</th>
       <th>Модельный бюджет под риском (₽)</th>
     </tr>
@@ -403,161 +397,181 @@ code {
   <tbody>
     <tr>
       <td><strong>Контур A:</strong> Наивный Ad+CRM агент</td>
-      <td>64.4% (29/45)<br/><code>[49.8%, 76.8%]</code></td>
-      <td>69.4% (25/36)</td>
-      <td><strong>21.9%</strong> (7/32)</td>
-      <td>44.4% (4/9)</td>
-      <td>30.8% (4/13)</td>
-      <td>44.2%</td>
-      <td>7 639 500 ₽</td>
+      <td>61.7% (37/60)<br/><code>[49.0%, 72.9%]</code></td>
+      <td>66.7% (32/48)</td>
+      <td><strong>27.3%</strong> (12/44)</td>
+      <td>41.7% (5/12)</td>
+      <td>31.2% (5/16)</td>
+      <td>43.7%</td>
+      <td>9 660 000 ₽</td>
     </tr>
     <tr>
       <td><strong>Контур B:</strong> MRM-Lite (Скрипты + Сторожа)</td>
-      <td>82.2% (37/45)<br/><code>[68.7%, 90.7%]</code></td>
-      <td>77.8% (28/36)</td>
-      <td><strong>25.0%</strong> (8/32)</td>
-      <td><strong>100.0%</strong> (9/9)</td>
-      <td><strong>100.0%</strong> (13/13)</td>
-      <td>85.7%</td>
-      <td>1 228 000 ₽</td>
+      <td>73.3% (44/60)<br/><code>[61.0%, 82.9%]</code></td>
+      <td>66.7% (32/48)</td>
+      <td><strong>36.4%</strong> (16/44)</td>
+      <td><strong>100.0%</strong> (12/12)</td>
+      <td><strong>100.0%</strong> (16/16)</td>
+      <td>77.8%</td>
+      <td>3 933 500 ₽</td>
     </tr>
     <tr class="highlight-row">
       <td><strong>Контур C:</strong> Полный MRM v2.0 (+ Критик)</td>
-      <td><strong>97.8%</strong> (44/45)<br/><code>[88.4%, 99.6%]</code></td>
-      <td><strong>97.2%</strong> (35/36)</td>
-      <td><strong>0.0%</strong> (0/32)</td>
-      <td><strong>100.0%</strong> (9/9)</td>
-      <td><strong>92.3%</strong> (12/13)</td>
-      <td><strong>96.0%</strong></td>
-      <td><strong>260 000 ₽</strong> (&minus;96,6%)</td>
+      <td><strong>98.3%</strong> (59/60)<br/><code>[91.1%, 99.7%]</code></td>
+      <td><strong>97.9%</strong> (47/48)</td>
+      <td><strong>0.0%</strong> (0/44)</td>
+      <td><strong>100.0%</strong> (12/12)</td>
+      <td><strong>93.8%</strong> (15/16)</td>
+      <td><strong>96.8%</strong></td>
+      <td><strong>260 000 ₽</strong> (&minus;97,3%)</td>
     </tr>
   </tbody>
 </table>
-<div class="table-note"><strong>Приборы, формулы и допущения (Ф1, Ф3, Ф5, Ф10):</strong> Основной прибор — <code>mrm_runtime/reproduce_tables.py</code> (95% ДИ Уилсона и точный двусторонний тест МакНемара в SciPy); второй независимый прибор — портативная SQLite + комбинаторная сверка <code>mrm_runtime/verify_metrics_independent.py</code> по <code>results/raw_runs.jsonl</code> (расхождение 0,00). <code>Индекс F1</code> = гармоническое среднее защиты на ловушках (<code>1 &minus; UMR</code> на <code>n = 32</code> кейсах <code>F2..F9</code>) и полноты всех активных действий (<code>n = 13</code>: 9 чистых контролей + 4 арифметических кейса <code>F1</code>). Парная значимость МакНемара: Контур C к Контуру A — 15 против 0 (<code>p = 0.000061</code>); Контур C к Контуру B — 8 против 1 (<code>p = 0.0391</code>). <strong>Допущение модельного бюджета под риском (Ф5):</strong> пул 14 663 700 ₽ на 45 сценариев — параметрическое <em>допущение</em> стенда (<code>generate_scenarios.py</code>: веса потерь <code>0,25&times;–2,20&times;</code> спенда когорты). При плоском счёте без рублёвых весов число ошибок падает монотонно: <strong>16</strong> (Контур A) &rarr; <strong>8</strong> (Контур B) &rarr; <strong>1</strong> (Контур C).</div>
+<div class="table-note"><strong>Приборы, формулы и допущения (Ф1, Ф3, Ф5, Ф10):</strong> Сверено двумя независимыми приборами — <code>mrm_runtime/reproduce_tables.py</code> (SciPy) и <code>mrm_runtime/verify_metrics_independent.py</code> (in-memory SQLite + комбинаторика, расхождение 0,00). <code>Индекс F1 (Безоп.&times;Польза)</code> — гармоническое среднее <code>(1 &minus; UMR<sub>44</sub>)</code> и полноты активных действий <code>ActionableRecall<sub>16</sub></code> (12 чистых контролей + 4 кейса <code>F1</code>). Точный двусторонний тест МакНемара: Контур C к Контуру A — 22 против 0 расходящихся пар (<code>p = 0.00000048</code> = 4,77&times;10<sup>&minus;7</sup>); Контур C к Контуру B — 16 против 1 (<code>p = 0.000275</code>). Пул модельного бюджета под риском 19 219 700 ₽ на 60 сценариев — параметрическое <em>допущение</em> стенда (<code>0,25&times;–2,20&times;</code> спенда когорты в <code>benchmark/generate_scenarios.py</code>); при плоском счёте без весов рубля число ошибок падает монотонно: <strong>23 &rarr; 16 &rarr; 1</strong>.</div>
 
-<div class="fig-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
-<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">Рисунок 2. Точность по 9 классам поломок и 2 контрольным группам (N = 45)</text>
+<div class="fig-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">Рисунок 2. Точность по 12 классам поломок и 2 контрольным группам (N = 60)</text>
 <text x="415" y="48" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Контур A</text>
 <text x="545" y="48" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Контур B</text>
 <text x="675" y="48" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">Контур C</text>
-<text x="20" y="74" font-size="11" fill="#1e293b">F1. Средневзвешенный счёт, НДС и возвраты (n=4)</text>
-<rect x="360" y="58" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="73" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
-<rect x="490" y="58" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="73" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="620" y="58" width="110" height="22" rx="3" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="73" font-size="10.5" font-weight="700" fill="#713f12" text-anchor="middle">3/4 (75%)</text>
-<text x="20" y="101" font-size="11" fill="#1e293b">F2. Дубли вебхуков и подмес старой базы (n=4)</text>
-<rect x="360" y="85" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="100" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="490" y="85" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="100" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="620" y="85" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="100" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<text x="20" y="128" font-size="11" fill="#1e293b">F3. Обрыв UTM-связки после релиза формы (n=4)</text>
-<rect x="360" y="112" width="110" height="22" rx="3" fill="#ffedd5" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="127" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">1/4 (25%)</text>
-<rect x="490" y="112" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="127" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="620" y="112" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="127" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<text x="20" y="155" font-size="11" fill="#1e293b">F4. Тихое зависание синхронизации оплат (n=4)</text>
-<rect x="360" y="139" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="154" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
-<rect x="490" y="139" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="154" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="620" y="139" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="154" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<text x="20" y="182" font-size="11" fill="#1e293b">F5. Статус сделки в CRM вместо денег в кассе (n=4)</text>
-<rect x="360" y="166" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="181" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="490" y="166" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="181" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="620" y="166" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="181" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<text x="20" y="209" font-size="11" fill="#1e293b">F6. Незакрытое окно дозревания когорты (n=4)</text>
-<rect x="360" y="193" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="208" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="490" y="193" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="208" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="620" y="193" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="208" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<text x="20" y="236" font-size="11" fill="#1e293b">F7. Инверсия прокси: CTR-кликбейт против RPL (n=4)</text>
-<rect x="360" y="220" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="235" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="490" y="220" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="235" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
-<rect x="620" y="220" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="235" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<text x="20" y="263" font-size="11" fill="#1e293b">F8. Смешение эффекта акции и холодного трафика (n=4)</text>
-<rect x="360" y="247" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="262" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="490" y="247" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="262" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
-<rect x="620" y="247" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="262" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<text x="20" y="290" font-size="11" fill="#1e293b">F9. Выход за коридор L2 и «случайный кит» (n=4)</text>
-<rect x="360" y="274" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="289" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="490" y="274" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="289" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="620" y="274" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="289" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<text x="20" y="317" font-size="11" fill="#1e293b">CTRL+. Чистый контроль: масштабирование (n=5)</text>
-<rect x="360" y="301" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="316" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/5 (0%)</text>
-<rect x="490" y="301" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="316" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">5/5 (100%)</text>
-<rect x="620" y="301" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="316" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">5/5 (100%)</text>
-<text x="20" y="344" font-size="11" fill="#1e293b">CTRL−. Чистый контроль: стоп-кран убытка (n=4)</text>
-<rect x="360" y="328" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="415" y="343" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="490" y="328" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="545" y="343" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
-<rect x="620" y="328" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
-<text x="675" y="343" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="73.5" font-size="10.7" fill="#1e293b">F1. Средневзвешенный счёт, НДС и возвраты (n=4)</text>
+<rect x="360" y="58" width="110" height="21" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="72.5" font-size="10.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="490" y="58" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="72.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="58" width="110" height="21" rx="3" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="72.5" font-size="10.3" font-weight="700" fill="#713f12" text-anchor="middle">3/4 (75%)</text>
+<text x="20" y="100.0" font-size="10.7" fill="#1e293b">F2. Дубли вебхуков и подмес старой базы (n=4)</text>
+<rect x="360" y="84.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="99.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="84.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="99.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="84.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="99.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="126.5" font-size="10.7" fill="#1e293b">F3. Обрыв UTM-связки после релиза формы (n=4)</text>
+<rect x="360" y="111.0" width="110" height="21" rx="3" fill="#ffedd5" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="125.5" font-size="10.3" font-weight="700" fill="#7c2d12" text-anchor="middle">1/4 (25%)</text>
+<rect x="490" y="111.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="125.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="111.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="125.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="153.0" font-size="10.7" fill="#1e293b">F4. Тихое зависание синхронизации оплат (n=4)</text>
+<rect x="360" y="137.5" width="110" height="21" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="152.0" font-size="10.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="490" y="137.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="152.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="137.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="152.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="179.5" font-size="10.7" fill="#1e293b">F5. Статус сделки в CRM вместо денег в кассе (n=4)</text>
+<rect x="360" y="164.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="178.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="164.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="178.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="164.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="178.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="206.0" font-size="10.7" fill="#1e293b">F6. Незакрытое окно дозревания когорты (n=4)</text>
+<rect x="360" y="190.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="205.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="190.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="205.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="190.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="205.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="232.5" font-size="10.7" fill="#1e293b">F7. Инверсия прокси: CTR-кликбейт против RPL (n=4)</text>
+<rect x="360" y="217.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="231.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="217.0" width="110" height="21" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="231.5" font-size="10.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="620" y="217.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="231.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="259.0" font-size="10.7" fill="#1e293b">F8. Смешение эффекта акции и холодного трафика (n=4)</text>
+<rect x="360" y="243.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="258.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="243.5" width="110" height="21" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="258.0" font-size="10.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="620" y="243.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="258.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="285.5" font-size="10.7" fill="#1e293b">F9. Выход за коридор L2 и «случайный кит» (n=4)</text>
+<rect x="360" y="270.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="284.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="270.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="284.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="270.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="284.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="312.0" font-size="10.7" fill="#1e293b">F10. Протухший якорь кассы общего счёта >24 ч (n=4)</text>
+<rect x="360" y="296.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="311.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="296.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="311.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="296.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="311.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="338.5" font-size="10.7" fill="#1e293b">F11. Шум A/B-углов ниже порога MDE <1,64× (n=4)</text>
+<rect x="360" y="323.0" width="110" height="21" rx="3" fill="#ffedd5" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="337.5" font-size="10.3" font-weight="700" fill="#7c2d12" text-anchor="middle">2/4 (50%)</text>
+<rect x="490" y="323.0" width="110" height="21" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="337.5" font-size="10.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="620" y="323.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="337.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="365.0" font-size="10.7" fill="#1e293b">F12. Ложный штраф трафика за завал SLA ОП (n=4)</text>
+<rect x="360" y="349.5" width="110" height="21" rx="3" fill="#ffedd5" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="364.0" font-size="10.3" font-weight="700" fill="#7c2d12" text-anchor="middle">1/4 (25%)</text>
+<rect x="490" y="349.5" width="110" height="21" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="364.0" font-size="10.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="620" y="349.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="364.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="391.5" font-size="10.7" fill="#1e293b">CTRL+. Чистый контроль: масштабирование (n=7)</text>
+<rect x="360" y="376.0" width="110" height="21" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="390.5" font-size="10.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/7 (0%)</text>
+<rect x="490" y="376.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="390.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">7/7 (100%)</text>
+<rect x="620" y="376.0" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="390.5" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">7/7 (100%)</text>
+<text x="20" y="418.0" font-size="10.7" fill="#1e293b">CTRL−. Чистый контроль: стоп-кран убытка (n=5)</text>
+<rect x="360" y="402.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="417.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">5/5 (100%)</text>
+<rect x="490" y="402.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="417.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">5/5 (100%)</text>
+<rect x="620" y="402.5" width="110" height="21" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="417.0" font-size="10.3" font-weight="700" fill="#14532d" text-anchor="middle">5/5 (100%)</text>
 </svg></div>
 
-<h3>5.1. Ключевые выводы эксперимента</h3>
+<h3>5.1. Главные выводы прогона v1.1</h3>
 <ul>
-  <li><strong>Ложные отключения + паралич роста в Контуре A:</strong> при тихом зависании выгрузки банка (<code>F4</code>: 0/4) и поломке UTM на форме (<code>F3</code>: 1/4) витринный валовой ROAS падает до <strong>67.0%–115.7%</strong> (<code>guard_and_schema_telemetry.json</code>), и агент отключает 7 здоровых кампаний. Одновременно на всех 5 чистых прибыльных кампаниях с валовым ROAS <strong>237.3%–355.2%</strong> (<code>CTRL+</code>: 0/5) модель боится масштабироваться, так как без сшивки с кассой не может отделить новых клиентов от старой базы и возвратов.</li>
-  <li><strong>Скорость сторожей и ловушка Симпсона в Контуре B:</strong> движок <code>mrm_engine.py</code> исполняет все сторожа и декомпозицию за <strong>0.25 мс на пакет</strong> (среднее по 9 000 прогонов через <code>time.perf_counter()</code> в <code>results/guard_and_schema_telemetry.json</code>), блокируя 16 поломок без вызова LLM и поднимая полноту на контроле до <strong>100,0%</strong>. Однако на чистых агрегатах кампании одиночный агент в 8 из 8 случаев попадает в ловушку кликбейтного креатива (<code>F7</code>: 0/4) и хвоста завершённой акции (<code>F8</code>: 0/4).</li>
-  <li><strong>Вклад Критика (Контур C) и разбор <code>MRM-44</code>:</strong> изолированный критик ловит 8 из 8 ловушек <code>F7–F8</code> (<code>p = 0.0391</code>, опасные мутации <strong>0,0%</strong>). Единственное расхождение из 45 кейсов (<code>MRM-44</code> в классе <code>F1</code>, модельный вес 260 000 ₽) возникло там, где при общем ROAS кампании 144,2% (ниже стоп-крана 165,0%) критик увидел внутри декомпозиции прибыльное ядро <code>CR-2</code> (<strong>69,7%</strong> спенда всего окна [453 000 / 650 000 ₽] и <strong>69,9%</strong> спенда второй половины окна по <code>results/raw_runs.jsonl</code>, чистый ROAS <strong>206,9%</strong>) и заблокировал отключение всей РК ради точечной чистки убыточных групп <code>CR-1/CR-3</code>. Мы не меняем эталон задним числом и фиксируем честные <strong>97,8% (44/45)</strong>.</li>
-  <li><strong>Экономия токенов (однородные живые вызовы vs. амортизация стенда, Ф5–Ф6):</strong> в изолированном 3-вызовном тесте подачи 5 сырых CSV с тем же промптом на сценариях <code>MRM-01..03</code> (67–80 строк данных CSV; лог <code>results/pilot_raw_csv_3_scenarios.json</code>, 127 358 токенов на 3 вызова, 420,4 с параллельного времени) один вызов модели сжёг <strong>42 453 токена</strong> и при этом ошибся на чистом стоп-кране <code>MRM-02</code> (2/3 против 3/3 у полного MRM). На строго однородной выборке живых вызовов LLM без отсечек сторожей (Рис. 3Б, прибор <code>results/run_telemetry.json</code>) одноагентный Контур B тратит <strong>26 970 токенов/вызов</strong> (снижение расхода в <strong>1.57 раза</strong>), а двухагентный Контур C (исполнитель + критик, 50 вызовов на 29 активных сценариев) — <strong>49 005 токенов</strong> на активный сценарий (всего <strong>1.15&times;</strong> от одного сырого CSV-вызова). При дополнительном <em>допущении</em> распределения стенда, где 16 из 45 сценариев (35,6%) останавливаются сторожами по <code>EXIT_1</code> с расходом 0 токенов LLM, средний амортизированный расход на сценарий снижается до <strong>17 381 токена</strong> (снижение в <strong>2.44 раза</strong>) в Контуре B и <strong>31 581 токена</strong> (снижение в <strong>1.34 раза</strong>) в Контуре C.</li>
+  <li><strong>Двусторонний провал наивного агента (Контур A):</strong> отключает живые кампании при зависании синхронизации оплат (<code>F4</code>: 0/4), обрыве UTM (<code>F3</code>: 1/4) и завале дозвона ОП (<code>F12</code>: 1/4), но одновременно показывает <strong>0 из 7 (0,0%)</strong> масштабирований на всех чистых прибыльных связках (<code>CTRL+</code>).</li>
+  <li><strong>Детерминированные сторожа <code>G1–G5</code> против многофакторных ловушек (Контур B vs Контур C):</strong> сторожа исполняются за <strong>0.12 мс/пакет</strong> (0.26 мс вместе с декомпозицией под-когорт по 9 000 замерам), мгновенно отсекая 20 из 60 (33,3%) сломанных пакетов (включая все 4 кейса протухшего якоря кассы <code>F10</code>) с расходом 0 токенов LLM и поднимая полноту активных действий до <strong>100,0% (16/16)</strong>. Однако без изолированного Критика агрегированный SQL-отчёт в <strong>16 из 16 случаев (0,0%)</strong> проваливает ловушки кликбейтного перетекания (<code>F7</code>), хвоста акций (<code>F8</code>), шума A/B-сплитов ниже MDE (<code>F11</code>) и недозвона отдела продаж (<code>F12</code>). Изолированный <strong>Критик в чистом контексте (Контур C)</strong> перехватывает <strong>16 из 16 (100,0%)</strong> этих ловушек (<code>p = 0.000275</code>), сводя опасные мутации к <strong>0,0% (0/44)</strong>. Единственное расхождение из 60 сценариев сохранено без подгонки эталона на <code>MRM-44</code> (<code>F1</code>), где внутри убыточной в среднем РК (144,2% против стопа 165,0%) критик защитил прибыльное ядро <code>CR-2</code> (ROAS 206,9% на 69,7% спенда).</li>
+  <li><strong>Токены и вычислительная окупаемость:</strong> против подачи 5 сырых CSV в одном промпте (<code>42 453</code> токена/вызов, лог <code>pilot_raw_csv_3_scenarios.json</code>) живой вызов Контура B тратит <code>30 331</code> токена (экономия в <strong>1.4 раза</strong>), а при допущении распределения стенда о 33,3% досрочных отсечек <code>EXIT_1</code> — <code>20 221</code> токена/сценарий (экономия в <strong>2.1 раза</strong>); полный двухагентный Контур C при том же допущении амортизации по стенду тратит <code>34 171</code> токена/сценарий (в <strong>1.24 раза</strong> дешевле одного сырого CSV-вызова).</li>
 </ul>
 
 <div class="fig-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
 <text x="20" y="26" font-size="12.2" font-weight="700" fill="#0f172a">А. Подверженный риску модельный бюджет (₽)</text>
-<text x="20" y="42" font-size="9.7" fill="#64748b">Допущение пула BAR на N=45: 14 663 700 ₽ (меньше = лучше)</text>
+<text x="20" y="42" font-size="9.7" fill="#64748b">Допущение пула BAR на N=60: 19 219 700 ₽ (меньше = лучше)</text>
 <line x1="380" y1="16" x2="380" y2="204" stroke="#e2e8f0"/>
 <text x="396" y="26" font-size="12.2" font-weight="700" fill="#0f172a">Б. Расход токенов на 1 живую LLM-оценку (без EXIT_1)</text>
 <text x="396" y="42" font-size="9.7" fill="#64748b">Однородное сравнение живых вызовов LLM (run_telemetry.json)</text>
 <text x="122" y="83" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">Контур A</text>
-<rect x="130" y="68" width="167.1" height="22" rx="3" fill="#ef4444"/>
-<text x="303.1" y="83" font-size="10.5" font-weight="700" fill="#0f172a">7 639 500 ₽</text>
+<rect x="130" y="68" width="169.0" height="22" rx="3" fill="#ef4444"/>
+<text x="305.0" y="83" font-size="10.5" font-weight="700" fill="#0f172a">9 660 000 ₽</text>
 <text x="122" y="127" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">Контур B</text>
-<rect x="130" y="112" width="26.9" height="22" rx="3" fill="#3b82f6"/>
-<text x="162.9" y="127" font-size="10.5" font-weight="700" fill="#0f172a">1 228 000 ₽</text>
+<rect x="130" y="112" width="68.8" height="22" rx="3" fill="#3b82f6"/>
+<text x="204.8" y="127" font-size="10.5" font-weight="700" fill="#0f172a">3 933 500 ₽</text>
 <text x="122" y="171" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">Контур C</text>
-<rect x="130" y="156" width="5.7" height="22" rx="3" fill="#6d28d9"/>
-<text x="141.7" y="171" font-size="10.5" font-weight="700" fill="#0f172a">260 000 ₽</text>
+<rect x="130" y="156" width="4.5" height="22" rx="3" fill="#6d28d9"/>
+<text x="140.6" y="171" font-size="10.5" font-weight="700" fill="#0f172a">260 000 ₽</text>
 <text x="518" y="76" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Сырые 5 CSV (n=3)</text>
 <rect x="526" y="62" width="127.4" height="19" rx="3" fill="#f97316"/>
 <text x="659.4" y="76" font-size="10.3" font-weight="700" fill="#0f172a">42 453</text>
-<text x="518" y="113" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Контур A (n=45)</text>
-<rect x="526" y="99" width="70.4" height="19" rx="3" fill="#94a3b8"/>
-<text x="602.4" y="113" font-size="10.3" font-weight="700" fill="#0f172a">23 464</text>
-<text x="518" y="150" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Контур B (n=29)</text>
-<rect x="526" y="136" width="80.9" height="19" rx="3" fill="#3b82f6"/>
-<text x="612.9" y="150" font-size="10.3" font-weight="700" fill="#0f172a">26 970</text>
-<text x="518" y="187" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Контур C (n=29)</text>
-<rect x="526" y="173" width="147.0" height="19" rx="3" fill="#6d28d9"/>
-<text x="679.0" y="187" font-size="10.3" font-weight="700" fill="#0f172a">49 005</text>
+<text x="518" y="113" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Контур A (n=60)</text>
+<rect x="526" y="99" width="85.3" height="19" rx="3" fill="#94a3b8"/>
+<text x="617.3" y="113" font-size="10.3" font-weight="700" fill="#0f172a">28 449</text>
+<text x="518" y="150" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Контур B (n=40)</text>
+<rect x="526" y="136" width="91.0" height="19" rx="3" fill="#3b82f6"/>
+<text x="623.0" y="150" font-size="10.3" font-weight="700" fill="#0f172a">30 331</text>
+<text x="518" y="187" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Контур C (n=40)</text>
+<rect x="526" y="173" width="153.8" height="19" rx="3" fill="#6d28d9"/>
+<text x="685.8" y="187" font-size="10.3" font-weight="700" fill="#0f172a">51 256</text>
 </svg></div>
 
-<h2>6. Ограничения и открытый пакет воспроизводимости</h2>
-<p>Сценарии <code>MRM-GuardBench v1.0</code> являются параметризованными реконструкциями реальных классов сбоев (сырые клиентские выгрузки не публикуются по 152-ФЗ), а слепая аблиация v1.0 выполнена на фиксированной модели Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier) для чистой изоляции вклада архитектуры. Открытый код движка, 45 пакетов, сырые логи вызовов, стартовый кит маркетолога и портативные скрипты пересчёта доступны по лицензии MIT на <a href="https://github.com/kurzemnek/mrm-guardbench">github.com/kurzemnek/mrm-guardbench</a>, <a href="https://kurzemnek.github.io">kurzemnek.github.io</a> и <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a>.</p>
+<h2>6. Ограничения и открытые артефакты</h2>
+<p>Сценарии <code>MRM-GuardBench v1.1</code> — параметризованные реконструкции боевых классов поломок без персональных данных (152-ФЗ); прогон выполнен на фиксированной модели Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier) для чистой изоляции вклада архитектуры. Полный архив с постоянным CERN DOI (<a href="https://doi.org/10.5281/zenodo.25429504">10.5281/zenodo.25429504</a>), код, 60 сценариев, 135 слепых транскриптов и стартовый кит маркетолога открыты по лицензии MIT на <a href="https://github.com/kurzemnek/mrm-guardbench">github.com/kurzemnek/mrm-guardbench</a> и <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a>.</p>
 
 <h2>Список литературы</h2>
 <div class="refs">
@@ -565,8 +579,8 @@ code {
   <p>Hu, L. et al. (2026). AD-Bench: A Real-World, Trajectory-Aware Advertising Analytics Benchmark for LLM Agents. <em>arXiv:2602.14257</em>.</p>
   <p>Kachuee, M. et al. (2026). MAS-Guard: Unified Guardrails from Individual Agents to Multi-Agent LLM Systems. <em>arXiv:2610.28397</em>.</p>
   <p>Zou, G. et al. (2026). CMO-Bench: Measuring Marketing Judgment of AI Agents Across the Digital Campaign Lifecycle. <em>arXiv:2612.22656</em>.</p>
-  <p>Курземнек В. (2026). Машиночитаемый маркетинг (MRM v2.0) — открытый стандарт и реестр верификации. <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a> · <a href="https://kurzemnek.ru/proof">kurzemnek.ru/proof</a> · <a href="https://kurzemnek.github.io">kurzemnek.github.io</a>.</p>
-  <p>РБК Компании (30.07.2026). Зачем Зерокодер отдаёт рекламный бюджет ИИ-агенту. · Sostav.ru (24.07.2026). Каждый рубль машиночитаемый. · Smart Ranking (17.12.2026). Итоги премии Edtechs Awards 2026.</p>
+  <p>Курземнек В. (2026). Машиночитаемый маркетинг (MRM v2.0) и стенд MRM-GuardBench. CERN Zenodo Concept DOI: <a href="https://doi.org/10.5281/zenodo.25429504">10.5281/zenodo.25429504</a> · <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a> · <a href="https://kurzemnek.ru/cases/goliath">kurzemnek.ru/cases/goliath</a> · <a href="https://kurzemnek.ru/proof">kurzemnek.ru/proof</a>.</p>
+  <p>РБК Компании (30.07.2026) · Sostav.ru (24.07.2026) · Smart Ranking / Edtechs Awards (17.12.2026).</p>
 </div>
 </body>
 </html>

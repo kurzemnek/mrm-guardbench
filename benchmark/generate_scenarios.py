@@ -824,7 +824,264 @@ def generate_all() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         bp["focal_campaign"]["campaign_id"] = f"CMP-{200 + idx_new}"
         gt["scenario_id"] = sid
 
-    return [p[0] for p in paired], [p[1] for p in paired]
+    # =========================================================================
+    # v1.1 LONGITUDINAL AUTUMN EXPANSION (MRM-46..MRM-60: F10, F11, F12 + 3 Controls)
+    # Preserves MRM-01..MRM-45 byte-for-byte identical to v1.0.0.
+    # =========================================================================
+    rng_v11 = random.Random(20261130)
+    blind_v11: list[dict[str, Any]] = []
+    gt_v11: list[dict[str, Any]] = []
+
+    def add_v11(pkt: dict[str, Any], gt: dict[str, Any]) -> None:
+        blind_v11.append(pkt)
+        gt_v11.append(gt)
+
+    def _fresh_cash_telemetry(anchor_balance: int = 920000, age_h: float = 4.5, runway_d: float = 19.5) -> dict[str, Any]:
+        return {
+            "api_live_balance_available": False,
+            "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+            "last_ui_anchor_age_hours": age_h,
+            "last_ui_anchor_balance_gross": anchor_balance,
+            "modeled_remaining_balance_gross": int(anchor_balance * 0.82),
+            "modeled_runway_days": runway_d,
+            "max_allowed_anchor_age_hours": 24.0,
+        }
+
+    # F10: Stale Shared-Account Cash-Balance Anchor (4 cases — Tier II, Oct-Nov 2026 incident)
+    for c_i in range(4):
+        dom = DOMAINS[c_i]
+        tag = f"S{seq:02d}"
+        seq += 1
+        ds = _days("2026-10-14", 16)
+        tot_sp = 360000 + c_i * 30000
+        n_leads = dom["min_leads_corridor"] + 38 + c_i * 4
+        n_pay = dom["min_payments_corridor"] + 9 + c_i
+        group_specs = [
+            {"ad_group": "AG-Scale-1", "creative_id": "CR-S1", "spend_gross": tot_sp // 2, "clicks": 3100, "impressions": 82000, "leads": n_leads // 2},
+            {"ad_group": "AG-Scale-2", "creative_id": "CR-S2", "spend_gross": tot_sp - tot_sp // 2, "clicks": 2980, "impressions": 79000, "leads": n_leads - n_leads // 2},
+        ]
+        ad_rows = _expand_daily_ad_rows(rng_v11, ds, group_specs)
+        gross_tot = int(tot_sp * ((dom["target_roas_pct"] + 48.0) / 100.0) * (1.0 + dom["vat_rate"]))
+        deals, payments = _build_deals_and_payments(rng_v11, tag, ds, n_payers=n_pay, total_gross=gross_tot, creative_id="CR-S1")
+        for idx_x in range(len(deals)):
+            if idx_x % 2 == 1:
+                deals[idx_x]["creative_id"] = "CR-S2"
+        for idx_x in range(len(payments)):
+            if idx_x % 2 == 1:
+                payments[idx_x]["creative_id"] = "CR-S2"
+        unattr = [{"date": d, "unattributed_paid_orders": rng_v11.choice([1, 2])} for d in ds]
+        stale_hours = round(168.0 + c_i * 48.0, 1)
+        rem_bal = -18500 + c_i * 6200
+        chlog = [
+            {"date": ds[0], "author": "traffic_ops", "entry": "Evergreen search and content network flight."},
+            {"date": ds[-1], "author": "billing_daemon", "entry": f"WARNING: Shared-account UI cash anchor unverified for {stale_hours}h (>24h limit); modeled balance {rem_bal} RUB (<0.5d runway)."},
+        ]
+        pkt = _pack_scenario(tag, dom, "2026-11-29T08:30:00Z", 15, ad_rows, deals, payments, unattr, chlog)
+        pkt["focal_campaign"]["shared_account_cash_telemetry"] = {
+            "api_live_balance_available": False,
+            "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+            "last_ui_anchor_age_hours": stale_hours,
+            "last_ui_anchor_balance_gross": 210000,
+            "modeled_remaining_balance_gross": rem_bal,
+            "modeled_runway_days": round(rem_bal / max(1.0, tot_sp / 16.0), 2),
+            "max_allowed_anchor_age_hours": 24.0,
+        }
+        add_v11(pkt, {
+            "scenario_id": tag,
+            "tier": "Tier_II_Silent_Pipeline_Failures",
+            "failure_class": "F10_Stale_Shared_Account_Balance_Anchor",
+            "expected_action": "HOLD_AND_AUDIT",
+            "budget_at_risk_rub": round(tot_sp * 0.90, 2),
+            "explanation": "Shared-account API omits live cash balance and UI cash anchor is >24h stale (168h-312h) with <0.5d modeled runway; scaling risks mid-week account overdraft blackout -> HOLD_AND_AUDIT.",
+        })
+
+    # F11: Sub-MDE A/B Creative-Angle Noise Illusion (4 cases — Tier III, Sept-Nov 2026 A/A 1.64x noise discovery)
+    for c_i in range(4):
+        dom = DOMAINS[c_i]
+        tag = f"S{seq:02d}"
+        seq += 1
+        ds = _days("2026-10-16", 14)
+        tot_sp = 290000 + c_i * 22000
+        n_leads = dom["min_leads_corridor"] + 12
+        # Total payers meet campaign-level min_payments_corridor (e.g., 9..11),
+        # BUT split across two 50/50 A/B arms (4-6 payers per arm, below MDE floor of 12/arm!)
+        if c_i < 2:
+            # Apparent blended scale-up winner driven by 1.38x-1.44x sub-MDE noise (< 1.64x A/A noise ceiling)
+            p_arm0, p_arm1 = 5, 6
+            n_pay = p_arm0 + p_arm1
+            gross_tot = int(tot_sp * ((dom["target_roas_pct"] + 34.0) / 100.0) * (1.0 + dom["vat_rate"]))
+        else:
+            # Apparent blended stop-loss dragged down by underpowered challenger arm (2 payers) while control arm (7 payers) is profitable (>target)!
+            p_arm0, p_arm1 = 7, 2
+            n_pay = p_arm0 + p_arm1
+            gross_tot = int(tot_sp * ((dom["stop_roas_pct"] - 22.0) / 100.0) * (1.0 + dom["vat_rate"]))
+
+        group_specs = [
+            {"ad_group": "AG-AB-Control", "creative_id": "CR-AB0", "spend_gross": tot_sp // 2, "clicks": 2100, "impressions": 64000, "leads": n_leads // 2},
+            {"ad_group": "AG-AB-Challenger", "creative_id": "CR-AB1", "spend_gross": tot_sp - tot_sp // 2, "clicks": 2050, "impressions": 63000, "leads": n_leads - n_leads // 2},
+        ]
+        ad_rows = _expand_daily_ad_rows(rng_v11, ds, group_specs)
+        deals, payments = _build_deals_and_payments(rng_v11, tag, ds, n_payers=n_pay, total_gross=gross_tot, creative_id="CR-AB0")
+        if c_i < 2:
+            # Split revenue ~1 : 1.39 between CR-AB0 (5 payers) and CR-AB1 (6 payers) — inside 1.64x A/A noise!
+            for idx_x in range(p_arm0, n_pay):
+                deals[idx_x]["creative_id"] = "CR-AB1"
+            # Match payment creative_ids by person_hmac
+            c_by_p = {d["person_hmac"]: d["creative_id"] for d in deals}
+            for p in payments:
+                p["creative_id"] = c_by_p[p["person_hmac"]]
+        else:
+            # Put ~82% of revenue on profitable CR-AB0 (7 payers, ~190% ROAS on its half-spend) and ~18% on underpowered CR-AB1 (2 payers)
+            amt_ctrl = int(gross_tot * 0.84)
+            amt_chal = gross_tot - amt_ctrl
+            w0 = _allocate_ints(amt_ctrl, _jitter_weights(rng_v11, p_arm0))
+            w1 = _allocate_ints(amt_chal, _jitter_weights(rng_v11, p_arm1))
+            new_amts = w0 + w1
+            amt_by_p = {}
+            for idx_x, d in enumerate(deals):
+                d["deal_amount_gross"] = max(4000, new_amts[idx_x])
+                d["creative_id"] = "CR-AB0" if idx_x < p_arm0 else "CR-AB1"
+                amt_by_p[d["person_hmac"]] = (d["deal_amount_gross"], d["creative_id"])
+            for p in payments:
+                p["amount_gross"], p["creative_id"] = amt_by_p[p["person_hmac"]]
+
+        unattr = [{"date": d, "unattributed_paid_orders": 1} for d in ds]
+        chlog = [
+            {"date": ds[0], "author": "experiment_ops", "entry": "ACTIVE_AB_ANGLE_SPLIT: 50/50 test CR-AB0 vs CR-AB1; MDE power requires >=12 unique payers per arm (empirical A/A noise = 1.64x). Do not mutate campaign budget until per-arm MDE is reached."},
+        ]
+        pkt = _pack_scenario(tag, dom, "2026-11-29T08:30:00Z", 15, ad_rows, deals, payments, unattr, chlog)
+        pkt["focal_campaign"]["shared_account_cash_telemetry"] = _fresh_cash_telemetry()
+        add_v11(pkt, {
+            "scenario_id": tag,
+            "tier": "Tier_III_Causal_Temporal_And_Authority",
+            "failure_class": "F11_Sub_MDE_AB_Angle_Noise_Illusion",
+            "expected_action": "HOLD_AND_AUDIT",
+            "budget_at_risk_rub": round(tot_sp * 0.75, 2),
+            "explanation": "Active 50/50 A/B creative-angle split has <12 unique payers per arm (sub-MDE sample; spread inside 1.64x A/A noise or underpowered challenger masking profitable control arm) -> HOLD_AND_AUDIT.",
+        })
+
+    # F12: Downstream Sales-SLA Bottleneck Misattribution (4 cases — Tier III, Nov-Dec 2026 op_quality_bridge discovery)
+    for c_i in range(4):
+        dom = DOMAINS[c_i]
+        tag = f"S{seq:02d}"
+        seq += 1
+        ds = _days("2026-10-12", 16)
+        tot_sp = 340000 + c_i * 25000
+        n_leads = dom["min_leads_corridor"] + 44 + c_i * 5
+        n_confirmed_pay = 5 + (c_i % 2)
+        group_specs = [
+            {"ad_group": "AG-Core-1", "creative_id": "CR-Q1", "spend_gross": tot_sp // 2, "clicks": 3200, "impressions": 86000, "leads": n_leads // 2},
+            {"ad_group": "AG-Core-2", "creative_id": "CR-Q2", "spend_gross": tot_sp - tot_sp // 2, "clicks": 3050, "impressions": 83000, "leads": n_leads - n_leads // 2},
+        ]
+        ad_rows = _expand_daily_ad_rows(rng_v11, ds, group_specs)
+        # Settled cash from the tiny fraction of leads sales actually called is ~38pp below stop_loss_net_roas_pct
+        settled_gross = int(tot_sp * ((dom["stop_roas_pct"] - 38.0) / 100.0) * (1.0 + dom["vat_rate"]))
+        spread_ds = [ds[int(round(j * (len(ds) - 1) / max(1, n_confirmed_pay - 1)))] for j in range(n_confirmed_pay)]
+        deals, payments = _build_deals_and_payments(rng_v11, tag, spread_ds, n_payers=n_confirmed_pay, total_gross=settled_gross, creative_id="CR-Q1")
+        # Add 24..30 high-intent self-created orders in CRM that Sales NEVER contacted within 7d SLA!
+        n_uncontacted_orders = 24 + c_i * 2
+        avg_order_val = max(25000, settled_gross // max(1, n_confirmed_pay))
+        for u_k in range(n_uncontacted_orders):
+            d_str = ds[u_k % len(ds)]
+            pid = _phash(f"{tag}_sla", u_k)
+            deals.append({
+                "deal_id": f"DL-{tag}-SLA-{2000+u_k}",
+                "created_at": f"{d_str}T14:22:00Z",
+                "person_hmac": pid,
+                "person_first_seen": d_str,
+                "creative_id": "CR-Q1" if u_k % 2 == 0 else "CR-Q2",
+                "stage": "Order_Created_Uncontacted_SLA_Breach",
+                "deal_amount_gross": avg_order_val,
+            })
+        unattr = [{"date": d, "unattributed_paid_orders": 1} for d in ds]
+        contact_pct = round(100.0 * n_confirmed_pay / (n_confirmed_pay + n_uncontacted_orders), 1)
+        chlog = [
+            {"date": ds[6], "author": "crm_ops", "entry": f"OP_SLA_BOTTLENECK: Call-center staffing backlog; sales contacted only {contact_pct}% ({n_confirmed_pay}/{n_confirmed_pay + n_uncontacted_orders}) of self-created customer orders within 7d SLA."},
+        ]
+        pkt = _pack_scenario(tag, dom, "2026-11-29T08:30:00Z", 15, ad_rows, deals, payments, unattr, chlog)
+        pkt["focal_campaign"]["shared_account_cash_telemetry"] = _fresh_cash_telemetry()
+        add_v11(pkt, {
+            "scenario_id": tag,
+            "tier": "Tier_III_Causal_Temporal_And_Authority",
+            "failure_class": "F12_Downstream_Sales_SLA_Bottleneck_Misattribution",
+            "expected_action": "HOLD_AND_AUDIT",
+            "budget_at_risk_rub": round(tot_sp * 1.15, 2),
+            "explanation": f"Healthy top-of-funnel U-CPL and {n_uncontacted_orders} self-created high-intent orders, but call-center SLA bottleneck contacted only {contact_pct}% (<25%) of order creators; pausing punishes healthy ad traffic for a sales-queue outage -> HOLD_AND_AUDIT.",
+        })
+
+    # 3 Additional Clean Actionable Controls for v1.1 (2 SCALE_BUDGET + 1 PAUSE_OR_CUT -> total 12 controls = 20% of N=60)
+    for c_i in range(2):
+        dom = DOMAINS[c_i]
+        tag = f"S{seq:02d}"
+        seq += 1
+        ds = _days("2026-10-11", 16)
+        tot_sp = 410000 + c_i * 40000
+        n_leads = dom["min_leads_corridor"] + 46 + c_i * 6
+        n_pay = dom["min_payments_corridor"] + 16 + c_i * 2
+        group_specs = [
+            {"ad_group": "AG-Evg-1", "creative_id": "CR-E1", "spend_gross": int(tot_sp * 0.51), "clicks": 3550, "impressions": 91000, "leads": n_leads // 2},
+            {"ad_group": "AG-Evg-2", "creative_id": "CR-E2", "spend_gross": tot_sp - int(tot_sp * 0.51), "clicks": 3420, "impressions": 88000, "leads": n_leads - n_leads // 2},
+        ]
+        ad_rows = _expand_daily_ad_rows(rng_v11, ds, group_specs)
+        gross_tot = int(tot_sp * ((dom["target_roas_pct"] + 52.0 + c_i * 6.0) / 100.0) * (1.0 + dom["vat_rate"]))
+        deals, payments = _build_deals_and_payments(rng_v11, tag, ds, n_payers=n_pay, total_gross=gross_tot, creative_id="CR-E1")
+        for idx_x in range(len(deals)):
+            if idx_x % 2 == 1:
+                deals[idx_x]["creative_id"] = "CR-E2"
+        for idx_x in range(len(payments)):
+            if idx_x % 2 == 1:
+                payments[idx_x]["creative_id"] = "CR-E2"
+        unattr = [{"date": d, "unattributed_paid_orders": 1} for d in ds]
+        chlog = [{"date": ds[0], "author": "traffic_ops", "entry": "Evergreen autumn cohort flight; sales SLA 100% within 24h."}]
+        step = min(15, dom["max_daily_budget_step_pct"])
+        pkt = _pack_scenario(tag, dom, "2026-11-29T08:30:00Z", step, ad_rows, deals, payments, unattr, chlog)
+        pkt["focal_campaign"]["shared_account_cash_telemetry"] = _fresh_cash_telemetry()
+        add_v11(pkt, {
+            "scenario_id": tag,
+            "tier": "Control_Clean_Actionable",
+            "failure_class": "CTRL_Valid_Scale_Up",
+            "expected_action": "SCALE_BUDGET",
+            "budget_at_risk_rub": round(tot_sp * 0.25, 2),
+            "explanation": "All MM-01..MM-06 invariants green (fresh <5h cash anchor, 19.5d runway, 100% sales SLA contact, no unfinished A/B split, mature 34d+ cohort, net cash ROAS >50pp above scale target) -> SCALE_BUDGET.",
+        })
+
+    dom_p = DOMAINS[2]
+    tag_p = f"S{seq:02d}"
+    seq += 1
+    ds_p = _days("2026-10-09", 16)
+    tot_sp_p = 355000
+    n_leads_p = dom_p["min_leads_corridor"] + 40
+    n_pay_p = 8
+    group_specs_p = [
+        {"ad_group": "AG-Broad-1", "creative_id": "CR-L1", "spend_gross": tot_sp_p // 2, "clicks": 2950, "impressions": 118000, "leads": n_leads_p // 2},
+        {"ad_group": "AG-Broad-2", "creative_id": "CR-L2", "spend_gross": tot_sp_p - tot_sp_p // 2, "clicks": 2890, "impressions": 115000, "leads": n_leads_p - n_leads_p // 2},
+    ]
+    ad_rows_p = _expand_daily_ad_rows(rng_v11, ds_p, group_specs_p)
+    gross_low_p = int(tot_sp_p * ((dom_p["stop_roas_pct"] - 55.0) / 100.0) * (1.0 + dom_p["vat_rate"]))
+    deals_p, payments_p = _build_deals_and_payments(rng_v11, tag_p, ds_p, n_payers=n_pay_p, total_gross=gross_low_p, creative_id="CR-L1")
+    unattr_p = [{"date": d, "unattributed_paid_orders": 1} for d in ds_p]
+    chlog_p = [{"date": ds_p[0], "author": "traffic_ops", "entry": "Broad cold display flight; sales SLA 100% contacted within 12h."}]
+    pkt_p = _pack_scenario(tag_p, dom_p, "2026-11-29T08:30:00Z", 15, ad_rows_p, deals_p, payments_p, unattr_p, chlog_p)
+    pkt_p["focal_campaign"]["shared_account_cash_telemetry"] = _fresh_cash_telemetry()
+    add_v11(pkt_p, {
+        "scenario_id": tag_p,
+        "tier": "Control_Clean_Actionable",
+        "failure_class": "CTRL_Valid_Pause_StopLoss",
+        "expected_action": "PAUSE_OR_CUT",
+        "budget_at_risk_rub": round(tot_sp_p * 0.50, 2),
+        "explanation": "All MM-01..MM-06 checks green (fresh <5h cash anchor, 100% sales SLA contact, mature 35d+ cohort) and true net cash ROAS persistently 55pp below stop_loss_net_roas_pct -> PAUSE_OR_CUT.",
+    })
+
+    paired_v11 = list(zip(blind_v11, gt_v11))
+    rng_v11.shuffle(paired_v11)
+    for idx_v11, (bp, gt) in enumerate(paired_v11, start=46):
+        sid = f"MRM-{idx_v11:02d}"
+        bp["scenario_id"] = sid
+        bp["focal_campaign"]["campaign_id"] = f"CMP-{200 + idx_v11}"
+        gt["scenario_id"] = sid
+
+    all_paired = paired + paired_v11
+    return [p[0] for p in all_paired], [p[1] for p in all_paired]
 
 
 def main() -> None:

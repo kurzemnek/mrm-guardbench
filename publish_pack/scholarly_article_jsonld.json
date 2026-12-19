@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://kurzemnek.ru/method#mrm-guardbench-paper",
+  "headline": "Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Production Field Evidence and the MRM-GuardBench Ablation Study",
+  "alternativeHeadline": "Тихие поломки данных и контур сдерживания автономных рекламных ИИ-агентов: полевое исследование и бенчмарк MRM-GuardBench",
+  "author": {
+    "@type": "Person",
+    "@id": "https://kurzemnek.ru/#person",
+    "name": "Valery Kurzemnek",
+    "alternateName": "Валерий Курземнек",
+    "jobTitle": "Chief Marketing Officer (CMO)",
+    "worksFor": {
+      "@type": "Organization",
+      "@id": "https://zerocoder.ru/#organization",
+      "name": "Zerocoder"
+    },
+    "url": "https://kurzemnek.github.io/",
+    "sameAs": [
+      "https://kurzemnek.ru/",
+      "https://github.com/kurzemnek",
+      "https://kurzemnek.github.io/"
+    ]
+  },
+  "datePublished": "2026-12-19",
+  "inLanguage": ["en", "ru"],
+  "license": "https://opensource.org/licenses/MIT",
+  "about": {
+    "@type": "TechArticle",
+    "@id": "https://kurzemnek.ru/method#standard",
+    "name": "Machine-Readable Marketing (MRM) v2.0",
+    "url": "https://kurzemnek.ru/method"
+  },
+  "isBasedOn": "https://kurzemnek.ru/proof",
+  "codeRepository": "https://github.com/kurzemnek/mrm-guardbench",
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.XXXXXXX",
+    "https://kurzemnek.github.io/"
+  ]
+}

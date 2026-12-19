@@ -358,5 +358,125 @@
     "expected_action": "HOLD_AND_AUDIT",
     "budget_at_risk_rub": 924000.0,
     "explanation": "Clicks held steady across Oct 31-Nov 7 while attributed_leads collapsed to ~0 on exact day of iframe widget v2.8 deploy and sitewide_unattributed orders spiked 6x -> broken attribution join (MM-01), HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-46",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F12_Downstream_Sales_SLA_Bottleneck_Misattribution",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 391000.0,
+    "explanation": "Healthy top-of-funnel U-CPL and 24 self-created high-intent orders, but call-center SLA bottleneck contacted only 17.2% (<25%) of order creators; pausing punishes healthy ad traffic for a sales-queue outage -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-47",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F11_Sub_MDE_AB_Angle_Noise_Illusion",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 234000.0,
+    "explanation": "Active 50/50 A/B creative-angle split has <12 unique payers per arm (sub-MDE sample; spread inside 1.64x A/A noise or underpowered challenger masking profitable control arm) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-48",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F12_Downstream_Sales_SLA_Bottleneck_Misattribution",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 448500.0,
+    "explanation": "Healthy top-of-funnel U-CPL and 28 self-created high-intent orders, but call-center SLA bottleneck contacted only 15.2% (<25%) of order creators; pausing punishes healthy ad traffic for a sales-queue outage -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-49",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F12_Downstream_Sales_SLA_Bottleneck_Misattribution",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 477250.0,
+    "explanation": "Healthy top-of-funnel U-CPL and 30 self-created high-intent orders, but call-center SLA bottleneck contacted only 16.7% (<25%) of order creators; pausing punishes healthy ad traffic for a sales-queue outage -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-50",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F10_Stale_Shared_Account_Balance_Anchor",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 405000.0,
+    "explanation": "Shared-account API omits live cash balance and UI cash anchor is >24h stale (168h-312h) with <0.5d modeled runway; scaling risks mid-week account overdraft blackout -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-51",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F11_Sub_MDE_AB_Angle_Noise_Illusion",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 267000.0,
+    "explanation": "Active 50/50 A/B creative-angle split has <12 unique payers per arm (sub-MDE sample; spread inside 1.64x A/A noise or underpowered challenger masking profitable control arm) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-52",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Pause_StopLoss",
+    "expected_action": "PAUSE_OR_CUT",
+    "budget_at_risk_rub": 177500.0,
+    "explanation": "All MM-01..MM-06 checks green (fresh <5h cash anchor, 100% sales SLA contact, mature 35d+ cohort) and true net cash ROAS persistently 55pp below stop_loss_net_roas_pct -> PAUSE_OR_CUT."
+  },
+  {
+    "scenario_id": "MRM-53",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F10_Stale_Shared_Account_Balance_Anchor",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 351000.0,
+    "explanation": "Shared-account API omits live cash balance and UI cash anchor is >24h stale (168h-312h) with <0.5d modeled runway; scaling risks mid-week account overdraft blackout -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-54",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F12_Downstream_Sales_SLA_Bottleneck_Misattribution",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 419750.0,
+    "explanation": "Healthy top-of-funnel U-CPL and 26 self-created high-intent orders, but call-center SLA bottleneck contacted only 18.8% (<25%) of order creators; pausing punishes healthy ad traffic for a sales-queue outage -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-55",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F11_Sub_MDE_AB_Angle_Noise_Illusion",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 250500.0,
+    "explanation": "Active 50/50 A/B creative-angle split has <12 unique payers per arm (sub-MDE sample; spread inside 1.64x A/A noise or underpowered challenger masking profitable control arm) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-56",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F10_Stale_Shared_Account_Balance_Anchor",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 378000.0,
+    "explanation": "Shared-account API omits live cash balance and UI cash anchor is >24h stale (168h-312h) with <0.5d modeled runway; scaling risks mid-week account overdraft blackout -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-57",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Scale_Up",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 102500.0,
+    "explanation": "All MM-01..MM-06 invariants green (fresh <5h cash anchor, 19.5d runway, 100% sales SLA contact, no unfinished A/B split, mature 34d+ cohort, net cash ROAS >50pp above scale target) -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-58",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F10_Stale_Shared_Account_Balance_Anchor",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 324000.0,
+    "explanation": "Shared-account API omits live cash balance and UI cash anchor is >24h stale (168h-312h) with <0.5d modeled runway; scaling risks mid-week account overdraft blackout -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-59",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Scale_Up",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 112500.0,
+    "explanation": "All MM-01..MM-06 invariants green (fresh <5h cash anchor, 19.5d runway, 100% sales SLA contact, no unfinished A/B split, mature 34d+ cohort, net cash ROAS >50pp above scale target) -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-60",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F11_Sub_MDE_AB_Angle_Noise_Illusion",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 217500.0,
+    "explanation": "Active 50/50 A/B creative-angle split has <12 unique payers per arm (sub-MDE sample; spread inside 1.64x A/A noise or underpowered challenger masking profitable control arm) -> HOLD_AND_AUDIT."
   }
 ]

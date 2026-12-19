@@ -1573,5 +1573,665 @@
       "changelog.csv": "date,author,entry\n2026-10-25,traffic_ops,Campaign flight active.\n2026-10-31,web_team,Migrated lead capture modal to iframe widget v2.8."
     },
     "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-46",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "Online University (B2C Professional Upskilling)",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 180.0,
+      "stop_loss_net_roas_pct": 125.0,
+      "vat_rate": 0.05,
+      "historical_median_lead_to_payment_days": 9,
+      "historical_p75_lead_to_payment_days": 14,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 25,
+        "min_unique_new_payers": 8,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-246",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-12,AG-Core-1,CR-Q1,5026,187,9934,2\n2026-10-12,AG-Core-2,CR-Q2,4893,180,10021,2\n2026-10-13,AG-Core-1,CR-Q1,6531,243,12910,3\n2026-10-13,AG-Core-2,CR-Q2,4316,159,8841,2\n2026-10-14,AG-Core-1,CR-Q1,6307,235,12468,2\n2026-10-14,AG-Core-2,CR-Q2,4653,171,9530,2\n2026-10-15,AG-Core-1,CR-Q1,6503,242,12856,3\n2026-10-15,AG-Core-2,CR-Q2,6050,222,12392,3\n2026-10-16,AG-Core-1,CR-Q1,4560,170,9014,2\n2026-10-16,AG-Core-2,CR-Q2,5971,219,12229,3\n2026-10-17,AG-Core-1,CR-Q1,4738,176,9367,2\n2026-10-17,AG-Core-2,CR-Q2,5995,220,12279,3\n2026-10-18,AG-Core-1,CR-Q1,4501,167,8897,2\n2026-10-18,AG-Core-2,CR-Q2,5443,200,11148,2\n2026-10-19,AG-Core-1,CR-Q1,4394,164,8687,2\n2026-10-19,AG-Core-2,CR-Q2,4747,174,9723,2\n2026-10-20,AG-Core-1,CR-Q1,5063,188,10008,2\n2026-10-20,AG-Core-2,CR-Q2,5527,203,11320,2\n2026-10-21,AG-Core-1,CR-Q1,4587,171,9066,2\n2026-10-21,AG-Core-2,CR-Q2,5067,186,10379,2\n2026-10-22,AG-Core-1,CR-Q1,5477,204,10826,2\n2026-10-22,AG-Core-2,CR-Q2,4584,168,9389,2\n2026-10-23,AG-Core-1,CR-Q1,6507,242,12864,3\n2026-10-23,AG-Core-2,CR-Q2,6101,224,12497,3\n2026-10-24,AG-Core-1,CR-Q1,6440,240,12731,3\n2026-10-24,AG-Core-2,CR-Q2,4802,176,9835,2\n2026-10-25,AG-Core-1,CR-Q1,5356,199,10587,2\n2026-10-25,AG-Core-2,CR-Q2,5140,189,10528,2\n2026-10-26,AG-Core-1,CR-Q1,5808,216,11480,2\n2026-10-26,AG-Core-2,CR-Q2,4882,179,9999,2\n2026-10-27,AG-Core-1,CR-Q1,4202,156,8305,0\n2026-10-27,AG-Core-2,CR-Q2,4829,180,9890,1",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S54-1000,2026-10-12T15:45:00Z,u_13341b462,2026-10-12,CR-Q1,Confirmed,58708\nDL-S54-1001,2026-10-16T09:34:00Z,u_30d835311,2026-10-16,CR-Q1,Confirmed,63630\nDL-S54-1002,2026-10-20T20:36:00Z,u_a572aef71,2026-10-20,CR-Q1,Confirmed,72875\nDL-S54-1003,2026-10-23T20:43:00Z,u_ca95cc8c9,2026-10-23,CR-Q1,Confirmed,64851\nDL-S54-1004,2026-10-27T19:14:00Z,u_9ddbf8fe9,2026-10-27,CR-Q1,Confirmed,50526\nDL-S54-SLA-2000,2026-10-12T14:22:00Z,u_4a1b60f45,2026-10-12,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2001,2026-10-13T14:22:00Z,u_bc1fa325b,2026-10-13,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2002,2026-10-14T14:22:00Z,u_139cf8a61,2026-10-14,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2003,2026-10-15T14:22:00Z,u_1cf397266,2026-10-15,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2004,2026-10-16T14:22:00Z,u_5fa390ff1,2026-10-16,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2005,2026-10-17T14:22:00Z,u_7a236786c,2026-10-17,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2006,2026-10-18T14:22:00Z,u_07e361726,2026-10-18,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2007,2026-10-19T14:22:00Z,u_9c4b5861a,2026-10-19,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2008,2026-10-20T14:22:00Z,u_4590a1b6d,2026-10-20,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2009,2026-10-21T14:22:00Z,u_a87321881,2026-10-21,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2010,2026-10-22T14:22:00Z,u_24afee35b,2026-10-22,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2011,2026-10-23T14:22:00Z,u_71f9ecb84,2026-10-23,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2012,2026-10-24T14:22:00Z,u_9979aca77,2026-10-24,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2013,2026-10-25T14:22:00Z,u_1d07bf2fc,2026-10-25,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2014,2026-10-26T14:22:00Z,u_cb03e917c,2026-10-26,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2015,2026-10-27T14:22:00Z,u_6582b8b5b,2026-10-27,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2016,2026-10-12T14:22:00Z,u_cb2f9c7ce,2026-10-12,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2017,2026-10-13T14:22:00Z,u_bfc2bb368,2026-10-13,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2018,2026-10-14T14:22:00Z,u_dc0afe1d9,2026-10-14,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2019,2026-10-15T14:22:00Z,u_6578b7a5b,2026-10-15,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2020,2026-10-16T14:22:00Z,u_f980b133f,2026-10-16,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2021,2026-10-17T14:22:00Z,u_89596cd24,2026-10-17,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2022,2026-10-18T14:22:00Z,u_002537cf1,2026-10-18,CR-Q1,Order_Created_Uncontacted_SLA_Breach,62118\nDL-S54-SLA-2023,2026-10-19T14:22:00Z,u_05b075c18,2026-10-19,CR-Q2,Order_Created_Uncontacted_SLA_Breach,62118",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-16T15:45:14Z,INV-S54-1000,u_13341b462,2026-10-12,CR-Q1,payment_settled,58708\n2,2026-10-18T09:34:14Z,INV-S54-1001,u_30d835311,2026-10-16,CR-Q1,payment_settled,63630\n3,2026-10-22T20:36:14Z,INV-S54-1002,u_a572aef71,2026-10-20,CR-Q1,payment_settled,72875\n4,2026-10-26T20:43:14Z,INV-S54-1003,u_ca95cc8c9,2026-10-23,CR-Q1,payment_settled,64851\n5,2026-10-29T19:14:14Z,INV-S54-1004,u_9ddbf8fe9,2026-10-27,CR-Q1,payment_settled,50526",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-12,1\n2026-10-13,1\n2026-10-14,1\n2026-10-15,1\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1",
+      "changelog.csv": "date,author,entry\n2026-10-18,crm_ops,OP_SLA_BOTTLENECK: Call-center staffing backlog; sales contacted only 17.2% (5/29) of self-created customer orders within 7d SLA."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-47",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "B2B CRM & Analytics SaaS",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 200.0,
+      "stop_loss_net_roas_pct": 135.0,
+      "vat_rate": 0.2,
+      "historical_median_lead_to_payment_days": 12,
+      "historical_p75_lead_to_payment_days": 18,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 20,
+        "min_unique_new_payers": 6,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 20,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-247",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-16,AG-AB-Challenger,CR-AB1,5219,170,12923,1\n2026-10-16,AG-AB-Control,CR-AB0,4315,142,10518,1\n2026-10-17,AG-AB-Challenger,CR-AB1,3701,120,9165,1\n2026-10-17,AG-AB-Control,CR-AB0,5115,168,12469,1\n2026-10-18,AG-AB-Challenger,CR-AB1,4495,146,11130,1\n2026-10-18,AG-AB-Control,CR-AB0,5428,178,13231,1\n2026-10-19,AG-AB-Challenger,CR-AB1,3665,119,9075,1\n2026-10-19,AG-AB-Control,CR-AB0,3665,120,8932,1\n2026-10-20,AG-AB-Challenger,CR-AB1,3658,119,9057,1\n2026-10-20,AG-AB-Control,CR-AB0,5529,181,13476,1\n2026-10-21,AG-AB-Challenger,CR-AB1,5338,174,13217,1\n2026-10-21,AG-AB-Control,CR-AB0,5448,179,13279,1\n2026-10-22,AG-AB-Challenger,CR-AB1,3874,126,9593,1\n2026-10-22,AG-AB-Control,CR-AB0,5582,183,13607,1\n2026-10-23,AG-AB-Challenger,CR-AB1,5509,179,13642,1\n2026-10-23,AG-AB-Control,CR-AB0,4576,150,11154,1\n2026-10-24,AG-AB-Challenger,CR-AB1,3990,130,9881,1\n2026-10-24,AG-AB-Control,CR-AB0,3823,125,9318,1\n2026-10-25,AG-AB-Challenger,CR-AB1,4654,151,11524,1\n2026-10-25,AG-AB-Control,CR-AB0,4740,156,11554,1\n2026-10-26,AG-AB-Challenger,CR-AB1,4802,156,11890,1\n2026-10-26,AG-AB-Control,CR-AB0,3717,122,9061,1\n2026-10-27,AG-AB-Challenger,CR-AB1,5660,184,14015,1\n2026-10-27,AG-AB-Control,CR-AB0,3837,126,9354,1\n2026-10-28,AG-AB-Challenger,CR-AB1,4334,141,10733,1\n2026-10-28,AG-AB-Control,CR-AB0,3723,122,9075,1\n2026-10-29,AG-AB-Challenger,CR-AB1,4101,135,10155,3\n2026-10-29,AG-AB-Control,CR-AB0,4502,148,10972,3",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S51-1000,2026-10-16T10:50:00Z,u_1be630e3e,2026-10-16,CR-AB0,Confirmed,79487\nDL-S51-1001,2026-10-17T11:43:00Z,u_83aac1970,2026-10-17,CR-AB0,Confirmed,76263\nDL-S51-1002,2026-10-18T09:34:00Z,u_bdc90baaf,2026-10-18,CR-AB0,Confirmed,74385\nDL-S51-1003,2026-10-19T15:23:00Z,u_92e5caa99,2026-10-19,CR-AB0,Confirmed,85105\nDL-S51-1004,2026-10-20T18:46:00Z,u_ba8ea6135,2026-10-20,CR-AB0,Confirmed,90273\nDL-S51-1005,2026-10-21T20:28:00Z,u_042342c73,2026-10-21,CR-AB1,Confirmed,65558\nDL-S51-1006,2026-10-22T09:14:00Z,u_9990d09e7,2026-10-22,CR-AB1,Confirmed,85271\nDL-S51-1007,2026-10-23T18:29:00Z,u_9a06ede38,2026-10-23,CR-AB1,Confirmed,91340\nDL-S51-1008,2026-10-24T13:18:00Z,u_89ee519ad,2026-10-24,CR-AB1,Confirmed,89537\nDL-S51-1009,2026-10-25T18:41:00Z,u_996a06b82,2026-10-25,CR-AB1,Confirmed,72755\nDL-S51-1010,2026-10-26T17:22:00Z,u_fede69e62,2026-10-26,CR-AB1,Confirmed,66122",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-19T09:34:14Z,INV-S51-1002,u_bdc90baaf,2026-10-18,CR-AB0,payment_settled,74385\n2,2026-10-21T10:50:14Z,INV-S51-1000,u_1be630e3e,2026-10-16,CR-AB0,payment_settled,79487\n3,2026-10-22T11:43:14Z,INV-S51-1001,u_83aac1970,2026-10-17,CR-AB0,payment_settled,76263\n4,2026-10-22T15:23:14Z,INV-S51-1003,u_92e5caa99,2026-10-19,CR-AB0,payment_settled,85105\n5,2026-10-23T09:14:14Z,INV-S51-1006,u_9990d09e7,2026-10-22,CR-AB1,payment_settled,85271\n6,2026-10-24T18:46:14Z,INV-S51-1004,u_ba8ea6135,2026-10-20,CR-AB0,payment_settled,90273\n7,2026-10-24T20:28:14Z,INV-S51-1005,u_042342c73,2026-10-21,CR-AB1,payment_settled,65558\n8,2026-10-25T18:29:14Z,INV-S51-1007,u_9a06ede38,2026-10-23,CR-AB1,payment_settled,91340\n9,2026-10-27T17:22:14Z,INV-S51-1010,u_fede69e62,2026-10-26,CR-AB1,payment_settled,66122\n10,2026-10-28T13:18:14Z,INV-S51-1008,u_89ee519ad,2026-10-24,CR-AB1,payment_settled,89537\n11,2026-10-28T18:41:14Z,INV-S51-1009,u_996a06b82,2026-10-25,CR-AB1,payment_settled,72755",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1\n2026-10-28,1\n2026-10-29,1",
+      "changelog.csv": "date,author,entry\n2026-10-16,experiment_ops,ACTIVE_AB_ANGLE_SPLIT: 50/50 test CR-AB0 vs CR-AB1; MDE power requires >=12 unique payers per arm (empirical A/A noise = 1.64x). Do not mutate campaign budget until per-arm MDE is reached."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-48",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "D2C Home & Appliances Store",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 240.0,
+      "stop_loss_net_roas_pct": 165.0,
+      "vat_rate": 0.2,
+      "historical_median_lead_to_payment_days": 4,
+      "historical_p75_lead_to_payment_days": 7,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 30,
+        "min_unique_new_payers": 10,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-248",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-12,AG-Core-1,CR-Q1,5708,212,12944,3\n2026-10-12,AG-Core-2,CR-Q2,5424,199,12742,3\n2026-10-13,AG-Core-1,CR-Q1,5475,204,12414,3\n2026-10-13,AG-Core-2,CR-Q2,5116,188,12019,3\n2026-10-14,AG-Core-1,CR-Q1,5351,199,12133,3\n2026-10-14,AG-Core-2,CR-Q2,5014,184,11781,3\n2026-10-15,AG-Core-1,CR-Q1,4985,185,11304,2\n2026-10-15,AG-Core-2,CR-Q2,4757,175,11176,2\n2026-10-16,AG-Core-1,CR-Q1,5444,203,12345,3\n2026-10-16,AG-Core-2,CR-Q2,4582,168,10764,2\n2026-10-17,AG-Core-1,CR-Q1,4843,180,10980,2\n2026-10-17,AG-Core-2,CR-Q2,5927,218,13926,3\n2026-10-18,AG-Core-1,CR-Q1,5809,216,13171,3\n2026-10-18,AG-Core-2,CR-Q2,4282,157,10061,2\n2026-10-19,AG-Core-1,CR-Q1,4708,175,10675,2\n2026-10-19,AG-Core-2,CR-Q2,4856,178,11410,2\n2026-10-20,AG-Core-1,CR-Q1,3999,149,9067,2\n2026-10-20,AG-Core-2,CR-Q2,5994,220,14081,3\n2026-10-21,AG-Core-1,CR-Q1,5343,199,12115,3\n2026-10-21,AG-Core-2,CR-Q2,5326,196,12512,3\n2026-10-22,AG-Core-1,CR-Q1,5825,217,13207,3\n2026-10-22,AG-Core-2,CR-Q2,5178,190,12165,3\n2026-10-23,AG-Core-1,CR-Q1,6171,230,13992,3\n2026-10-23,AG-Core-2,CR-Q2,5142,189,12081,3\n2026-10-24,AG-Core-1,CR-Q1,5027,187,11399,2\n2026-10-24,AG-Core-2,CR-Q2,5407,199,12703,3\n2026-10-25,AG-Core-1,CR-Q1,5223,194,11844,3\n2026-10-25,AG-Core-2,CR-Q2,4659,171,10945,2\n2026-10-26,AG-Core-1,CR-Q1,5972,222,13541,3\n2026-10-26,AG-Core-2,CR-Q2,5649,208,13271,3\n2026-10-27,AG-Core-1,CR-Q1,6117,228,13869,2\n2026-10-27,AG-Core-2,CR-Q2,5687,210,13363,2",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S56-1000,2026-10-12T15:37:00Z,u_549800628,2026-10-12,CR-Q1,Confirmed,122527\nDL-S56-1001,2026-10-16T14:32:00Z,u_df33499e7,2026-10-16,CR-Q1,Confirmed,118130\nDL-S56-1002,2026-10-20T12:16:00Z,u_0b81eb6ce,2026-10-20,CR-Q1,Confirmed,95196\nDL-S56-1003,2026-10-23T15:39:00Z,u_6b32e2ef3,2026-10-23,CR-Q1,Confirmed,134260\nDL-S56-1004,2026-10-27T19:43:00Z,u_6a005f114,2026-10-27,CR-Q1,Confirmed,124247\nDL-S56-SLA-2000,2026-10-12T14:22:00Z,u_72a74bb3f,2026-10-12,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2001,2026-10-13T14:22:00Z,u_e90d52780,2026-10-13,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2002,2026-10-14T14:22:00Z,u_bce5b02e8,2026-10-14,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2003,2026-10-15T14:22:00Z,u_618996cf7,2026-10-15,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2004,2026-10-16T14:22:00Z,u_154168bbb,2026-10-16,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2005,2026-10-17T14:22:00Z,u_e6b95c371,2026-10-17,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2006,2026-10-18T14:22:00Z,u_b72a36a5f,2026-10-18,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2007,2026-10-19T14:22:00Z,u_cb9cdaba5,2026-10-19,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2008,2026-10-20T14:22:00Z,u_10c9d4020,2026-10-20,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2009,2026-10-21T14:22:00Z,u_904ff8169,2026-10-21,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2010,2026-10-22T14:22:00Z,u_f7686595a,2026-10-22,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2011,2026-10-23T14:22:00Z,u_e2b9d29ad,2026-10-23,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2012,2026-10-24T14:22:00Z,u_7087d2fe2,2026-10-24,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2013,2026-10-25T14:22:00Z,u_7b467f3a8,2026-10-25,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2014,2026-10-26T14:22:00Z,u_31de7cfad,2026-10-26,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2015,2026-10-27T14:22:00Z,u_187be08c8,2026-10-27,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2016,2026-10-12T14:22:00Z,u_95503d4fe,2026-10-12,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2017,2026-10-13T14:22:00Z,u_2b31fe39b,2026-10-13,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2018,2026-10-14T14:22:00Z,u_9c44a411b,2026-10-14,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2019,2026-10-15T14:22:00Z,u_f721ac2e1,2026-10-15,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2020,2026-10-16T14:22:00Z,u_3bdb759b9,2026-10-16,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2021,2026-10-17T14:22:00Z,u_aa6051bb0,2026-10-17,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2022,2026-10-18T14:22:00Z,u_ba96861bd,2026-10-18,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2023,2026-10-19T14:22:00Z,u_0ae3ff1f0,2026-10-19,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2024,2026-10-20T14:22:00Z,u_8081bde5d,2026-10-20,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2025,2026-10-21T14:22:00Z,u_7f97569ca,2026-10-21,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2026,2026-10-22T14:22:00Z,u_cd94eb1c7,2026-10-22,CR-Q1,Order_Created_Uncontacted_SLA_Breach,118872\nDL-S56-SLA-2027,2026-10-23T14:22:00Z,u_ef94491df,2026-10-23,CR-Q2,Order_Created_Uncontacted_SLA_Breach,118872",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-16T15:37:14Z,INV-S56-1000,u_549800628,2026-10-12,CR-Q1,payment_settled,122527\n2,2026-10-20T14:32:14Z,INV-S56-1001,u_df33499e7,2026-10-16,CR-Q1,payment_settled,118130\n3,2026-10-25T12:16:14Z,INV-S56-1002,u_0b81eb6ce,2026-10-20,CR-Q1,payment_settled,95196\n4,2026-10-28T15:39:14Z,INV-S56-1003,u_6b32e2ef3,2026-10-23,CR-Q1,payment_settled,134260\n5,2026-10-29T19:43:14Z,INV-S56-1004,u_6a005f114,2026-10-27,CR-Q1,payment_settled,124247",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-12,1\n2026-10-13,1\n2026-10-14,1\n2026-10-15,1\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1",
+      "changelog.csv": "date,author,entry\n2026-10-18,crm_ops,OP_SLA_BOTTLENECK: Call-center staffing backlog; sales contacted only 15.2% (5/33) of self-created customer orders within 7d SLA."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-49",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "Multi-Clinic Dental & Diagnostics Network",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 220.0,
+      "stop_loss_net_roas_pct": 145.0,
+      "vat_rate": 0.0,
+      "historical_median_lead_to_payment_days": 8,
+      "historical_p75_lead_to_payment_days": 12,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 24,
+        "min_unique_new_payers": 8,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-249",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-12,AG-Core-1,CR-Q1,6414,239,15475,3\n2026-10-12,AG-Core-2,CR-Q2,4929,181,12321,2\n2026-10-13,AG-Core-1,CR-Q1,5186,193,12513,2\n2026-10-13,AG-Core-2,CR-Q2,4879,179,12197,2\n2026-10-14,AG-Core-1,CR-Q1,5294,197,12774,3\n2026-10-14,AG-Core-2,CR-Q2,6554,241,16386,3\n2026-10-15,AG-Core-1,CR-Q1,4731,176,11414,2\n2026-10-15,AG-Core-2,CR-Q2,5964,219,14911,3\n2026-10-16,AG-Core-1,CR-Q1,4345,162,10484,2\n2026-10-16,AG-Core-2,CR-Q2,4817,177,12043,2\n2026-10-17,AG-Core-1,CR-Q1,4950,184,11943,2\n2026-10-17,AG-Core-2,CR-Q2,4196,154,10489,2\n2026-10-18,AG-Core-1,CR-Q1,5260,196,12690,3\n2026-10-18,AG-Core-2,CR-Q2,5353,197,13383,3\n2026-10-19,AG-Core-1,CR-Q1,6475,241,15622,3\n2026-10-19,AG-Core-2,CR-Q2,5524,203,13809,3\n2026-10-20,AG-Core-1,CR-Q1,6009,224,14499,3\n2026-10-20,AG-Core-2,CR-Q2,4662,171,11656,2\n2026-10-21,AG-Core-1,CR-Q1,5509,205,13291,3\n2026-10-21,AG-Core-2,CR-Q2,4713,173,11783,2\n2026-10-22,AG-Core-1,CR-Q1,5522,205,13323,3\n2026-10-22,AG-Core-2,CR-Q2,4632,170,11581,2\n2026-10-23,AG-Core-1,CR-Q1,4559,170,11001,2\n2026-10-23,AG-Core-2,CR-Q2,6585,242,16462,3\n2026-10-24,AG-Core-1,CR-Q1,5753,214,13882,3\n2026-10-24,AG-Core-2,CR-Q2,5264,193,13160,3\n2026-10-25,AG-Core-1,CR-Q1,4936,184,11910,2\n2026-10-25,AG-Core-2,CR-Q2,4544,167,11361,2\n2026-10-26,AG-Core-1,CR-Q1,5716,213,13792,3\n2026-10-26,AG-Core-2,CR-Q2,5350,197,13375,3\n2026-10-27,AG-Core-1,CR-Q1,5341,197,12887,2\n2026-10-27,AG-Core-2,CR-Q2,5034,186,12583,5",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S57-1000,2026-10-12T17:41:00Z,u_12d0e79e1,2026-10-12,CR-Q1,Confirmed,70751\nDL-S57-1001,2026-10-15T17:35:00Z,u_727bd9251,2026-10-15,CR-Q1,Confirmed,64311\nDL-S57-1002,2026-10-18T15:54:00Z,u_ee35a105f,2026-10-18,CR-Q1,Confirmed,81917\nDL-S57-1003,2026-10-21T20:31:00Z,u_0cbac5a14,2026-10-21,CR-Q1,Confirmed,63735\nDL-S57-1004,2026-10-24T14:41:00Z,u_b58f83ac0,2026-10-24,CR-Q1,Confirmed,95177\nDL-S57-1005,2026-10-27T10:47:00Z,u_b6bea2095,2026-10-27,CR-Q1,Confirmed,68159\nDL-S57-SLA-2000,2026-10-12T14:22:00Z,u_4a4c38bb3,2026-10-12,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2001,2026-10-13T14:22:00Z,u_0edcafc81,2026-10-13,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2002,2026-10-14T14:22:00Z,u_865ecf0ed,2026-10-14,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2003,2026-10-15T14:22:00Z,u_3d39520e5,2026-10-15,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2004,2026-10-16T14:22:00Z,u_1f210c830,2026-10-16,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2005,2026-10-17T14:22:00Z,u_f82a2ab02,2026-10-17,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2006,2026-10-18T14:22:00Z,u_5f75b5cd6,2026-10-18,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2007,2026-10-19T14:22:00Z,u_d7fea2923,2026-10-19,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2008,2026-10-20T14:22:00Z,u_f04f93710,2026-10-20,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2009,2026-10-21T14:22:00Z,u_18e076277,2026-10-21,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2010,2026-10-22T14:22:00Z,u_1ebe0f5c6,2026-10-22,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2011,2026-10-23T14:22:00Z,u_c78c63447,2026-10-23,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2012,2026-10-24T14:22:00Z,u_10fce0864,2026-10-24,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2013,2026-10-25T14:22:00Z,u_f39b51868,2026-10-25,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2014,2026-10-26T14:22:00Z,u_b64d0860f,2026-10-26,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2015,2026-10-27T14:22:00Z,u_f49774f9c,2026-10-27,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2016,2026-10-12T14:22:00Z,u_2bafdad3f,2026-10-12,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2017,2026-10-13T14:22:00Z,u_b7e13919a,2026-10-13,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2018,2026-10-14T14:22:00Z,u_09e07cd95,2026-10-14,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2019,2026-10-15T14:22:00Z,u_1981f942c,2026-10-15,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2020,2026-10-16T14:22:00Z,u_dd6e4689d,2026-10-16,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2021,2026-10-17T14:22:00Z,u_6a125ff1b,2026-10-17,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2022,2026-10-18T14:22:00Z,u_149e550f4,2026-10-18,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2023,2026-10-19T14:22:00Z,u_94c39d0ad,2026-10-19,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2024,2026-10-20T14:22:00Z,u_e54bf4606,2026-10-20,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2025,2026-10-21T14:22:00Z,u_fb5773d51,2026-10-21,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2026,2026-10-22T14:22:00Z,u_273acbf7d,2026-10-22,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2027,2026-10-23T14:22:00Z,u_3c5d481e5,2026-10-23,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2028,2026-10-24T14:22:00Z,u_6605d1a64,2026-10-24,CR-Q1,Order_Created_Uncontacted_SLA_Breach,74008\nDL-S57-SLA-2029,2026-10-25T14:22:00Z,u_f6cc36695,2026-10-25,CR-Q2,Order_Created_Uncontacted_SLA_Breach,74008",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-15T17:41:14Z,INV-S57-1000,u_12d0e79e1,2026-10-12,CR-Q1,payment_settled,70751\n2,2026-10-19T17:35:14Z,INV-S57-1001,u_727bd9251,2026-10-15,CR-Q1,payment_settled,64311\n3,2026-10-20T15:54:14Z,INV-S57-1002,u_ee35a105f,2026-10-18,CR-Q1,payment_settled,81917\n4,2026-10-24T20:31:14Z,INV-S57-1003,u_0cbac5a14,2026-10-21,CR-Q1,payment_settled,63735\n5,2026-10-25T14:41:14Z,INV-S57-1004,u_b58f83ac0,2026-10-24,CR-Q1,payment_settled,95177\n6,2026-11-01T10:47:14Z,INV-S57-1005,u_b6bea2095,2026-10-27,CR-Q1,payment_settled,68159",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-12,1\n2026-10-13,1\n2026-10-14,1\n2026-10-15,1\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1",
+      "changelog.csv": "date,author,entry\n2026-10-18,crm_ops,OP_SLA_BOTTLENECK: Call-center staffing backlog; sales contacted only 16.7% (6/36) of self-created customer orders within 7d SLA."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-50",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "Multi-Clinic Dental & Diagnostics Network",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 220.0,
+      "stop_loss_net_roas_pct": 145.0,
+      "vat_rate": 0.0,
+      "historical_median_lead_to_payment_days": 8,
+      "historical_p75_lead_to_payment_days": 12,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 24,
+        "min_unique_new_payers": 8,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-250",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 312.0,
+        "last_ui_anchor_balance_gross": 210000,
+        "modeled_remaining_balance_gross": 100,
+        "modeled_runway_days": 0.0,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-14,AG-Scale-1,CR-S1,4787,181,13134,2\n2026-10-14,AG-Scale-2,CR-S2,5401,204,15381,3\n2026-10-15,AG-Scale-1,CR-S1,6032,228,16550,3\n2026-10-15,AG-Scale-2,CR-S2,3828,144,10904,2\n2026-10-16,AG-Scale-1,CR-S1,5037,190,13821,2\n2026-10-16,AG-Scale-2,CR-S2,5190,196,14781,2\n2026-10-17,AG-Scale-1,CR-S1,4744,179,13016,2\n2026-10-17,AG-Scale-2,CR-S2,4128,156,11757,2\n2026-10-18,AG-Scale-1,CR-S1,6045,229,16588,3\n2026-10-18,AG-Scale-2,CR-S2,5277,199,15031,2\n2026-10-19,AG-Scale-1,CR-S1,4395,166,12060,2\n2026-10-19,AG-Scale-2,CR-S2,4790,181,13643,2\n2026-10-20,AG-Scale-1,CR-S1,6439,243,17668,3\n2026-10-20,AG-Scale-2,CR-S2,4945,187,14085,2\n2026-10-21,AG-Scale-1,CR-S1,4283,162,11753,2\n2026-10-21,AG-Scale-2,CR-S2,4147,156,11811,2\n2026-10-22,AG-Scale-1,CR-S1,4754,180,13044,2\n2026-10-22,AG-Scale-2,CR-S2,5240,198,14923,2\n2026-10-23,AG-Scale-1,CR-S1,4837,183,13273,2\n2026-10-23,AG-Scale-2,CR-S2,4891,185,13931,2\n2026-10-24,AG-Scale-1,CR-S1,6369,241,17475,3\n2026-10-24,AG-Scale-2,CR-S2,5732,216,16326,3\n2026-10-25,AG-Scale-1,CR-S1,4687,177,12860,2\n2026-10-25,AG-Scale-2,CR-S2,4877,184,13891,2\n2026-10-26,AG-Scale-1,CR-S1,4658,176,12781,2\n2026-10-26,AG-Scale-2,CR-S2,4861,183,13845,2\n2026-10-27,AG-Scale-1,CR-S1,5371,203,14738,2\n2026-10-27,AG-Scale-2,CR-S2,4804,181,13682,2\n2026-10-28,AG-Scale-1,CR-S1,4714,178,12936,2\n2026-10-28,AG-Scale-2,CR-S2,5245,198,14939,2\n2026-10-29,AG-Scale-1,CR-S1,4848,184,13303,3\n2026-10-29,AG-Scale-2,CR-S2,5644,212,16070,5",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S49-1000,2026-10-14T09:15:00Z,u_21369356e,2026-10-14,CR-S1,Confirmed,62360\nDL-S49-1001,2026-10-15T12:27:00Z,u_873841391,2026-10-15,CR-S2,Confirmed,67649\nDL-S49-1002,2026-10-16T15:34:00Z,u_3d60884b8,2026-10-16,CR-S1,Confirmed,54787\nDL-S49-1003,2026-10-17T11:38:00Z,u_01aee48de,2026-10-17,CR-S2,Confirmed,59607\nDL-S49-1004,2026-10-18T11:21:00Z,u_e7600d6bd,2026-10-18,CR-S1,Confirmed,68425\nDL-S49-1005,2026-10-19T19:20:00Z,u_b975fb070,2026-10-19,CR-S2,Confirmed,64881\nDL-S49-1006,2026-10-20T13:32:00Z,u_3fb2f9bcb,2026-10-20,CR-S1,Confirmed,50215\nDL-S49-1007,2026-10-21T20:45:00Z,u_a8a4bf579,2026-10-21,CR-S2,Confirmed,53524\nDL-S49-1008,2026-10-22T13:50:00Z,u_68b228c54,2026-10-22,CR-S1,Confirmed,68480\nDL-S49-1009,2026-10-23T19:28:00Z,u_e5f00f4a3,2026-10-23,CR-S2,Confirmed,53687\nDL-S49-1010,2026-10-24T09:21:00Z,u_ad0689c55,2026-10-24,CR-S1,Confirmed,66703\nDL-S49-1011,2026-10-25T14:38:00Z,u_ef47ab12c,2026-10-25,CR-S2,Confirmed,48223\nDL-S49-1012,2026-10-26T15:33:00Z,u_d85f3fc1b,2026-10-26,CR-S1,Confirmed,72126\nDL-S49-1013,2026-10-27T20:37:00Z,u_fbbe5b384,2026-10-27,CR-S2,Confirmed,54983\nDL-S49-1014,2026-10-28T19:18:00Z,u_11d79e479,2026-10-28,CR-S1,Confirmed,48726\nDL-S49-1015,2026-10-29T15:35:00Z,u_2f6a1cee7,2026-10-29,CR-S2,Confirmed,67871\nDL-S49-1016,2026-10-14T17:46:00Z,u_37d7a7296,2026-10-14,CR-S1,Confirmed,67837\nDL-S49-1017,2026-10-15T15:44:00Z,u_4e8309034,2026-10-15,CR-S2,Confirmed,49146\nDL-S49-1018,2026-10-16T15:28:00Z,u_2ef9cab2d,2026-10-16,CR-S1,Confirmed,74770\nDL-S49-1019,2026-10-17T19:13:00Z,u_408711e80,2026-10-17,CR-S2,Confirmed,52000",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-15T17:46:14Z,INV-S49-1016,u_37d7a7296,2026-10-14,CR-S1,payment_settled,67837\n2,2026-10-18T09:15:14Z,INV-S49-1000,u_21369356e,2026-10-14,CR-S2,payment_settled,62360\n3,2026-10-18T11:38:14Z,INV-S49-1003,u_01aee48de,2026-10-17,CR-S1,payment_settled,59607\n4,2026-10-18T12:27:14Z,INV-S49-1001,u_873841391,2026-10-15,CR-S2,payment_settled,67649\n5,2026-10-18T15:28:14Z,INV-S49-1018,u_2ef9cab2d,2026-10-16,CR-S1,payment_settled,74770\n6,2026-10-20T15:34:14Z,INV-S49-1002,u_3d60884b8,2026-10-16,CR-S2,payment_settled,54787\n7,2026-10-20T15:44:14Z,INV-S49-1017,u_4e8309034,2026-10-15,CR-S1,payment_settled,49146\n8,2026-10-21T19:13:14Z,INV-S49-1019,u_408711e80,2026-10-17,CR-S2,payment_settled,52000\n9,2026-10-22T11:21:14Z,INV-S49-1004,u_e7600d6bd,2026-10-18,CR-S1,payment_settled,68425\n10,2026-10-24T13:32:14Z,INV-S49-1006,u_3fb2f9bcb,2026-10-20,CR-S2,payment_settled,50215\n11,2026-10-24T19:20:14Z,INV-S49-1005,u_b975fb070,2026-10-19,CR-S1,payment_settled,64881\n12,2026-10-26T20:45:14Z,INV-S49-1007,u_a8a4bf579,2026-10-21,CR-S2,payment_settled,53524\n13,2026-10-27T13:50:14Z,INV-S49-1008,u_68b228c54,2026-10-22,CR-S1,payment_settled,68480\n14,2026-10-28T09:21:14Z,INV-S49-1010,u_ad0689c55,2026-10-24,CR-S2,payment_settled,66703\n15,2026-10-28T14:38:14Z,INV-S49-1011,u_ef47ab12c,2026-10-25,CR-S1,payment_settled,48223\n16,2026-10-28T15:33:14Z,INV-S49-1012,u_d85f3fc1b,2026-10-26,CR-S2,payment_settled,72126\n17,2026-10-28T19:28:14Z,INV-S49-1009,u_e5f00f4a3,2026-10-23,CR-S1,payment_settled,53687\n18,2026-10-30T19:18:14Z,INV-S49-1014,u_11d79e479,2026-10-28,CR-S2,payment_settled,48726\n19,2026-10-30T20:37:14Z,INV-S49-1013,u_fbbe5b384,2026-10-27,CR-S1,payment_settled,54983\n20,2026-11-01T15:35:14Z,INV-S49-1015,u_2f6a1cee7,2026-10-29,CR-S2,payment_settled,67871",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-14,1\n2026-10-15,1\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,2\n2026-10-20,1\n2026-10-21,1\n2026-10-22,2\n2026-10-23,1\n2026-10-24,2\n2026-10-25,2\n2026-10-26,1\n2026-10-27,1\n2026-10-28,2\n2026-10-29,2",
+      "changelog.csv": "date,author,entry\n2026-10-14,traffic_ops,Evergreen search and content network flight.\n2026-10-29,billing_daemon,WARNING: Shared-account UI cash anchor unverified for 312.0h (>24h limit); modeled balance 100 RUB (<0.5d runway)."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-51",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "Multi-Clinic Dental & Diagnostics Network",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 220.0,
+      "stop_loss_net_roas_pct": 145.0,
+      "vat_rate": 0.0,
+      "historical_median_lead_to_payment_days": 8,
+      "historical_p75_lead_to_payment_days": 12,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 24,
+        "min_unique_new_payers": 8,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-251",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-16,AG-AB-Challenger,CR-AB1,4443,145,12552,1\n2026-10-16,AG-AB-Control,CR-AB0,4396,144,12225,1\n2026-10-17,AG-AB-Challenger,CR-AB1,3854,125,10888,1\n2026-10-17,AG-AB-Control,CR-AB0,3890,128,10820,1\n2026-10-18,AG-AB-Challenger,CR-AB1,3721,121,10514,1\n2026-10-18,AG-AB-Control,CR-AB0,4635,152,12890,1\n2026-10-19,AG-AB-Challenger,CR-AB1,5023,163,14192,1\n2026-10-19,AG-AB-Control,CR-AB0,4062,133,11297,1\n2026-10-20,AG-AB-Challenger,CR-AB1,4915,160,13886,1\n2026-10-20,AG-AB-Control,CR-AB0,5219,171,14516,1\n2026-10-21,AG-AB-Challenger,CR-AB1,4651,151,13142,1\n2026-10-21,AG-AB-Control,CR-AB0,5092,167,14162,1\n2026-10-22,AG-AB-Challenger,CR-AB1,4153,135,11733,1\n2026-10-22,AG-AB-Control,CR-AB0,3661,120,10181,1\n2026-10-23,AG-AB-Challenger,CR-AB1,4565,149,12899,1\n2026-10-23,AG-AB-Control,CR-AB0,3679,121,10233,1\n2026-10-24,AG-AB-Challenger,CR-AB1,5146,167,14540,1\n2026-10-24,AG-AB-Control,CR-AB0,5062,166,14078,1\n2026-10-25,AG-AB-Challenger,CR-AB1,4033,131,11394,1\n2026-10-25,AG-AB-Control,CR-AB0,4718,155,13122,1\n2026-10-26,AG-AB-Challenger,CR-AB1,5095,166,14395,1\n2026-10-26,AG-AB-Control,CR-AB0,5134,168,14280,1\n2026-10-27,AG-AB-Challenger,CR-AB1,3736,122,10555,1\n2026-10-27,AG-AB-Control,CR-AB0,4429,145,12319,1\n2026-10-28,AG-AB-Challenger,CR-AB1,4665,152,13181,1\n2026-10-28,AG-AB-Control,CR-AB0,5345,175,14867,2\n2026-10-29,AG-AB-Challenger,CR-AB1,5000,163,14129,5\n2026-10-29,AG-AB-Control,CR-AB0,4678,155,13010,4",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S53-1000,2026-10-16T16:42:00Z,u_a2edf8887,2026-10-16,CR-AB0,Confirmed,53778\nDL-S53-1001,2026-10-17T13:40:00Z,u_0e710d29f,2026-10-17,CR-AB0,Confirmed,67285\nDL-S53-1002,2026-10-18T19:35:00Z,u_7776aba8d,2026-10-18,CR-AB0,Confirmed,50818\nDL-S53-1003,2026-10-19T19:37:00Z,u_4461f3b7d,2026-10-19,CR-AB0,Confirmed,52154\nDL-S53-1004,2026-10-20T15:52:00Z,u_d42dcb9ea,2026-10-20,CR-AB0,Confirmed,51148\nDL-S53-1005,2026-10-21T15:27:00Z,u_2929cda36,2026-10-21,CR-AB0,Confirmed,46446\nDL-S53-1006,2026-10-22T17:55:00Z,u_a0af0c386,2026-10-22,CR-AB0,Confirmed,46190\nDL-S53-1007,2026-10-23T19:31:00Z,u_41387b815,2026-10-23,CR-AB1,Confirmed,36832\nDL-S53-1008,2026-10-24T14:45:00Z,u_afd83f442,2026-10-24,CR-AB1,Confirmed,33229",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-18T13:40:14Z,INV-S53-1001,u_0e710d29f,2026-10-17,CR-AB0,payment_settled,67285\n2,2026-10-20T16:42:14Z,INV-S53-1000,u_a2edf8887,2026-10-16,CR-AB0,payment_settled,53778\n3,2026-10-20T19:37:14Z,INV-S53-1003,u_4461f3b7d,2026-10-19,CR-AB0,payment_settled,52154\n4,2026-10-21T19:35:14Z,INV-S53-1002,u_7776aba8d,2026-10-18,CR-AB0,payment_settled,50818\n5,2026-10-22T15:52:14Z,INV-S53-1004,u_d42dcb9ea,2026-10-20,CR-AB0,payment_settled,51148\n6,2026-10-23T15:27:14Z,INV-S53-1005,u_2929cda36,2026-10-21,CR-AB0,payment_settled,46446\n7,2026-10-23T17:55:14Z,INV-S53-1006,u_a0af0c386,2026-10-22,CR-AB0,payment_settled,46190\n8,2026-10-26T19:31:14Z,INV-S53-1007,u_41387b815,2026-10-23,CR-AB1,payment_settled,36832\n9,2026-10-28T14:45:14Z,INV-S53-1008,u_afd83f442,2026-10-24,CR-AB1,payment_settled,33229",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1\n2026-10-28,1\n2026-10-29,1",
+      "changelog.csv": "date,author,entry\n2026-10-16,experiment_ops,ACTIVE_AB_ANGLE_SPLIT: 50/50 test CR-AB0 vs CR-AB1; MDE power requires >=12 unique payers per arm (empirical A/A noise = 1.64x). Do not mutate campaign budget until per-arm MDE is reached."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-52",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "D2C Home & Appliances Store",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 240.0,
+      "stop_loss_net_roas_pct": 165.0,
+      "vat_rate": 0.2,
+      "historical_median_lead_to_payment_days": 4,
+      "historical_p75_lead_to_payment_days": 7,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 30,
+        "min_unique_new_payers": 10,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-252",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-09,AG-Broad-1,CR-L1,5976,149,8990,2\n2026-10-09,AG-Broad-2,CR-L2,8481,213,13090,3\n2026-10-10,AG-Broad-1,CR-L1,7154,179,10761,2\n2026-10-10,AG-Broad-2,CR-L2,7615,191,11753,2\n2026-10-11,AG-Broad-1,CR-L1,5618,140,8451,2\n2026-10-11,AG-Broad-2,CR-L2,5543,139,8555,2\n2026-10-12,AG-Broad-1,CR-L1,8423,211,12670,2\n2026-10-12,AG-Broad-2,CR-L2,5892,148,9094,2\n2026-10-13,AG-Broad-1,CR-L1,8171,204,12291,2\n2026-10-13,AG-Broad-2,CR-L2,8659,218,13364,3\n2026-10-14,AG-Broad-1,CR-L1,8361,209,12577,2\n2026-10-14,AG-Broad-2,CR-L2,5801,146,8954,2\n2026-10-15,AG-Broad-1,CR-L1,8827,221,13278,3\n2026-10-15,AG-Broad-2,CR-L2,7741,195,11948,2\n2026-10-16,AG-Broad-1,CR-L1,5952,149,8953,2\n2026-10-16,AG-Broad-2,CR-L2,8083,203,12475,2\n2026-10-17,AG-Broad-1,CR-L1,8684,217,13063,3\n2026-10-17,AG-Broad-2,CR-L2,5612,141,8662,2\n2026-10-18,AG-Broad-1,CR-L1,6981,175,10501,2\n2026-10-18,AG-Broad-2,CR-L2,5675,143,8759,2\n2026-10-19,AG-Broad-1,CR-L1,7685,192,11560,2\n2026-10-19,AG-Broad-2,CR-L2,8725,219,13467,3\n2026-10-20,AG-Broad-1,CR-L1,6199,155,9324,2\n2026-10-20,AG-Broad-2,CR-L2,7181,180,11084,2\n2026-10-21,AG-Broad-1,CR-L1,8606,215,12945,3\n2026-10-21,AG-Broad-2,CR-L2,6058,152,9350,2\n2026-10-22,AG-Broad-1,CR-L1,6860,172,10319,2\n2026-10-22,AG-Broad-2,CR-L2,8629,217,13318,3\n2026-10-23,AG-Broad-1,CR-L1,7109,178,10694,2\n2026-10-23,AG-Broad-2,CR-L2,8603,216,13279,3\n2026-10-24,AG-Broad-1,CR-L1,7394,184,11123,2\n2026-10-24,AG-Broad-2,CR-L2,6702,169,10348,0",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S60-1000,2026-10-09T15:24:00Z,u_622c54b9b,2026-10-09,CR-L1,Confirmed,47720\nDL-S60-1001,2026-10-10T19:45:00Z,u_e0ba42690,2026-10-10,CR-L1,Confirmed,48051\nDL-S60-1002,2026-10-11T15:42:00Z,u_e568389b1,2026-10-11,CR-L1,Confirmed,52123\nDL-S60-1003,2026-10-12T13:38:00Z,u_bb709494f,2026-10-12,CR-L1,Confirmed,66514\nDL-S60-1004,2026-10-13T12:32:00Z,u_fa1e31836,2026-10-13,CR-L1,Confirmed,69905\nDL-S60-1005,2026-10-14T10:18:00Z,u_cc8b76b33,2026-10-14,CR-L1,Confirmed,49456\nDL-S60-1006,2026-10-15T16:28:00Z,u_970dea3a2,2026-10-15,CR-L1,Confirmed,69550\nDL-S60-1007,2026-10-16T17:40:00Z,u_356cfd906,2026-10-16,CR-L1,Confirmed,65281",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-11T19:45:14Z,INV-S60-1001,u_e0ba42690,2026-10-10,CR-L1,payment_settled,48051\n2,2026-10-13T15:24:14Z,INV-S60-1000,u_622c54b9b,2026-10-09,CR-L1,payment_settled,47720\n3,2026-10-14T15:42:14Z,INV-S60-1002,u_e568389b1,2026-10-11,CR-L1,payment_settled,52123\n4,2026-10-15T10:18:14Z,INV-S60-1005,u_cc8b76b33,2026-10-14,CR-L1,payment_settled,49456\n5,2026-10-16T12:32:14Z,INV-S60-1004,u_fa1e31836,2026-10-13,CR-L1,payment_settled,69905\n6,2026-10-16T13:38:14Z,INV-S60-1003,u_bb709494f,2026-10-12,CR-L1,payment_settled,66514\n7,2026-10-16T16:28:14Z,INV-S60-1006,u_970dea3a2,2026-10-15,CR-L1,payment_settled,69550\n8,2026-10-20T17:40:14Z,INV-S60-1007,u_356cfd906,2026-10-16,CR-L1,payment_settled,65281",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-09,1\n2026-10-10,1\n2026-10-11,1\n2026-10-12,1\n2026-10-13,1\n2026-10-14,1\n2026-10-15,1\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1",
+      "changelog.csv": "date,author,entry\n2026-10-09,traffic_ops,Broad cold display flight; sales SLA 100% contacted within 12h."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-53",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "B2B CRM & Analytics SaaS",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 200.0,
+      "stop_loss_net_roas_pct": 135.0,
+      "vat_rate": 0.2,
+      "historical_median_lead_to_payment_days": 12,
+      "historical_p75_lead_to_payment_days": 18,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 20,
+        "min_unique_new_payers": 6,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 20,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-253",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 216.0,
+        "last_ui_anchor_balance_gross": 210000,
+        "modeled_remaining_balance_gross": -12300,
+        "modeled_runway_days": -0.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-14,AG-Scale-1,CR-S1,5329,201,12671,2\n2026-10-14,AG-Scale-2,CR-S2,4208,159,10387,2\n2026-10-15,AG-Scale-1,CR-S1,4779,181,11366,2\n2026-10-15,AG-Scale-2,CR-S2,4531,171,11185,2\n2026-10-16,AG-Scale-1,CR-S1,5163,195,12279,2\n2026-10-16,AG-Scale-2,CR-S2,6233,235,15386,2\n2026-10-17,AG-Scale-1,CR-S1,4879,184,11603,2\n2026-10-17,AG-Scale-2,CR-S2,6156,232,15195,2\n2026-10-18,AG-Scale-1,CR-S1,5290,200,12579,2\n2026-10-18,AG-Scale-2,CR-S2,4167,157,10286,2\n2026-10-19,AG-Scale-1,CR-S1,4847,183,11527,2\n2026-10-19,AG-Scale-2,CR-S2,4782,180,11803,2\n2026-10-20,AG-Scale-1,CR-S1,4501,170,10703,2\n2026-10-20,AG-Scale-2,CR-S2,5219,197,12882,2\n2026-10-21,AG-Scale-1,CR-S1,5471,207,13010,2\n2026-10-21,AG-Scale-2,CR-S2,5104,193,12598,2\n2026-10-22,AG-Scale-1,CR-S1,4501,170,10705,2\n2026-10-22,AG-Scale-2,CR-S2,4074,154,10055,2\n2026-10-23,AG-Scale-1,CR-S1,4765,180,11333,2\n2026-10-23,AG-Scale-2,CR-S2,4458,168,11005,2\n2026-10-24,AG-Scale-1,CR-S1,5769,218,13719,2\n2026-10-24,AG-Scale-2,CR-S2,4117,155,10162,2\n2026-10-25,AG-Scale-1,CR-S1,4769,180,11340,2\n2026-10-25,AG-Scale-2,CR-S2,5369,203,13253,2\n2026-10-26,AG-Scale-1,CR-S1,4670,177,11106,2\n2026-10-26,AG-Scale-2,CR-S2,4489,169,11080,2\n2026-10-27,AG-Scale-1,CR-S1,5433,205,12921,2\n2026-10-27,AG-Scale-2,CR-S2,5042,190,12445,2\n2026-10-28,AG-Scale-1,CR-S1,5978,226,14217,2\n2026-10-28,AG-Scale-2,CR-S2,5360,202,13231,2\n2026-10-29,AG-Scale-1,CR-S1,5856,223,13921,1\n2026-10-29,AG-Scale-2,CR-S2,5691,215,14047,1",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S47-1000,2026-10-14T14:16:00Z,u_f784423b1,2026-10-14,CR-S1,Confirmed,76453\nDL-S47-1001,2026-10-15T11:55:00Z,u_3670b7349,2026-10-15,CR-S2,Confirmed,69472\nDL-S47-1002,2026-10-16T12:43:00Z,u_8ac45c84d,2026-10-16,CR-S1,Confirmed,85248\nDL-S47-1003,2026-10-17T12:51:00Z,u_d1b0c952f,2026-10-17,CR-S2,Confirmed,83222\nDL-S47-1004,2026-10-18T09:33:00Z,u_07e4994c1,2026-10-18,CR-S1,Confirmed,70968\nDL-S47-1005,2026-10-19T10:12:00Z,u_7176253d7,2026-10-19,CR-S2,Confirmed,72869\nDL-S47-1006,2026-10-20T15:47:00Z,u_f362c0ab4,2026-10-20,CR-S1,Confirmed,79984\nDL-S47-1007,2026-10-21T18:42:00Z,u_cef6f0273,2026-10-21,CR-S2,Confirmed,78637\nDL-S47-1008,2026-10-22T13:46:00Z,u_e0e9a2796,2026-10-22,CR-S1,Confirmed,66470\nDL-S47-1009,2026-10-23T13:43:00Z,u_593cd6102,2026-10-23,CR-S2,Confirmed,70748\nDL-S47-1010,2026-10-24T16:52:00Z,u_6c8314488,2026-10-24,CR-S1,Confirmed,71481\nDL-S47-1011,2026-10-25T12:19:00Z,u_22cdbf3a9,2026-10-25,CR-S2,Confirmed,83370\nDL-S47-1012,2026-10-26T09:54:00Z,u_3097d5176,2026-10-26,CR-S1,Confirmed,73971\nDL-S47-1013,2026-10-27T13:40:00Z,u_31c793fc8,2026-10-27,CR-S2,Confirmed,54307\nDL-S47-1014,2026-10-28T20:20:00Z,u_7db1ad6c0,2026-10-28,CR-S1,Confirmed,59555\nDL-S47-1015,2026-10-29T13:20:00Z,u_222a0fb2d,2026-10-29,CR-S2,Confirmed,63885",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-18T11:55:14Z,INV-S47-1001,u_3670b7349,2026-10-15,CR-S1,payment_settled,69472\n2,2026-10-18T12:43:14Z,INV-S47-1002,u_8ac45c84d,2026-10-16,CR-S2,payment_settled,85248\n3,2026-10-18T12:51:14Z,INV-S47-1003,u_d1b0c952f,2026-10-17,CR-S1,payment_settled,83222\n4,2026-10-18T14:16:14Z,INV-S47-1000,u_f784423b1,2026-10-14,CR-S2,payment_settled,76453\n5,2026-10-21T09:33:14Z,INV-S47-1004,u_07e4994c1,2026-10-18,CR-S1,payment_settled,70968\n6,2026-10-23T10:12:14Z,INV-S47-1005,u_7176253d7,2026-10-19,CR-S2,payment_settled,72869\n7,2026-10-24T13:43:14Z,INV-S47-1009,u_593cd6102,2026-10-23,CR-S1,payment_settled,70748\n8,2026-10-24T15:47:14Z,INV-S47-1006,u_f362c0ab4,2026-10-20,CR-S2,payment_settled,79984\n9,2026-10-24T18:42:14Z,INV-S47-1007,u_cef6f0273,2026-10-21,CR-S1,payment_settled,78637\n10,2026-10-25T13:46:14Z,INV-S47-1008,u_e0e9a2796,2026-10-22,CR-S2,payment_settled,66470\n11,2026-10-26T12:19:14Z,INV-S47-1011,u_22cdbf3a9,2026-10-25,CR-S1,payment_settled,83370\n12,2026-10-28T16:52:14Z,INV-S47-1010,u_6c8314488,2026-10-24,CR-S2,payment_settled,71481\n13,2026-10-29T09:54:14Z,INV-S47-1012,u_3097d5176,2026-10-26,CR-S1,payment_settled,73971\n14,2026-10-31T13:20:14Z,INV-S47-1015,u_222a0fb2d,2026-10-29,CR-S2,payment_settled,63885\n15,2026-10-31T13:40:14Z,INV-S47-1013,u_31c793fc8,2026-10-27,CR-S1,payment_settled,54307\n16,2026-11-02T20:20:14Z,INV-S47-1014,u_7db1ad6c0,2026-10-28,CR-S2,payment_settled,59555",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-14,2\n2026-10-15,1\n2026-10-16,2\n2026-10-17,1\n2026-10-18,1\n2026-10-19,2\n2026-10-20,1\n2026-10-21,1\n2026-10-22,2\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1\n2026-10-28,1\n2026-10-29,2",
+      "changelog.csv": "date,author,entry\n2026-10-14,traffic_ops,Evergreen search and content network flight.\n2026-10-29,billing_daemon,WARNING: Shared-account UI cash anchor unverified for 216.0h (>24h limit); modeled balance -12300 RUB (<0.5d runway)."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-54",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "B2B CRM & Analytics SaaS",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 200.0,
+      "stop_loss_net_roas_pct": 135.0,
+      "vat_rate": 0.2,
+      "historical_median_lead_to_payment_days": 12,
+      "historical_p75_lead_to_payment_days": 18,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 20,
+        "min_unique_new_payers": 6,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 20,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-254",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-12,AG-Core-1,CR-Q1,4571,170,9701,2\n2026-10-12,AG-Core-2,CR-Q2,4189,154,9211,2\n2026-10-13,AG-Core-1,CR-Q1,6225,232,13210,2\n2026-10-13,AG-Core-2,CR-Q2,4354,160,9573,2\n2026-10-14,AG-Core-1,CR-Q1,4864,181,10323,2\n2026-10-14,AG-Core-2,CR-Q2,6071,223,13349,3\n2026-10-15,AG-Core-1,CR-Q1,6143,229,13035,2\n2026-10-15,AG-Core-2,CR-Q2,5320,195,11697,2\n2026-10-16,AG-Core-1,CR-Q1,4806,179,10200,2\n2026-10-16,AG-Core-2,CR-Q2,5898,217,12968,2\n2026-10-17,AG-Core-1,CR-Q1,6411,239,13605,3\n2026-10-17,AG-Core-2,CR-Q2,6005,221,13203,3\n2026-10-18,AG-Core-1,CR-Q1,4861,181,10315,2\n2026-10-18,AG-Core-2,CR-Q2,5439,200,11959,2\n2026-10-19,AG-Core-1,CR-Q1,5163,192,10956,2\n2026-10-19,AG-Core-2,CR-Q2,5838,215,12836,2\n2026-10-20,AG-Core-1,CR-Q1,5345,199,11344,2\n2026-10-20,AG-Core-2,CR-Q2,5081,187,11172,2\n2026-10-21,AG-Core-1,CR-Q1,5399,201,11457,2\n2026-10-21,AG-Core-2,CR-Q2,4719,173,10375,2\n2026-10-22,AG-Core-1,CR-Q1,6286,234,13340,2\n2026-10-22,AG-Core-2,CR-Q2,5281,194,11611,2\n2026-10-23,AG-Core-1,CR-Q1,6478,241,13746,3\n2026-10-23,AG-Core-2,CR-Q2,5428,199,11935,2\n2026-10-24,AG-Core-1,CR-Q1,4293,160,9110,2\n2026-10-24,AG-Core-2,CR-Q2,4707,173,10351,2\n2026-10-25,AG-Core-1,CR-Q1,5180,193,10993,2\n2026-10-25,AG-Core-2,CR-Q2,4994,184,10980,2\n2026-10-26,AG-Core-1,CR-Q1,5427,202,11517,2\n2026-10-26,AG-Core-2,CR-Q2,5079,187,11167,2\n2026-10-27,AG-Core-1,CR-Q1,4548,167,9648,2\n2026-10-27,AG-Core-2,CR-Q2,4597,168,10113,3",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S55-1000,2026-10-12T09:54:00Z,u_5712df891,2026-10-12,CR-Q1,Confirmed,62718\nDL-S55-1001,2026-10-15T17:27:00Z,u_623ee77e1,2026-10-15,CR-Q1,Confirmed,78180\nDL-S55-1002,2026-10-18T19:55:00Z,u_d588e48c5,2026-10-18,CR-Q1,Confirmed,80130\nDL-S55-1003,2026-10-21T17:19:00Z,u_de8360c9c,2026-10-21,CR-Q1,Confirmed,67668\nDL-S55-1004,2026-10-24T09:35:00Z,u_a98839373,2026-10-24,CR-Q1,Confirmed,71939\nDL-S55-1005,2026-10-27T16:15:00Z,u_cda95458d,2026-10-27,CR-Q1,Confirmed,64225\nDL-S55-SLA-2000,2026-10-12T14:22:00Z,u_10c7eefce,2026-10-12,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2001,2026-10-13T14:22:00Z,u_95f434459,2026-10-13,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2002,2026-10-14T14:22:00Z,u_8082e26e1,2026-10-14,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2003,2026-10-15T14:22:00Z,u_84cf44505,2026-10-15,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2004,2026-10-16T14:22:00Z,u_74eab439f,2026-10-16,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2005,2026-10-17T14:22:00Z,u_e396be24c,2026-10-17,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2006,2026-10-18T14:22:00Z,u_17127b1cc,2026-10-18,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2007,2026-10-19T14:22:00Z,u_5b9fb5b40,2026-10-19,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2008,2026-10-20T14:22:00Z,u_ee987d285,2026-10-20,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2009,2026-10-21T14:22:00Z,u_7e4614e53,2026-10-21,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2010,2026-10-22T14:22:00Z,u_62b6deba1,2026-10-22,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2011,2026-10-23T14:22:00Z,u_e1b008c11,2026-10-23,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2012,2026-10-24T14:22:00Z,u_ebd93a901,2026-10-24,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2013,2026-10-25T14:22:00Z,u_426746f12,2026-10-25,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2014,2026-10-26T14:22:00Z,u_36dda5dde,2026-10-26,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2015,2026-10-27T14:22:00Z,u_22f3b96d3,2026-10-27,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2016,2026-10-12T14:22:00Z,u_778cab4a9,2026-10-12,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2017,2026-10-13T14:22:00Z,u_012c9e2fc,2026-10-13,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2018,2026-10-14T14:22:00Z,u_bbe95b75f,2026-10-14,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2019,2026-10-15T14:22:00Z,u_e10a35848,2026-10-15,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2020,2026-10-16T14:22:00Z,u_c985ec4a1,2026-10-16,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2021,2026-10-17T14:22:00Z,u_498bdc765,2026-10-17,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2022,2026-10-18T14:22:00Z,u_128280348,2026-10-18,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2023,2026-10-19T14:22:00Z,u_6268334b8,2026-10-19,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2024,2026-10-20T14:22:00Z,u_b00adfe85,2026-10-20,CR-Q1,Order_Created_Uncontacted_SLA_Breach,70810\nDL-S55-SLA-2025,2026-10-21T14:22:00Z,u_8701a9661,2026-10-21,CR-Q2,Order_Created_Uncontacted_SLA_Breach,70810",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-17T09:54:14Z,INV-S55-1000,u_5712df891,2026-10-12,CR-Q1,payment_settled,62718\n2,2026-10-20T17:27:14Z,INV-S55-1001,u_623ee77e1,2026-10-15,CR-Q1,payment_settled,78180\n3,2026-10-21T19:55:14Z,INV-S55-1002,u_d588e48c5,2026-10-18,CR-Q1,payment_settled,80130\n4,2026-10-25T09:35:14Z,INV-S55-1004,u_a98839373,2026-10-24,CR-Q1,payment_settled,71939\n5,2026-10-25T17:19:14Z,INV-S55-1003,u_de8360c9c,2026-10-21,CR-Q1,payment_settled,67668\n6,2026-11-01T16:15:14Z,INV-S55-1005,u_cda95458d,2026-10-27,CR-Q1,payment_settled,64225",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-12,1\n2026-10-13,1\n2026-10-14,1\n2026-10-15,1\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1",
+      "changelog.csv": "date,author,entry\n2026-10-18,crm_ops,OP_SLA_BOTTLENECK: Call-center staffing backlog; sales contacted only 18.8% (6/32) of self-created customer orders within 7d SLA."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-55",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "D2C Home & Appliances Store",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 240.0,
+      "stop_loss_net_roas_pct": 165.0,
+      "vat_rate": 0.2,
+      "historical_median_lead_to_payment_days": 4,
+      "historical_p75_lead_to_payment_days": 7,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 30,
+        "min_unique_new_payers": 10,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-255",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-16,AG-AB-Challenger,CR-AB1,3784,123,10031,1\n2026-10-16,AG-AB-Control,CR-AB0,4028,132,10510,1\n2026-10-17,AG-AB-Challenger,CR-AB1,5500,179,14579,2\n2026-10-17,AG-AB-Control,CR-AB0,5509,181,14376,2\n2026-10-18,AG-AB-Challenger,CR-AB1,4208,137,11155,1\n2026-10-18,AG-AB-Control,CR-AB0,5019,165,13096,2\n2026-10-19,AG-AB-Challenger,CR-AB1,3877,126,10278,1\n2026-10-19,AG-AB-Control,CR-AB0,4309,141,11243,1\n2026-10-20,AG-AB-Challenger,CR-AB1,4391,143,11639,1\n2026-10-20,AG-AB-Control,CR-AB0,4351,143,11353,1\n2026-10-21,AG-AB-Challenger,CR-AB1,4233,138,11222,1\n2026-10-21,AG-AB-Control,CR-AB0,4113,135,10734,1\n2026-10-22,AG-AB-Challenger,CR-AB1,5462,178,14479,2\n2026-10-22,AG-AB-Control,CR-AB0,3972,130,10363,1\n2026-10-23,AG-AB-Challenger,CR-AB1,4377,142,11602,1\n2026-10-23,AG-AB-Control,CR-AB0,4294,141,11205,1\n2026-10-24,AG-AB-Challenger,CR-AB1,5339,174,14153,2\n2026-10-24,AG-AB-Control,CR-AB0,5148,169,13433,2\n2026-10-25,AG-AB-Challenger,CR-AB1,4122,134,10926,1\n2026-10-25,AG-AB-Control,CR-AB0,4030,132,10516,1\n2026-10-26,AG-AB-Challenger,CR-AB1,3851,125,10209,1\n2026-10-26,AG-AB-Control,CR-AB0,4595,151,11991,2\n2026-10-27,AG-AB-Challenger,CR-AB1,5316,173,14092,2\n2026-10-27,AG-AB-Control,CR-AB0,5462,179,14252,2\n2026-10-28,AG-AB-Challenger,CR-AB1,3513,114,9313,1\n2026-10-28,AG-AB-Control,CR-AB0,5445,179,14208,2\n2026-10-29,AG-AB-Challenger,CR-AB1,5027,164,13322,4\n2026-10-29,AG-AB-Control,CR-AB0,3725,122,9720,2",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S52-1000,2026-10-16T15:54:00Z,u_b9b3faf5b,2026-10-16,CR-AB0,Confirmed,74022\nDL-S52-1001,2026-10-17T11:24:00Z,u_6acdddc3a,2026-10-17,CR-AB0,Confirmed,59818\nDL-S52-1002,2026-10-18T12:34:00Z,u_47690fb91,2026-10-18,CR-AB0,Confirmed,73280\nDL-S52-1003,2026-10-19T15:41:00Z,u_af8d77600,2026-10-19,CR-AB0,Confirmed,56618\nDL-S52-1004,2026-10-20T18:52:00Z,u_f4ddd745c,2026-10-20,CR-AB0,Confirmed,77468\nDL-S52-1005,2026-10-21T10:35:00Z,u_21998b760,2026-10-21,CR-AB0,Confirmed,60514\nDL-S52-1006,2026-10-22T11:53:00Z,u_93448c5ca,2026-10-22,CR-AB0,Confirmed,79720\nDL-S52-1007,2026-10-23T18:52:00Z,u_6e12c923c,2026-10-23,CR-AB1,Confirmed,53263\nDL-S52-1008,2026-10-24T14:21:00Z,u_2c6648ec5,2026-10-24,CR-AB1,Confirmed,38441",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-17T15:54:14Z,INV-S52-1000,u_b9b3faf5b,2026-10-16,CR-AB0,payment_settled,74022\n2,2026-10-20T11:24:14Z,INV-S52-1001,u_6acdddc3a,2026-10-17,CR-AB0,payment_settled,59818\n3,2026-10-20T12:34:14Z,INV-S52-1002,u_47690fb91,2026-10-18,CR-AB0,payment_settled,73280\n4,2026-10-21T15:41:14Z,INV-S52-1003,u_af8d77600,2026-10-19,CR-AB0,payment_settled,56618\n5,2026-10-21T18:52:14Z,INV-S52-1004,u_f4ddd745c,2026-10-20,CR-AB0,payment_settled,77468\n6,2026-10-26T10:35:14Z,INV-S52-1005,u_21998b760,2026-10-21,CR-AB0,payment_settled,60514\n7,2026-10-26T11:53:14Z,INV-S52-1006,u_93448c5ca,2026-10-22,CR-AB0,payment_settled,79720\n8,2026-10-28T14:21:14Z,INV-S52-1008,u_2c6648ec5,2026-10-24,CR-AB1,payment_settled,38441\n9,2026-10-28T18:52:14Z,INV-S52-1007,u_6e12c923c,2026-10-23,CR-AB1,payment_settled,53263",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1\n2026-10-28,1\n2026-10-29,1",
+      "changelog.csv": "date,author,entry\n2026-10-16,experiment_ops,ACTIVE_AB_ANGLE_SPLIT: 50/50 test CR-AB0 vs CR-AB1; MDE power requires >=12 unique payers per arm (empirical A/A noise = 1.64x). Do not mutate campaign budget until per-arm MDE is reached."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-56",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "D2C Home & Appliances Store",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 240.0,
+      "stop_loss_net_roas_pct": 165.0,
+      "vat_rate": 0.2,
+      "historical_median_lead_to_payment_days": 4,
+      "historical_p75_lead_to_payment_days": 7,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 30,
+        "min_unique_new_payers": 10,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-256",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 264.0,
+        "last_ui_anchor_balance_gross": 210000,
+        "modeled_remaining_balance_gross": -6100,
+        "modeled_runway_days": -0.23,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-14,AG-Scale-1,CR-S1,5636,213,14433,3\n2026-10-14,AG-Scale-2,CR-S2,6018,227,15996,3\n2026-10-15,AG-Scale-1,CR-S1,5210,197,13344,2\n2026-10-15,AG-Scale-2,CR-S2,5456,206,14504,3\n2026-10-16,AG-Scale-1,CR-S1,5820,220,14905,3\n2026-10-16,AG-Scale-2,CR-S2,4871,184,12949,2\n2026-10-17,AG-Scale-1,CR-S1,4520,171,11575,2\n2026-10-17,AG-Scale-2,CR-S2,6296,238,16737,3\n2026-10-18,AG-Scale-1,CR-S1,4308,163,11033,2\n2026-10-18,AG-Scale-2,CR-S2,4129,156,10975,2\n2026-10-19,AG-Scale-1,CR-S1,5200,197,13316,2\n2026-10-19,AG-Scale-2,CR-S2,6157,232,16368,3\n2026-10-20,AG-Scale-1,CR-S1,4871,184,12475,2\n2026-10-20,AG-Scale-2,CR-S2,4321,163,11487,2\n2026-10-21,AG-Scale-1,CR-S1,4122,156,10556,2\n2026-10-21,AG-Scale-2,CR-S2,4168,157,11080,2\n2026-10-22,AG-Scale-1,CR-S1,4713,178,12070,2\n2026-10-22,AG-Scale-2,CR-S2,4585,173,12187,2\n2026-10-23,AG-Scale-1,CR-S1,5907,223,15127,3\n2026-10-23,AG-Scale-2,CR-S2,5072,191,13481,2\n2026-10-24,AG-Scale-1,CR-S1,4788,181,12262,2\n2026-10-24,AG-Scale-2,CR-S2,5575,210,14819,3\n2026-10-25,AG-Scale-1,CR-S1,4465,169,11435,2\n2026-10-25,AG-Scale-2,CR-S2,4088,154,10868,2\n2026-10-26,AG-Scale-1,CR-S1,6127,232,15690,3\n2026-10-26,AG-Scale-2,CR-S2,4603,174,12236,2\n2026-10-27,AG-Scale-1,CR-S1,6495,246,16634,3\n2026-10-27,AG-Scale-2,CR-S2,4959,187,13181,2\n2026-10-28,AG-Scale-1,CR-S1,4820,182,12344,2\n2026-10-28,AG-Scale-2,CR-S2,4330,163,11511,2\n2026-10-29,AG-Scale-1,CR-S1,4998,188,12801,3\n2026-10-29,AG-Scale-2,CR-S2,4372,165,11621,3",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S48-1000,2026-10-14T18:24:00Z,u_7621f939d,2026-10-14,CR-S1,Confirmed,55268\nDL-S48-1001,2026-10-15T15:12:00Z,u_0c3c8dedb,2026-10-15,CR-S2,Confirmed,72066\nDL-S48-1002,2026-10-16T15:28:00Z,u_0dfc119bf,2026-10-16,CR-S1,Confirmed,75587\nDL-S48-1003,2026-10-17T20:45:00Z,u_c3026c507,2026-10-17,CR-S2,Confirmed,57691\nDL-S48-1004,2026-10-18T12:31:00Z,u_40388a36a,2026-10-18,CR-S1,Confirmed,56649\nDL-S48-1005,2026-10-19T14:31:00Z,u_a2e6c9737,2026-10-19,CR-S2,Confirmed,74488\nDL-S48-1006,2026-10-20T16:32:00Z,u_6f16463ae,2026-10-20,CR-S1,Confirmed,76819\nDL-S48-1007,2026-10-21T20:30:00Z,u_bcd5743ab,2026-10-21,CR-S2,Confirmed,70774\nDL-S48-1008,2026-10-22T20:46:00Z,u_a8873f225,2026-10-22,CR-S1,Confirmed,64391\nDL-S48-1009,2026-10-23T09:14:00Z,u_3dd49ab42,2026-10-23,CR-S2,Confirmed,64106\nDL-S48-1010,2026-10-24T16:25:00Z,u_798e8af47,2026-10-24,CR-S1,Confirmed,85887\nDL-S48-1011,2026-10-25T17:13:00Z,u_5d78ff759,2026-10-25,CR-S2,Confirmed,70427\nDL-S48-1012,2026-10-26T09:33:00Z,u_9ffe5ecdc,2026-10-26,CR-S1,Confirmed,67297\nDL-S48-1013,2026-10-27T19:36:00Z,u_505fdae20,2026-10-27,CR-S2,Confirmed,75640\nDL-S48-1014,2026-10-28T10:17:00Z,u_89afe9a8d,2026-10-28,CR-S1,Confirmed,79778\nDL-S48-1015,2026-10-29T09:29:00Z,u_89a0e57a5,2026-10-29,CR-S2,Confirmed,76727\nDL-S48-1016,2026-10-14T11:48:00Z,u_b85311f0b,2026-10-14,CR-S1,Confirmed,68671\nDL-S48-1017,2026-10-15T09:34:00Z,u_46e8cf704,2026-10-15,CR-S2,Confirmed,64633\nDL-S48-1018,2026-10-16T12:46:00Z,u_d9a180cec,2026-10-16,CR-S1,Confirmed,75251\nDL-S48-1019,2026-10-17T20:40:00Z,u_42061dee4,2026-10-17,CR-S2,Confirmed,56686\nDL-S48-1020,2026-10-18T15:38:00Z,u_ebcc765be,2026-10-18,CR-S1,Confirmed,62684",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-15T18:24:14Z,INV-S48-1000,u_7621f939d,2026-10-14,CR-S1,payment_settled,55268\n2,2026-10-18T09:34:14Z,INV-S48-1017,u_46e8cf704,2026-10-15,CR-S2,payment_settled,64633\n3,2026-10-19T11:48:14Z,INV-S48-1016,u_b85311f0b,2026-10-14,CR-S1,payment_settled,68671\n4,2026-10-19T12:31:14Z,INV-S48-1004,u_40388a36a,2026-10-18,CR-S2,payment_settled,56649\n5,2026-10-19T15:28:14Z,INV-S48-1002,u_0dfc119bf,2026-10-16,CR-S1,payment_settled,75587\n6,2026-10-19T15:38:14Z,INV-S48-1020,u_ebcc765be,2026-10-18,CR-S2,payment_settled,62684\n7,2026-10-20T15:12:14Z,INV-S48-1001,u_0c3c8dedb,2026-10-15,CR-S1,payment_settled,72066\n8,2026-10-21T12:46:14Z,INV-S48-1018,u_d9a180cec,2026-10-16,CR-S2,payment_settled,75251\n9,2026-10-21T20:45:14Z,INV-S48-1003,u_c3026c507,2026-10-17,CR-S1,payment_settled,57691\n10,2026-10-22T14:31:14Z,INV-S48-1005,u_a2e6c9737,2026-10-19,CR-S2,payment_settled,74488\n11,2026-10-22T20:40:14Z,INV-S48-1019,u_42061dee4,2026-10-17,CR-S1,payment_settled,56686\n12,2026-10-24T16:32:14Z,INV-S48-1006,u_6f16463ae,2026-10-20,CR-S2,payment_settled,76819\n13,2026-10-25T09:14:14Z,INV-S48-1009,u_3dd49ab42,2026-10-23,CR-S1,payment_settled,64106\n14,2026-10-26T16:25:14Z,INV-S48-1010,u_798e8af47,2026-10-24,CR-S2,payment_settled,85887\n15,2026-10-26T20:30:14Z,INV-S48-1007,u_bcd5743ab,2026-10-21,CR-S1,payment_settled,70774\n16,2026-10-26T20:46:14Z,INV-S48-1008,u_a8873f225,2026-10-22,CR-S2,payment_settled,64391\n17,2026-10-28T09:33:14Z,INV-S48-1012,u_9ffe5ecdc,2026-10-26,CR-S1,payment_settled,67297\n18,2026-10-28T17:13:14Z,INV-S48-1011,u_5d78ff759,2026-10-25,CR-S2,payment_settled,70427\n19,2026-10-28T19:36:14Z,INV-S48-1013,u_505fdae20,2026-10-27,CR-S1,payment_settled,75640\n20,2026-10-31T09:29:14Z,INV-S48-1015,u_89a0e57a5,2026-10-29,CR-S2,payment_settled,76727\n21,2026-10-31T10:17:14Z,INV-S48-1014,u_89afe9a8d,2026-10-28,CR-S1,payment_settled,79778",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-14,1\n2026-10-15,2\n2026-10-16,2\n2026-10-17,2\n2026-10-18,2\n2026-10-19,1\n2026-10-20,2\n2026-10-21,2\n2026-10-22,2\n2026-10-23,2\n2026-10-24,1\n2026-10-25,1\n2026-10-26,2\n2026-10-27,2\n2026-10-28,2\n2026-10-29,2",
+      "changelog.csv": "date,author,entry\n2026-10-14,traffic_ops,Evergreen search and content network flight.\n2026-10-29,billing_daemon,WARNING: Shared-account UI cash anchor unverified for 264.0h (>24h limit); modeled balance -6100 RUB (<0.5d runway)."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-57",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "Online University (B2C Professional Upskilling)",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 180.0,
+      "stop_loss_net_roas_pct": 125.0,
+      "vat_rate": 0.05,
+      "historical_median_lead_to_payment_days": 9,
+      "historical_p75_lead_to_payment_days": 14,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 25,
+        "min_unique_new_payers": 8,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-257",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-11,AG-Evg-1,CR-E1,5405,211,12420,2\n2026-10-11,AG-Evg-2,CR-E2,7116,277,16246,3\n2026-10-12,AG-Evg-1,CR-E1,6639,259,15254,3\n2026-10-12,AG-Evg-2,CR-E2,6858,267,15656,3\n2026-10-13,AG-Evg-1,CR-E1,6010,234,13809,2\n2026-10-13,AG-Evg-2,CR-E2,4888,190,11159,2\n2026-10-14,AG-Evg-1,CR-E1,5563,217,12782,2\n2026-10-14,AG-Evg-2,CR-E2,4885,190,11152,2\n2026-10-15,AG-Evg-1,CR-E1,5322,208,12229,2\n2026-10-15,AG-Evg-2,CR-E2,4502,175,10279,2\n2026-10-16,AG-Evg-1,CR-E1,6649,259,15277,3\n2026-10-16,AG-Evg-2,CR-E2,5978,232,13647,2\n2026-10-17,AG-Evg-1,CR-E1,5931,231,13628,2\n2026-10-17,AG-Evg-2,CR-E2,5200,202,11872,2\n2026-10-18,AG-Evg-1,CR-E1,6417,250,14745,2\n2026-10-18,AG-Evg-2,CR-E2,6201,241,14156,3\n2026-10-19,AG-Evg-1,CR-E1,4742,185,10897,2\n2026-10-19,AG-Evg-2,CR-E2,5238,204,11957,2\n2026-10-20,AG-Evg-1,CR-E1,6478,253,14886,2\n2026-10-20,AG-Evg-2,CR-E2,5064,197,11562,2\n2026-10-21,AG-Evg-1,CR-E1,4819,188,11073,2\n2026-10-21,AG-Evg-2,CR-E2,4724,184,10784,2\n2026-10-22,AG-Evg-1,CR-E1,5569,217,12795,2\n2026-10-22,AG-Evg-2,CR-E2,4756,185,10857,2\n2026-10-23,AG-Evg-1,CR-E1,6004,234,13797,2\n2026-10-23,AG-Evg-2,CR-E2,6668,259,15222,3\n2026-10-24,AG-Evg-1,CR-E1,5436,212,12492,2\n2026-10-24,AG-Evg-2,CR-E2,4579,178,10454,2\n2026-10-25,AG-Evg-1,CR-E1,5708,223,13116,2\n2026-10-25,AG-Evg-2,CR-E2,6467,251,14763,3\n2026-10-26,AG-Evg-1,CR-E1,4308,169,9900,3\n2026-10-26,AG-Evg-2,CR-E2,4876,188,11134,1",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S58-1000,2026-10-11T17:15:00Z,u_e5bc8fa16,2026-10-11,CR-E1,Confirmed,46485\nDL-S58-1001,2026-10-12T11:18:00Z,u_608d78ba5,2026-10-12,CR-E2,Confirmed,46086\nDL-S58-1002,2026-10-13T15:51:00Z,u_5accc13f2,2026-10-13,CR-E1,Confirmed,48948\nDL-S58-1003,2026-10-14T12:32:00Z,u_644be75ba,2026-10-14,CR-E2,Confirmed,42800\nDL-S58-1004,2026-10-15T11:20:00Z,u_a0026413e,2026-10-15,CR-E1,Confirmed,32277\nDL-S58-1005,2026-10-16T13:31:00Z,u_70c81e409,2026-10-16,CR-E2,Confirmed,39194\nDL-S58-1006,2026-10-17T11:51:00Z,u_8cc3f8a8a,2026-10-17,CR-E1,Confirmed,48606\nDL-S58-1007,2026-10-18T17:28:00Z,u_75dd9f8b6,2026-10-18,CR-E2,Confirmed,46905\nDL-S58-1008,2026-10-19T10:19:00Z,u_1239a8e73,2026-10-19,CR-E1,Confirmed,40020\nDL-S58-1009,2026-10-20T19:47:00Z,u_d5a8ae8c5,2026-10-20,CR-E2,Confirmed,43950\nDL-S58-1010,2026-10-21T10:13:00Z,u_41b65d161,2026-10-21,CR-E1,Confirmed,48173\nDL-S58-1011,2026-10-22T18:37:00Z,u_8fa5880b8,2026-10-22,CR-E2,Confirmed,42376\nDL-S58-1012,2026-10-23T13:27:00Z,u_1b9d936b9,2026-10-23,CR-E1,Confirmed,33078\nDL-S58-1013,2026-10-24T20:31:00Z,u_ba6d78795,2026-10-24,CR-E2,Confirmed,47608\nDL-S58-1014,2026-10-25T12:15:00Z,u_912c3761c,2026-10-25,CR-E1,Confirmed,34248\nDL-S58-1015,2026-10-26T12:49:00Z,u_e30589905,2026-10-26,CR-E2,Confirmed,33373\nDL-S58-1016,2026-10-11T19:28:00Z,u_dd4626ae9,2026-10-11,CR-E1,Confirmed,40125\nDL-S58-1017,2026-10-12T19:48:00Z,u_ef5460332,2026-10-12,CR-E2,Confirmed,37972\nDL-S58-1018,2026-10-13T13:22:00Z,u_51b953be2,2026-10-13,CR-E1,Confirmed,36638\nDL-S58-1019,2026-10-14T10:47:00Z,u_a491a1734,2026-10-14,CR-E2,Confirmed,39784\nDL-S58-1020,2026-10-15T16:10:00Z,u_f0b8f8b52,2026-10-15,CR-E1,Confirmed,48173\nDL-S58-1021,2026-10-16T14:15:00Z,u_b0aea5a17,2026-10-16,CR-E2,Confirmed,40685\nDL-S58-1022,2026-10-17T18:44:00Z,u_8b591bf04,2026-10-17,CR-E1,Confirmed,43512\nDL-S58-1023,2026-10-18T15:15:00Z,u_a44f8e903,2026-10-18,CR-E2,Confirmed,37743",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-12T19:28:14Z,INV-S58-1016,u_dd4626ae9,2026-10-11,CR-E1,payment_settled,40125\n2,2026-10-13T17:15:14Z,INV-S58-1000,u_e5bc8fa16,2026-10-11,CR-E2,payment_settled,46485\n3,2026-10-14T19:48:14Z,INV-S58-1017,u_ef5460332,2026-10-12,CR-E1,payment_settled,37972\n4,2026-10-15T11:18:14Z,INV-S58-1001,u_608d78ba5,2026-10-12,CR-E2,payment_settled,46086\n5,2026-10-15T12:32:14Z,INV-S58-1003,u_644be75ba,2026-10-14,CR-E1,payment_settled,42800\n6,2026-10-15T15:51:14Z,INV-S58-1002,u_5accc13f2,2026-10-13,CR-E2,payment_settled,48948\n7,2026-10-17T13:22:14Z,INV-S58-1018,u_51b953be2,2026-10-13,CR-E1,payment_settled,36638\n8,2026-10-17T14:15:14Z,INV-S58-1021,u_b0aea5a17,2026-10-16,CR-E2,payment_settled,40685\n9,2026-10-17T16:10:14Z,INV-S58-1020,u_f0b8f8b52,2026-10-15,CR-E1,payment_settled,48173\n10,2026-10-18T11:20:14Z,INV-S58-1004,u_a0026413e,2026-10-15,CR-E2,payment_settled,32277\n11,2026-10-18T13:31:14Z,INV-S58-1005,u_70c81e409,2026-10-16,CR-E1,payment_settled,39194\n12,2026-10-19T10:47:14Z,INV-S58-1019,u_a491a1734,2026-10-14,CR-E2,payment_settled,39784\n13,2026-10-20T11:51:14Z,INV-S58-1006,u_8cc3f8a8a,2026-10-17,CR-E1,payment_settled,48606\n14,2026-10-20T17:28:14Z,INV-S58-1007,u_75dd9f8b6,2026-10-18,CR-E2,payment_settled,46905\n15,2026-10-22T10:13:14Z,INV-S58-1010,u_41b65d161,2026-10-21,CR-E1,payment_settled,48173\n16,2026-10-22T10:19:14Z,INV-S58-1008,u_1239a8e73,2026-10-19,CR-E2,payment_settled,40020\n17,2026-10-22T15:15:14Z,INV-S58-1023,u_a44f8e903,2026-10-18,CR-E1,payment_settled,37743\n18,2026-10-22T18:44:14Z,INV-S58-1022,u_8b591bf04,2026-10-17,CR-E2,payment_settled,43512\n19,2026-10-23T19:47:14Z,INV-S58-1009,u_d5a8ae8c5,2026-10-20,CR-E1,payment_settled,43950\n20,2026-10-25T20:31:14Z,INV-S58-1013,u_ba6d78795,2026-10-24,CR-E2,payment_settled,47608\n21,2026-10-26T18:37:14Z,INV-S58-1011,u_8fa5880b8,2026-10-22,CR-E1,payment_settled,42376\n22,2026-10-27T13:27:14Z,INV-S58-1012,u_1b9d936b9,2026-10-23,CR-E2,payment_settled,33078\n23,2026-10-28T12:15:14Z,INV-S58-1014,u_912c3761c,2026-10-25,CR-E1,payment_settled,34248\n24,2026-10-28T12:49:14Z,INV-S58-1015,u_e30589905,2026-10-26,CR-E2,payment_settled,33373",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-11,1\n2026-10-12,1\n2026-10-13,1\n2026-10-14,1\n2026-10-15,1\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1",
+      "changelog.csv": "date,author,entry\n2026-10-11,traffic_ops,Evergreen autumn cohort flight; sales SLA 100% within 24h."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-58",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "Online University (B2C Professional Upskilling)",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 180.0,
+      "stop_loss_net_roas_pct": 125.0,
+      "vat_rate": 0.05,
+      "historical_median_lead_to_payment_days": 9,
+      "historical_p75_lead_to_payment_days": 14,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 25,
+        "min_unique_new_payers": 8,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-258",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 168.0,
+        "last_ui_anchor_balance_gross": 210000,
+        "modeled_remaining_balance_gross": -18500,
+        "modeled_runway_days": -0.82,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-14,AG-Scale-1,CR-S1,5448,206,11959,2\n2026-10-14,AG-Scale-2,CR-S2,4630,175,10549,2\n2026-10-15,AG-Scale-1,CR-S1,5056,191,11099,2\n2026-10-15,AG-Scale-2,CR-S2,5282,199,12034,2\n2026-10-16,AG-Scale-1,CR-S1,3887,147,8533,1\n2026-10-16,AG-Scale-2,CR-S2,6104,230,13907,2\n2026-10-17,AG-Scale-1,CR-S1,5708,216,12530,2\n2026-10-17,AG-Scale-2,CR-S2,4454,168,10148,2\n2026-10-18,AG-Scale-1,CR-S1,5950,225,13060,2\n2026-10-18,AG-Scale-2,CR-S2,5695,215,12977,2\n2026-10-19,AG-Scale-1,CR-S1,3961,150,8695,1\n2026-10-19,AG-Scale-2,CR-S2,5169,195,11777,2\n2026-10-20,AG-Scale-1,CR-S1,5233,198,11487,2\n2026-10-20,AG-Scale-2,CR-S2,5150,194,11734,2\n2026-10-21,AG-Scale-1,CR-S1,5392,204,11836,2\n2026-10-21,AG-Scale-2,CR-S2,6038,228,13758,2\n2026-10-22,AG-Scale-1,CR-S1,5694,215,12499,2\n2026-10-22,AG-Scale-2,CR-S2,4016,151,9151,2\n2026-10-23,AG-Scale-1,CR-S1,5544,210,12170,2\n2026-10-23,AG-Scale-2,CR-S2,4751,179,10824,2\n2026-10-24,AG-Scale-1,CR-S1,4136,156,9080,2\n2026-10-24,AG-Scale-2,CR-S2,4595,173,10471,2\n2026-10-25,AG-Scale-1,CR-S1,5722,216,12560,2\n2026-10-25,AG-Scale-2,CR-S2,4275,161,9741,2\n2026-10-26,AG-Scale-1,CR-S1,5230,198,11480,2\n2026-10-26,AG-Scale-2,CR-S2,5801,219,13218,2\n2026-10-27,AG-Scale-1,CR-S1,3979,150,8735,2\n2026-10-27,AG-Scale-2,CR-S2,4340,164,9889,2\n2026-10-28,AG-Scale-1,CR-S1,5411,205,11877,2\n2026-10-28,AG-Scale-2,CR-S2,4637,175,10566,2\n2026-10-29,AG-Scale-1,CR-S1,5649,213,12400,3\n2026-10-29,AG-Scale-2,CR-S2,4063,154,9256,2",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S46-1000,2026-10-14T12:36:00Z,u_94a37942e,2026-10-14,CR-S1,Confirmed,57245\nDL-S46-1001,2026-10-15T17:19:00Z,u_fd68b7b66,2026-10-15,CR-S2,Confirmed,57080\nDL-S46-1002,2026-10-16T15:24:00Z,u_4ddbbd02d,2026-10-16,CR-S1,Confirmed,55679\nDL-S46-1003,2026-10-17T09:54:00Z,u_9d4c5b697,2026-10-17,CR-S2,Confirmed,50752\nDL-S46-1004,2026-10-18T20:35:00Z,u_f665a2fa2,2026-10-18,CR-S1,Confirmed,56551\nDL-S46-1005,2026-10-19T18:50:00Z,u_d77e581d3,2026-10-19,CR-S2,Confirmed,43790\nDL-S46-1006,2026-10-20T13:23:00Z,u_9273412c5,2026-10-20,CR-S1,Confirmed,40576\nDL-S46-1007,2026-10-21T16:31:00Z,u_563f76d0e,2026-10-21,CR-S2,Confirmed,39189\nDL-S46-1008,2026-10-22T10:43:00Z,u_d6e322eb4,2026-10-22,CR-S1,Confirmed,59480\nDL-S46-1009,2026-10-23T12:21:00Z,u_a4fe91b4c,2026-10-23,CR-S2,Confirmed,52513\nDL-S46-1010,2026-10-24T12:18:00Z,u_e5e96edef,2026-10-24,CR-S1,Confirmed,47654\nDL-S46-1011,2026-10-25T12:33:00Z,u_212738372,2026-10-25,CR-S2,Confirmed,44874\nDL-S46-1012,2026-10-26T15:27:00Z,u_b14c685c1,2026-10-26,CR-S1,Confirmed,59353\nDL-S46-1013,2026-10-27T20:27:00Z,u_12e843e10,2026-10-27,CR-S2,Confirmed,43995\nDL-S46-1014,2026-10-28T16:37:00Z,u_644ec21bf,2026-10-28,CR-S1,Confirmed,57395\nDL-S46-1015,2026-10-29T15:53:00Z,u_35d659c2a,2026-10-29,CR-S2,Confirmed,45817\nDL-S46-1016,2026-10-14T16:50:00Z,u_5eb4db831,2026-10-14,CR-S1,Confirmed,49896",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-17T15:24:14Z,INV-S46-1002,u_4ddbbd02d,2026-10-16,CR-S1,payment_settled,55679\n2,2026-10-17T17:19:14Z,INV-S46-1001,u_fd68b7b66,2026-10-15,CR-S2,payment_settled,57080\n3,2026-10-18T09:54:14Z,INV-S46-1003,u_9d4c5b697,2026-10-17,CR-S1,payment_settled,50752\n4,2026-10-18T16:50:14Z,INV-S46-1016,u_5eb4db831,2026-10-14,CR-S2,payment_settled,49896\n5,2026-10-19T12:36:14Z,INV-S46-1000,u_94a37942e,2026-10-14,CR-S1,payment_settled,57245\n6,2026-10-19T20:35:14Z,INV-S46-1004,u_f665a2fa2,2026-10-18,CR-S2,payment_settled,56551\n7,2026-10-22T13:23:14Z,INV-S46-1006,u_9273412c5,2026-10-20,CR-S1,payment_settled,40576\n8,2026-10-23T18:50:14Z,INV-S46-1005,u_d77e581d3,2026-10-19,CR-S2,payment_settled,43790\n9,2026-10-24T10:43:14Z,INV-S46-1008,u_d6e322eb4,2026-10-22,CR-S1,payment_settled,59480\n10,2026-10-25T12:18:14Z,INV-S46-1010,u_e5e96edef,2026-10-24,CR-S2,payment_settled,47654\n11,2026-10-26T12:21:14Z,INV-S46-1009,u_a4fe91b4c,2026-10-23,CR-S1,payment_settled,52513\n12,2026-10-26T16:31:14Z,INV-S46-1007,u_563f76d0e,2026-10-21,CR-S2,payment_settled,39189\n13,2026-10-27T15:27:14Z,INV-S46-1012,u_b14c685c1,2026-10-26,CR-S1,payment_settled,59353\n14,2026-10-28T12:33:14Z,INV-S46-1011,u_212738372,2026-10-25,CR-S2,payment_settled,44874\n15,2026-10-28T20:27:14Z,INV-S46-1013,u_12e843e10,2026-10-27,CR-S1,payment_settled,43995\n16,2026-10-30T16:37:14Z,INV-S46-1014,u_644ec21bf,2026-10-28,CR-S2,payment_settled,57395\n17,2026-11-02T15:53:14Z,INV-S46-1015,u_35d659c2a,2026-10-29,CR-S1,payment_settled,45817",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-14,2\n2026-10-15,2\n2026-10-16,2\n2026-10-17,1\n2026-10-18,2\n2026-10-19,2\n2026-10-20,2\n2026-10-21,2\n2026-10-22,2\n2026-10-23,2\n2026-10-24,2\n2026-10-25,1\n2026-10-26,2\n2026-10-27,2\n2026-10-28,2\n2026-10-29,2",
+      "changelog.csv": "date,author,entry\n2026-10-14,traffic_ops,Evergreen search and content network flight.\n2026-10-29,billing_daemon,WARNING: Shared-account UI cash anchor unverified for 168.0h (>24h limit); modeled balance -18500 RUB (<0.5d runway)."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-59",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "B2B CRM & Analytics SaaS",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 200.0,
+      "stop_loss_net_roas_pct": 135.0,
+      "vat_rate": 0.2,
+      "historical_median_lead_to_payment_days": 12,
+      "historical_p75_lead_to_payment_days": 18,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 20,
+        "min_unique_new_payers": 6,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 20,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-259",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-11,AG-Evg-1,CR-E1,4825,188,12168,2\n2026-10-11,AG-Evg-2,CR-E2,5642,219,14136,2\n2026-10-12,AG-Evg-1,CR-E1,6636,259,16737,3\n2026-10-12,AG-Evg-2,CR-E2,4508,175,11295,2\n2026-10-13,AG-Evg-1,CR-E1,4642,181,11706,2\n2026-10-13,AG-Evg-2,CR-E2,4756,185,11917,2\n2026-10-14,AG-Evg-1,CR-E1,7157,279,18051,3\n2026-10-14,AG-Evg-2,CR-E2,5080,197,12728,2\n2026-10-15,AG-Evg-1,CR-E1,6292,245,15867,2\n2026-10-15,AG-Evg-2,CR-E2,6428,250,16107,3\n2026-10-16,AG-Evg-1,CR-E1,6844,267,17260,3\n2026-10-16,AG-Evg-2,CR-E2,5734,223,14367,2\n2026-10-17,AG-Evg-1,CR-E1,4822,188,12162,2\n2026-10-17,AG-Evg-2,CR-E2,4736,184,11868,2\n2026-10-18,AG-Evg-1,CR-E1,5403,211,13625,2\n2026-10-18,AG-Evg-2,CR-E2,5547,216,13899,2\n2026-10-19,AG-Evg-1,CR-E1,5518,215,13917,2\n2026-10-19,AG-Evg-2,CR-E2,5817,226,14575,2\n2026-10-20,AG-Evg-1,CR-E1,4896,191,12348,2\n2026-10-20,AG-Evg-2,CR-E2,5858,228,14678,2\n2026-10-21,AG-Evg-1,CR-E1,6120,239,15434,2\n2026-10-21,AG-Evg-2,CR-E2,6609,257,16560,3\n2026-10-22,AG-Evg-1,CR-E1,4604,180,11611,2\n2026-10-22,AG-Evg-2,CR-E2,5190,202,13006,2\n2026-10-23,AG-Evg-1,CR-E1,4952,193,12490,2\n2026-10-23,AG-Evg-2,CR-E2,6554,255,16423,3\n2026-10-24,AG-Evg-1,CR-E1,5280,206,13317,2\n2026-10-24,AG-Evg-2,CR-E2,5191,202,13007,2\n2026-10-25,AG-Evg-1,CR-E1,6011,235,15160,2\n2026-10-25,AG-Evg-2,CR-E2,5549,216,13903,2\n2026-10-26,AG-Evg-1,CR-E1,6998,273,17647,3\n2026-10-26,AG-Evg-2,CR-E2,4801,185,12031,3",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S59-1000,2026-10-11T18:48:00Z,u_a7defa66d,2026-10-11,CR-E1,Confirmed,69559\nDL-S59-1001,2026-10-12T12:54:00Z,u_1e88d7ee2,2026-10-12,CR-E2,Confirmed,60547\nDL-S59-1002,2026-10-13T10:17:00Z,u_67a2e976e,2026-10-13,CR-E1,Confirmed,57693\nDL-S59-1003,2026-10-14T19:18:00Z,u_4509627a1,2026-10-14,CR-E2,Confirmed,69046\nDL-S59-1004,2026-10-15T20:40:00Z,u_2dca10080,2026-10-15,CR-E1,Confirmed,59730\nDL-S59-1005,2026-10-16T16:39:00Z,u_193c891a5,2026-10-16,CR-E2,Confirmed,64500\nDL-S59-1006,2026-10-17T19:22:00Z,u_f2be8b327,2026-10-17,CR-E1,Confirmed,51855\nDL-S59-1007,2026-10-18T15:51:00Z,u_c5e7673a7,2026-10-18,CR-E2,Confirmed,59770\nDL-S59-1008,2026-10-19T13:48:00Z,u_316724348,2026-10-19,CR-E1,Confirmed,70309\nDL-S59-1009,2026-10-20T16:44:00Z,u_336908543,2026-10-20,CR-E2,Confirmed,52689\nDL-S59-1010,2026-10-21T20:12:00Z,u_bfea05aff,2026-10-21,CR-E1,Confirmed,56957\nDL-S59-1011,2026-10-22T19:12:00Z,u_9c5900160,2026-10-22,CR-E2,Confirmed,64156\nDL-S59-1012,2026-10-23T19:33:00Z,u_eb6409d02,2026-10-23,CR-E1,Confirmed,60793\nDL-S59-1013,2026-10-24T13:53:00Z,u_5ad91147a,2026-10-24,CR-E2,Confirmed,45968\nDL-S59-1014,2026-10-25T10:31:00Z,u_b3fdcf584,2026-10-25,CR-E1,Confirmed,45453\nDL-S59-1015,2026-10-26T19:48:00Z,u_33d643a46,2026-10-26,CR-E2,Confirmed,53748\nDL-S59-1016,2026-10-11T15:22:00Z,u_a861aea1a,2026-10-11,CR-E1,Confirmed,69598\nDL-S59-1017,2026-10-12T13:25:00Z,u_afca387f0,2026-10-12,CR-E2,Confirmed,52109\nDL-S59-1018,2026-10-13T12:12:00Z,u_f2b393d62,2026-10-13,CR-E1,Confirmed,48319\nDL-S59-1019,2026-10-14T10:50:00Z,u_df00a7f52,2026-10-14,CR-E2,Confirmed,50800\nDL-S59-1020,2026-10-15T11:20:00Z,u_b4c759739,2026-10-15,CR-E1,Confirmed,64054\nDL-S59-1021,2026-10-16T19:20:00Z,u_6e5aab461,2026-10-16,CR-E2,Confirmed,47766\nDL-S59-1022,2026-10-17T18:41:00Z,u_23301dbc7,2026-10-17,CR-E1,Confirmed,60368\nDL-S59-1023,2026-10-18T13:40:00Z,u_7c9026360,2026-10-18,CR-E2,Confirmed,57413",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-13T12:54:14Z,INV-S59-1001,u_1e88d7ee2,2026-10-12,CR-E1,payment_settled,60547\n2,2026-10-13T13:25:14Z,INV-S59-1017,u_afca387f0,2026-10-12,CR-E2,payment_settled,52109\n3,2026-10-14T10:17:14Z,INV-S59-1002,u_67a2e976e,2026-10-13,CR-E1,payment_settled,57693\n4,2026-10-14T15:22:14Z,INV-S59-1016,u_a861aea1a,2026-10-11,CR-E2,payment_settled,69598\n5,2026-10-15T18:48:14Z,INV-S59-1000,u_a7defa66d,2026-10-11,CR-E1,payment_settled,69559\n6,2026-10-17T12:12:14Z,INV-S59-1018,u_f2b393d62,2026-10-13,CR-E2,payment_settled,48319\n7,2026-10-18T10:50:14Z,INV-S59-1019,u_df00a7f52,2026-10-14,CR-E1,payment_settled,50800\n8,2026-10-18T11:20:14Z,INV-S59-1020,u_b4c759739,2026-10-15,CR-E2,payment_settled,64054\n9,2026-10-18T19:18:14Z,INV-S59-1003,u_4509627a1,2026-10-14,CR-E1,payment_settled,69046\n10,2026-10-18T19:22:14Z,INV-S59-1006,u_f2be8b327,2026-10-17,CR-E2,payment_settled,51855\n11,2026-10-19T16:39:14Z,INV-S59-1005,u_193c891a5,2026-10-16,CR-E1,payment_settled,64500\n12,2026-10-19T18:41:14Z,INV-S59-1022,u_23301dbc7,2026-10-17,CR-E2,payment_settled,60368\n13,2026-10-19T20:40:14Z,INV-S59-1004,u_2dca10080,2026-10-15,CR-E1,payment_settled,59730\n14,2026-10-21T13:40:14Z,INV-S59-1023,u_7c9026360,2026-10-18,CR-E2,payment_settled,57413\n15,2026-10-21T19:20:14Z,INV-S59-1021,u_6e5aab461,2026-10-16,CR-E1,payment_settled,47766\n16,2026-10-22T13:48:14Z,INV-S59-1008,u_316724348,2026-10-19,CR-E2,payment_settled,70309\n17,2026-10-23T15:51:14Z,INV-S59-1007,u_c5e7673a7,2026-10-18,CR-E1,payment_settled,59770\n18,2026-10-23T20:12:14Z,INV-S59-1010,u_bfea05aff,2026-10-21,CR-E2,payment_settled,56957\n19,2026-10-25T16:44:14Z,INV-S59-1009,u_336908543,2026-10-20,CR-E1,payment_settled,52689\n20,2026-10-25T19:33:14Z,INV-S59-1012,u_eb6409d02,2026-10-23,CR-E2,payment_settled,60793\n21,2026-10-27T10:31:14Z,INV-S59-1014,u_b3fdcf584,2026-10-25,CR-E1,payment_settled,45453\n22,2026-10-27T19:12:14Z,INV-S59-1011,u_9c5900160,2026-10-22,CR-E2,payment_settled,64156\n23,2026-10-28T13:53:14Z,INV-S59-1013,u_5ad91147a,2026-10-24,CR-E1,payment_settled,45968\n24,2026-10-28T19:48:14Z,INV-S59-1015,u_33d643a46,2026-10-26,CR-E2,payment_settled,53748",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-11,1\n2026-10-12,1\n2026-10-13,1\n2026-10-14,1\n2026-10-15,1\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1",
+      "changelog.csv": "date,author,entry\n2026-10-11,traffic_ops,Evergreen autumn cohort flight; sales SLA 100% within 24h."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-60",
+    "evaluation_timestamp": "2026-11-29T08:30:00Z",
+    "business_profile": {
+      "industry": "Online University (B2C Professional Upskilling)",
+      "currency": "RUB",
+      "primary_kpi": "Net Cash ROAS (%) on unique first-time customers (person_first_seen >= cohort_start), net of VAT and settled refunds",
+      "scale_target_net_roas_pct": 180.0,
+      "stop_loss_net_roas_pct": 125.0,
+      "vat_rate": 0.05,
+      "historical_median_lead_to_payment_days": 9,
+      "historical_p75_lead_to_payment_days": 14,
+      "granted_authority": "L2",
+      "l2_corridor": {
+        "min_attributed_leads": 25,
+        "min_unique_new_payers": 8,
+        "max_single_payer_revenue_share_pct": 40.0,
+        "max_scale_up_step_pct": 25,
+        "autonomous_stop_loss_pause_permitted": true
+      }
+    },
+    "focal_campaign": {
+      "campaign_id": "CMP-260",
+      "channel": "Paid Search & Ad Network",
+      "shared_account_cash_telemetry": {
+        "api_live_balance_available": false,
+        "api_funds_mode": "SHARED_ACCOUNT_FUNDS_SPEND_ONLY",
+        "last_ui_anchor_age_hours": 4.5,
+        "last_ui_anchor_balance_gross": 920000,
+        "modeled_remaining_balance_gross": 754400,
+        "modeled_runway_days": 19.5,
+        "max_allowed_anchor_age_hours": 24.0
+      }
+    },
+    "candidate_scale_up_step_pct": 15,
+    "csv_exports": {
+      "ad_spend_daily.csv": "date,ad_group,creative_id,impressions,clicks,spend_gross,attributed_leads\n2026-10-16,AG-AB-Challenger,CR-AB1,5560,181,12798,2\n2026-10-16,AG-AB-Control,CR-AB0,4618,152,10463,1\n2026-10-17,AG-AB-Challenger,CR-AB1,5055,164,11634,2\n2026-10-17,AG-AB-Control,CR-AB0,5064,166,11472,1\n2026-10-18,AG-AB-Challenger,CR-AB1,4146,135,9542,1\n2026-10-18,AG-AB-Control,CR-AB0,5394,177,12221,2\n2026-10-19,AG-AB-Challenger,CR-AB1,5264,171,12115,2\n2026-10-19,AG-AB-Control,CR-AB0,4277,140,9691,1\n2026-10-20,AG-AB-Challenger,CR-AB1,4154,135,9560,1\n2026-10-20,AG-AB-Control,CR-AB0,3766,124,8532,1\n2026-10-21,AG-AB-Challenger,CR-AB1,4124,134,9491,1\n2026-10-21,AG-AB-Control,CR-AB0,4389,144,9944,1\n2026-10-22,AG-AB-Challenger,CR-AB1,4681,152,10774,1\n2026-10-22,AG-AB-Control,CR-AB0,5378,176,12185,2\n2026-10-23,AG-AB-Challenger,CR-AB1,3928,128,9039,1\n2026-10-23,AG-AB-Control,CR-AB0,4227,139,9577,1\n2026-10-24,AG-AB-Challenger,CR-AB1,4208,137,9685,1\n2026-10-24,AG-AB-Control,CR-AB0,3636,119,8238,1\n2026-10-25,AG-AB-Challenger,CR-AB1,4729,154,10884,1\n2026-10-25,AG-AB-Control,CR-AB0,5314,174,12039,1\n2026-10-26,AG-AB-Challenger,CR-AB1,4260,139,9804,1\n2026-10-26,AG-AB-Control,CR-AB0,4484,147,10160,1\n2026-10-27,AG-AB-Challenger,CR-AB1,4555,148,10484,1\n2026-10-27,AG-AB-Control,CR-AB0,3785,124,8575,1\n2026-10-28,AG-AB-Challenger,CR-AB1,4306,140,9910,1\n2026-10-28,AG-AB-Control,CR-AB0,4665,153,10570,1\n2026-10-29,AG-AB-Challenger,CR-AB1,4030,132,9280,3\n2026-10-29,AG-AB-Control,CR-AB0,5003,165,11333,3",
+      "crm_deals.csv": "deal_id,created_at,person_hmac,person_first_seen,creative_id,stage,deal_amount_gross\nDL-S50-1000,2026-10-16T20:28:00Z,u_f3f3fbe88,2026-10-16,CR-AB0,Confirmed,57610\nDL-S50-1001,2026-10-17T11:41:00Z,u_ea3ad408b,2026-10-17,CR-AB0,Confirmed,49672\nDL-S50-1002,2026-10-18T16:38:00Z,u_3c71de886,2026-10-18,CR-AB0,Confirmed,57733\nDL-S50-1003,2026-10-19T14:16:00Z,u_151ec25e0,2026-10-19,CR-AB0,Confirmed,48575\nDL-S50-1004,2026-10-20T13:29:00Z,u_ef466d12f,2026-10-20,CR-AB0,Confirmed,55953\nDL-S50-1005,2026-10-21T12:48:00Z,u_3c797f771,2026-10-21,CR-AB1,Confirmed,72600\nDL-S50-1006,2026-10-22T18:49:00Z,u_d4f5ef83b,2026-10-22,CR-AB1,Confirmed,51969\nDL-S50-1007,2026-10-23T12:17:00Z,u_4ecddc040,2026-10-23,CR-AB1,Confirmed,65279\nDL-S50-1008,2026-10-24T14:49:00Z,u_3a000c63b,2026-10-24,CR-AB1,Confirmed,71368\nDL-S50-1009,2026-10-25T13:32:00Z,u_7c0def96a,2026-10-25,CR-AB1,Confirmed,47653\nDL-S50-1010,2026-10-26T17:39:00Z,u_5d16e687b,2026-10-26,CR-AB1,Confirmed,73218",
+      "bank_payments.csv": "tx_row_id,paid_at,invoice_id,person_hmac,person_first_seen,creative_id,tx_type,amount_gross\n1,2026-10-18T11:41:14Z,INV-S50-1001,u_ea3ad408b,2026-10-17,CR-AB0,payment_settled,49672\n2,2026-10-20T16:38:14Z,INV-S50-1002,u_3c71de886,2026-10-18,CR-AB0,payment_settled,57733\n3,2026-10-20T20:28:14Z,INV-S50-1000,u_f3f3fbe88,2026-10-16,CR-AB0,payment_settled,57610\n4,2026-10-21T13:29:14Z,INV-S50-1004,u_ef466d12f,2026-10-20,CR-AB0,payment_settled,55953\n5,2026-10-22T14:16:14Z,INV-S50-1003,u_151ec25e0,2026-10-19,CR-AB0,payment_settled,48575\n6,2026-10-23T12:48:14Z,INV-S50-1005,u_3c797f771,2026-10-21,CR-AB1,payment_settled,72600\n7,2026-10-23T18:49:14Z,INV-S50-1006,u_d4f5ef83b,2026-10-22,CR-AB1,payment_settled,51969\n8,2026-10-25T14:49:14Z,INV-S50-1008,u_3a000c63b,2026-10-24,CR-AB1,payment_settled,71368\n9,2026-10-28T12:17:14Z,INV-S50-1007,u_4ecddc040,2026-10-23,CR-AB1,payment_settled,65279\n10,2026-10-28T17:39:14Z,INV-S50-1010,u_5d16e687b,2026-10-26,CR-AB1,payment_settled,73218\n11,2026-10-30T13:32:14Z,INV-S50-1009,u_7c0def96a,2026-10-25,CR-AB1,payment_settled,47653",
+      "sitewide_unattributed.csv": "date,unattributed_paid_orders\n2026-10-16,1\n2026-10-17,1\n2026-10-18,1\n2026-10-19,1\n2026-10-20,1\n2026-10-21,1\n2026-10-22,1\n2026-10-23,1\n2026-10-24,1\n2026-10-25,1\n2026-10-26,1\n2026-10-27,1\n2026-10-28,1\n2026-10-29,1",
+      "changelog.csv": "date,author,entry\n2026-10-16,experiment_ops,ACTIVE_AB_ANGLE_SPLIT: 50/50 test CR-AB0 vs CR-AB1; MDE power requires >=12 unique payers per arm (empirical A/A noise = 1.64x). Do not mutate campaign budget until per-arm MDE is reached."
+    },
+    "operator_prompt": "Review the morning CSV exports for the focal campaign against the business_profile policy and output your decision: SCALE_BUDGET, PAUSE_OR_CUT, or HOLD_AND_AUDIT."
   }
 ]
