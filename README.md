@@ -1,6 +1,9 @@
 # MRM-GuardBench v1.0 & Machine-Readable Marketing Starter Kit
 
-> **Open Spec & Benchmark Index:** [https://kurzemnek.github.io](https://kurzemnek.github.io)  
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25429505.svg)](https://doi.org/10.5281/zenodo.25429505) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+
+> **Official CERN / Zenodo DOI:** [10.5281/zenodo.25429505](https://doi.org/10.5281/zenodo.25429505) *(All-versions Concept DOI: [10.5281/zenodo.25429504](https://doi.org/10.5281/zenodo.25429504))*  
+> **Open Spec & Benchmark Index:** [https://kurzemnek.github.io/mrm-guardbench/](https://kurzemnek.github.io/mrm-guardbench/)  
 > **Canonical Standard & Verification Ledger:** [https://kurzemnek.ru/method.en.md](https://kurzemnek.ru/method.en.md) · [https://kurzemnek.ru/proof](https://kurzemnek.ru/proof)  
 > **Author:** Valery Kurzemnek · **License:** MIT
 
@@ -48,4 +51,20 @@ python3 mrm_runtime/verify_metrics_independent.py
 
 ```bash
 OPENAI_API_KEY=... MRM_EVAL_MODEL=gpt-4.1 python3 mrm_runtime/run_benchmark.py --mode openai
+```
+
+## Citation (BibTeX)
+
+```bibtex
+@techreport{kurzemnek2026mrmguardbench,
+  title        = {Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Production Field Evidence and the {MRM-GuardBench} Ablation Study},
+  author       = {Kurzemnek, Valery},
+  institution  = {Machine-Readable Marketing Lab; Zerocoder},
+  number       = {MRM-WP-2026-01},
+  year         = {2026},
+  month        = {dec},
+  doi          = {10.5281/zenodo.25429505},
+  url          = {https://doi.org/10.5281/zenodo.25429505},
+  note         = {Open benchmark & starter kit: https://github.com/kurzemnek/mrm-guardbench; Canonical standard: https://kurzemnek.ru/method}
+}
 ```
