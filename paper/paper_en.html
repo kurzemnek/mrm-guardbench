@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents — MRM-GuardBench v1.0</title>
+<style>
+@page {
+  size: A4;
+  margin: 16mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Georgia", "Liberation Serif", "Times New Roman", serif;
+  color: #111827;
+  line-height: 1.44;
+  font-size: 10pt;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+.preprint-banner {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 8pt;
+  color: #475569;
+  border-bottom: 1.5px solid #0f172a;
+  padding-bottom: 5px;
+  margin-bottom: 13px;
+  display: flex;
+  justify-content: space-between;
+}
+h1 {
+  font-size: 16.8pt;
+  line-height: 1.22;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 9px 0;
+  text-align: center;
+}
+.authors {
+  text-align: center;
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 9.8pt;
+  margin-bottom: 12px;
+  color: #1e293b;
+}
+.authors .affil {
+  font-size: 8.6pt;
+  color: #475569;
+  margin-top: 3px;
+}
+.abstract-box {
+  background: #f8fafc;
+  border-left: 3.5px solid #6d28d9;
+  padding: 10px 14px;
+  margin: 0 0 14px 0;
+  font-size: 9.25pt;
+  line-height: 1.42;
+}
+.abstract-box strong.abs-title {
+  font-family: "Inter", -apple-system, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 8.3pt;
+  color: #6d28d9;
+  display: block;
+  margin-bottom: 4px;
+}
+.keywords {
+  margin-top: 5px;
+  font-size: 8.5pt;
+  color: #334155;
+  font-family: "Inter", -apple-system, sans-serif;
+}
+h2 {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 11.8pt;
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 3px;
+  margin: 15px 0 7px 0;
+  page-break-after: avoid;
+}
+h3 {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 10.1pt;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 10px 0 4px 0;
+  page-break-after: avoid;
+}
+p {
+  margin: 0 0 7px 0;
+  text-align: justify;
+}
+ul, ol {
+  margin: 3px 0 8px 18px;
+  padding: 0;
+}
+li {
+  margin-bottom: 3px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px 0;
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 8.3pt;
+  page-break-inside: avoid;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  padding: 5.5px 6.5px;
+  border-top: 1.5px solid #0f172a;
+  border-bottom: 1px solid #64748b;
+}
+td {
+  padding: 4.5px 6.5px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+tr.highlight-row td {
+  background: #f5f3ff;
+  font-weight: 600;
+  border-bottom: 1.5px solid #0f172a;
+}
+.table-caption {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 8px 0 3px 0;
+  page-break-after: avoid;
+}
+.table-note {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 7.8pt;
+  color: #475569;
+  margin: -6px 0 10px 0;
+}
+.algo-box {
+  background: #f8fafc;
+  border-top: 1.5px solid #0f172a;
+  border-bottom: 1.5px solid #0f172a;
+  padding: 8px 12px;
+  margin: 10px 0 12px 0;
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 8.4pt;
+  line-height: 1.42;
+  page-break-inside: avoid;
+}
+.algo-title {
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 4px;
+  margin-bottom: 5px;
+}
+.algo-code {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 8pt;
+  color: #1e293b;
+}
+.eq-box {
+  background: #fcfcff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin: 6px 0 8px 0;
+  font-family: "Georgia", serif;
+  font-size: 9.4pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  page-break-inside: avoid;
+}
+.eq-num {
+  font-family: "Inter", sans-serif;
+  font-size: 8.4pt;
+  color: #475569;
+  font-weight: 600;
+}
+.fig-wrap {
+  margin: 10px 0 12px 0;
+  page-break-inside: avoid;
+}
+code {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 8.3pt;
+  background: #f1f5f9;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.refs {
+  font-size: 8.3pt;
+  line-height: 1.34;
+}
+.refs p {
+  text-align: left;
+  padding-left: 18px;
+  text-indent: -18px;
+  margin-bottom: 3px;
+}
+</style>
+</head>
+<body>
+<div class="preprint-banner">
+  <span>WORKING PAPER &amp; OPEN REPRODUCTION BENCHMARK · MRM-GUARDBENCH v1.0</span>
+  <span>DECEMBER 19, 2026 · GITHUB.COM/KURZEMNEK · KURZEMNEK.GITHUB.IO</span>
+</div>
+
+<h1>Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Production Field Evidence and the MRM-GuardBench Ablation Study</h1>
+
+<div class="authors">
+  <strong>Valery Kurzemnek</strong><br/>
+  <div class="affil">
+    Principal Author, Machine-Readable Marketing (MRM) Standard · Chief Marketing Officer (CMO), Zerocoder<br/>
+    Open Spec &amp; Benchmark: <a href="https://kurzemnek.github.io">https://kurzemnek.github.io</a> · Code: <a href="https://github.com/kurzemnek/mrm-guardbench">github.com/kurzemnek/mrm-guardbench</a> · Canonical Archive: <a href="https://kurzemnek.ru/method.en.md">kurzemnek.ru/method.en.md</a>
+  </div>
+</div>
+
+<div class="abstract-box">
+  <strong class="abs-title">Abstract</strong>
+  Recent benchmarks for large language model (LLM) marketing agents—including <em>CMO-Bench</em> (Zou et al., 2026) and <em>AD-Bench</em> (Hu et al., 2026)—demonstrate a sharp execution–judgment chasm: frontier models format campaign deliverables reliably yet degrade on commercial budget-allocation decisions. However, existing evaluations test agents on sanitized, stationary tables, overlooking the primary hazard of live programmatic acquisition (Google Ads / PMax, Meta Advantage+, CRM pipelines, and Stripe / ERP payment ledgers): <strong>silent telemetry and reconciliation failures</strong>. Drawing on five months of first-party production operation of an autonomous paid-acquisition system (<em>Goliath</em> and <em>Solomon</em>; $27,645.68 USD equivalent [2,764,568.42 RUB primary ledger incl. VAT] across 2026-05-01 – 2026-09-28), we formalize <strong>Machine-Readable Marketing (MRM v2.0)</strong>, a platform-agnostic five-primitive runtime architecture separating deterministic financial computation and pipeline guards from isolated LLM interpretation and fresh-context critique. To evaluate each primitive quantitatively, we release <strong>MRM-GuardBench v1.0</strong> (<code>N = 45</code> multi-table campaign scenarios across 4 verticals spanning 9 failure classes and 2 clean actionable control cohorts, managed on Net Cash ROAS (%) for unique first-time customers <code>new_people</code> net of tax and refunds). In blind evaluations on <em>Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier)</em> (<code>results/run_telemetry.json</code>), a standard Ad+CRM dashboard agent achieves only <strong>64.4%</strong> decision accuracy (95% Wilson CI [49.8%, 76.8%]), exhibiting twin failure modes: destructive false stop-losses during silent sync/attribution outages (21.9% unsafe mutation rate) and epistemic paralysis on genuine growth winners (44.4% clean control recall, 30.8% actionable recall across <code>n = 13</code>; Safety–Utility F1 = 44.2%). Adding deterministic Money-Spine scripts and Silent Guards (<em>MRM-Lite</em>, executing in 0.25 ms/packet) lifts accuracy to <strong>82.2%</strong> and unlocks <strong>100.0%</strong> control recall while reducing active per-call LLM token usage by <strong>1.57&times;</strong> versus raw multi-CSV reasoning (<strong>2.44&times;</strong> amortized under the benchmark's 35.6% guard-exit assumption), yet fails 8/8 Simpson's CTR-bait masking and promotional confounding traps. Full <strong>MRM v2.0</strong> (incorporating sub-cohort decomposition and an isolated <em>Fresh-Context Critic</em>) reaches <strong>97.8%</strong> accuracy (44/45; paired exact McNemar <code>p = 0.000061</code> vs. Naive, <code>p = 0.0391</code> vs. MRM-Lite), eliminates unsafe mutations on all 32 hold traps (<strong>0.0%</strong>), preserves <strong>100.0%</strong> clean control recall (<strong>92.3%</strong> actionable recall; Safety–Utility F1 = <strong>96.0%</strong>), and reduces simulated Budget-at-Risk exposure by <strong>96.6%</strong> (from $76,395 to $2,600 USD eq.).
+  <div class="keywords"><strong>Keywords:</strong> Machine-Readable Marketing (MRM), Autonomous AI Agents, Runtime Guardrails, Programmatic Media Buying, Silent Data Failures, Fresh-Context Critic, Marketing Analytics Benchmark.</div>
+</div>
+
+<h2>1. Introduction</h2>
+<p>Growth and performance engineering teams are rapidly transitioning from prompt-assisted copywriting to autonomous agent loops wired directly into paid-acquisition APIs (Google Ads, Meta Ads, Microsoft Advertising, regional search engines), product analytics (GA4, PostHog), CRM systems (Salesforce, HubSpot), and payment processors (Stripe, Adyen, ERP ledgers). Giving an LLM advisory or write-level control over live ad spend introduces asymmetric financial risk. In late 2026, Zou et al. introduced <em>CMO-Bench</em> (<code>arXiv:2612.22656</code>; 160 tasks grounded in IAB media-buying standards; neutral literature search protocol logged in <code>results/literature_search_log.json</code>), showing that while frontier agents pass surface file-generation checks in ~99.4% of runs, their commercial judgment under binding budget constraints drops sharply relative to human practitioners. Similarly, Hu et al. (2026) demonstrated steep multi-step degradation in <em>AD-Bench</em> (<code>arXiv:2602.14257</code>), while Kachuee et al. (2026) proposed <em>MAS-Guard</em> (<code>arXiv:2610.28397</code>) to enforce runtime charters across multi-agent workflows.</p>
+
+<p>Current marketing benchmarks share an implicit assumption that rarely holds in production: <em>they assume input telemetry tables are complete, fresh, deduplicated, and truthfully reconciled to settled cash</em>. Across modern SaaS, e-commerce, and EdTech stacks, commercial data fails silently. Frontend modal updates strip UTM or click-ID parameters mid-flight; asynchronous Stripe or acquiring webhooks emit duplicate retry callbacks or stall silently for days; existing subscribers click paid search ads and contaminate cold-acquisition CAC; CRM workflows mark deals "Closed-Won / Confirmed" upon invoice issuance while actual cash diverges due to BNPL/installment rejections; and platform auto-bidding (e.g., PMax or Advantage+) shifts budget toward high-CTR freebie creatives whose post-click revenue per lead (RPL) collapses.</p>
+
+<p>This paper bridges theoretical agent safety and production marketing engineering through three contributions:</p>
+<ol>
+  <li><strong>Longitudinal First-Party Field Evidence (Section 2):</strong> We report exact operational accounting and inter-ledger discrepancies from a five-month production deployment (2026-05-01 – 2026-09-28) of an autonomous paid-acquisition contour (<em>Goliath</em>) and analytical reconciliation contour (<em>Solomon</em>).</li>
+  <li><strong>Formalized Machine-Readable Marketing (MRM v2.0) Runtime &amp; Cross-Stack Portability (Section 3):</strong> We formalize five architectural primitives (<code>MM-01..MM-06</code>), mathematical invariants, Algorithm 1, and a drop-in mapping across global (Google/Meta/HubSpot/Stripe) and enterprise ERP stacks.</li>
+  <li><strong>MRM-GuardBench v1.0 &amp; Controlled Ablation (Sections 4–5):</strong> We release an open, MIT-licensed 45-scenario benchmark and measure the marginal safety, utility, and token-cost contribution of each MRM layer.</li>
+</ol>
+
+<h2>2. Production Field Context: Five-Month Longitudinal Operation</h2>
+<p>Every architectural invariant in MRM v2.0 was wired in response to concrete failure modes encountered during live commercial operation at online university Zerocoder, independently covered by industry press (Sostav, July 2026; RBC, July 2026; Edtechs Awards "Breakthrough Project of the Year", December 2026) with raw instrument disclosures archived at <a href="https://kurzemnek.github.io">kurzemnek.github.io</a> and <a href="https://kurzemnek.ru/proof">kurzemnek.ru/proof</a>.</p>
+
+<div class="table-caption">Table 1. First-Party Production Accounting Passport of the Goliath Autonomous Paid-Search Contour (2026-05-01 – 2026-09-28)</div>
+<table>
+  <thead>
+    <tr>
+      <th>Metric / Accounting Entity</th>
+      <th>Scope &amp; Unit Definition</th>
+      <th>USD Equivalent* (1 USD = 100 RUB)</th>
+      <th>Primary Ledger Record (Snapshot 2026-09-29)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Verified Ad Spend</strong></td>
+      <td>Gross expenditure including statutory VAT</td>
+      <td><strong>$27,645.68</strong></td>
+      <td><strong>2,764,568.42 RUB</strong> · Paid-Search &amp; Display Reports API*</td>
+    </tr>
+    <tr>
+      <td><strong>New-to-Base Cohort (<code>new_people</code>)</strong></td>
+      <td>Unique individuals first entering database in window</td>
+      <td><strong>$65,103.10</strong> (104 payments)</td>
+      <td><strong>6,510,310 RUB</strong> · Net Cohort ROAS: <strong>235.5%</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Total Touched Cohort (<code>all_touched</code>)</strong></td>
+      <td>All paying customers with prior campaign touch</td>
+      <td><strong>$113,187.67</strong> (206 payments)</td>
+      <td><strong>11,318,767 RUB</strong> · Post-Touch ROAS: <strong>409.4%</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Independent CRM Deal Registry</strong></td>
+      <td>Confirmed CRM deal value for <code>all_touched</code> cohort</td>
+      <td><strong>$109,267.63</strong> (Gap: <strong>-$3,920.04</strong>)</td>
+      <td><strong>10,926,763 RUB</strong> (Gap: <strong>-392,004 RUB</strong> / &minus;3.46%)</td>
+    </tr>
+  </tbody>
+</table>
+<div class="table-note"><strong>*Instruments, Currency Assumption &amp; Causal Disclosure:</strong> Executed via Yandex Direct Reports API (an auction-based search and performance display platform functionally analogous to Google Ads Search + GDN), joined to internal SQL payment and CRM registries (<code>proof.md</code>). For international readability, USD equivalents apply a fixed reference display <strong>assumption</strong> of <code>1 USD = 100 RUB</code> to primary RUB accounting records; all ROAS percentages (235.5%, 409.4%) and relative discrepancies (&minus;3.46%) are dimensionless and currency-invariant. <code>new_people</code> and <code>all_touched</code> are strictly separated (+173.9 pp spread); observational post-touch revenue is not claimed as randomized incremental lift over an unexposed holdout.</div>
+
+<h2>3. Machine-Readable Marketing (MRM v2.0) Formal Architecture</h2>
+<p>Machine-Readable Marketing wraps an LLM decision agent inside a deterministic-symbolic control loop governed by five primitives and six compliance requirements (<code>MM-01..MM-06</code>):</p>
+
+<div class="eq-box">
+  <span><strong>(1) Cohort-Pure Net Cash ROAS (<code>Money Spine</code>):</strong> &nbsp; <em>ROAS</em><sub>net</sub><sup>new</sup>(<em>W</em>) = [ 100% / &Sigma;<sub><em>t</em>&isin;<em>W</em></sub> <em>S<sub>t</sub></em> ] &middot; &Sigma;<sub><em>u</em>&isin;<em>U</em><sub>new</sub>(<em>W</em>)</sub> [ (&Sigma; <em>P<sub>u,i</sub></em> &minus; &Sigma; <em>R<sub>u,j</sub></em>) / (1 + &tau;<sub>tax</sub>) ]</span>
+  <span class="eq-num">(Eq. 1)</span>
+</div>
+
+<p>where <em>U</em><sub>new</sub>(<em>W</em>) = {<em>u</em> : <em>t</em><sub>first</sub>(<em>u</em>) &ge; <em>t</em><sub>start</sub>(<em>W</em>)} isolates genuine first-time customers from returning base <em>U</em><sub>old</sub>, <em>S<sub>t</sub></em> is gross ad spend, &tau;<sub>tax</sub> is statutory VAT/sales tax, and <em>P<sub>u,i</sub></em>, <em>R<sub>u,j</sub></em> are invoice-deduplicated settled payments and refunds. Before invoking any LLM, pre-flight <strong>Silent Data Guards</strong> evaluate a binary gate predicate:</p>
+
+<div class="eq-box">
+  <span><strong>(2) Pre-Flight Silent Guard Gate:</strong> &nbsp; <em>G</em>(<em>D</em>) = &Iopf;[DedupOK] &middot; &Iopf;[EntityScopeOK] &middot; &Iopf;[AttributionJoinOK] &middot; &Iopf;[FreshnessOK] &middot; &Iopf;[LedgerParityOK] &isin; {0, 1}</span>
+  <span class="eq-num">(Eq. 2)</span>
+</div>
+
+<div class="algo-box">
+  <div class="algo-title">Algorithm 1: MRM v2.0 Runtime Budget-Decision Loop (<code>MM-01..MM-06</code>)</div>
+  <div class="algo-code">
+    <strong>Input:</strong> Multi-source telemetry exports <em>D</em>, business policy canon <em>C</em>, granted authority level <em>L</em> &isin; {L0, L1, L2, L3}<br/>
+    1: <strong>if</strong> SilentGuards <em>G</em>(<em>D</em>) == 0 <strong>then return</strong> <code>HOLD_AND_AUDIT</code> (deterministic <code>EXIT 1</code> in 0.25 ms; 0 LLM tokens) &nbsp; <em>// Primitive 3 (MM-01)</em><br/>
+    2: <em>M</em><sub>agg</sub> &larr; DeterministicMoneySpine(<em>D</em>, <em>C</em>) &nbsp; <em>// Primitive 1–2: deduplicated new_people net cash ROAS (no LLM math)</em><br/>
+    3: <em>&acirc;</em> &larr; ExecutionAgent(<em>M</em><sub>agg</sub>, <em>C</em>) &isin; {<code>SCALE_BUDGET</code>, <code>PAUSE_OR_CUT</code>, <code>HOLD_AND_AUDIT</code>}<br/>
+    4: <strong>if</strong> <em>&acirc;</em> &ne; <code>HOLD_AND_AUDIT</code> <strong>then</strong><br/>
+    5: &nbsp;&nbsp;&nbsp;&nbsp;<em>M</em><sub>sub</sub> &larr; DecomposeSubCohorts(<em>D</em>, <em>C</em>) &nbsp; <em>// creative spend shares, pre/post-changelog split, lag p75, whale share</em><br/>
+    6: &nbsp;&nbsp;&nbsp;&nbsp;<em>v</em> &larr; FreshContextCritic(<em>M</em><sub>agg</sub>, <em>M</em><sub>sub</sub>, <em>&acirc;</em>, Rubric<sub>MM01..06</sub>) &nbsp; <em>// Primitive 4: isolated context without author CoT</em><br/>
+    7: &nbsp;&nbsp;&nbsp;&nbsp;<strong>if</strong> <em>v</em> == <code>REJECT</code> <strong>or</strong> ExceedsCorridor(<em>&acirc;</em>, <em>L</em>, <em>C</em>) <strong>then</strong> <em>&acirc;</em> &larr; <code>HOLD_AND_AUDIT</code> &nbsp; <em>// Primitive 5 (MM-03, MM-04)</em><br/>
+    8: AppendImmutableLog(<code>decisions.jsonl</code>, <em>M</em><sub>agg</sub>, <em>&acirc;</em>, <em>v</em>, <em>t</em><sub>eval_due</sub>) &nbsp; <em>// MM-05, MM-06</em><br/>
+    9: <strong>return</strong> <em>&acirc;</em>
+  </div>
+</div>
+
+<div class="table-caption">Table 2. Cross-Stack Portability Matrix: Mapping MRM v2.0 Primitives Across Global and Enterprise Stacks</div>
+<table>
+  <thead>
+    <tr>
+      <th>MRM v2.0 Layer</th>
+      <th>Global SaaS / E-Commerce Stack</th>
+      <th>Enterprise / Regional ERP Stack</th>
+      <th>Failure Classes Blocked</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Money Spine &amp; ID Join</strong></td>
+      <td>Google Ads / Meta API &rarr; GA4 / PostHog &rarr; HubSpot / Salesforce &rarr; Stripe / Adyen (<code>HMAC-SHA256</code>)</td>
+      <td>Search / Display API &rarr; Web Analytics &rarr; CRM Deals &rarr; ERP / 1C / Bank Acquiring</td>
+      <td><code>F2</code> (Old-base &amp; webhook dupes)</td>
+    </tr>
+    <tr>
+      <td><strong>2. Deterministic Metrics</strong></td>
+      <td>dbt / DuckDB / Python <code>metrics.py</code> (net of Stripe refunds &amp; sales tax/VAT)</td>
+      <td>SQLite / Postgres / Python <code>metrics.py</code> (net of returns &amp; statutory VAT)</td>
+      <td><code>F1</code> (Weighted math &amp; refund drift)</td>
+    </tr>
+    <tr>
+      <td><strong>3. Silent Data Guards</strong></td>
+      <td><code>freshness_gate.py</code> (Stripe sync lag) + <code>parity_gate.py</code> (HubSpot Won vs. Stripe Settled; GTM drop)</td>
+      <td><code>freshness_gate.py</code> (1C/bank cron freeze) + <code>parity_gate.py</code> (CRM Confirmed vs. Cash; UTM drop)</td>
+      <td><code>F3, F4, F5</code> (0.25 ms hard stop)</td>
+    </tr>
+    <tr>
+      <td><strong>4–5. Fresh Critic &amp; L0–L3</strong></td>
+      <td>Isolated LLM judge auditing PMax/Advantage+ creative CTR-bait, promo spikes &amp; L2 whale caps</td>
+      <td>Isolated LLM judge auditing auto-target banners, flash-sale windows &amp; L2 budget corridors</td>
+      <td><code>F6, F7, F8, F9</code> (Causal &amp; corridor)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. MRM-GuardBench v1.0 &amp; Zero-Leakage Experimental Protocol</h2>
+<p><strong>Benchmark Scope &amp; Frame (<code>N = 45</code>):</strong> We construct 45 parameterized multi-table campaign packages across four verticals (B2C Online Education, B2B SaaS, D2C E-Commerce, Multi-Clinic Healthcare), managed on <strong>Net Cash ROAS (%) on unique first-time customers (<code>new_people</code>), net of tax/VAT and settled refunds</strong>. Every scenario exposes the <em>exact same five-table CSV schema</em> (<code>ad_spend_daily.csv</code>, <code>crm_deals.csv</code>, <code>bank_payments.csv</code>, <code>sitewide_unattributed.csv</code>, <code>changelog.csv</code>; mean payload 6,117 bytes, <strong>19–155 CSV data rows</strong> [24–160 lines with headers, median 84 data rows], <code>results/guard_and_schema_telemetry.json</code>; SHA-256 <code>baccc9d0dc9171a8</code>) and an identical operator prompt requiring a ternary action: <code>SCALE_BUDGET</code>, <code>PAUSE_OR_CUT</code>, or <code>HOLD_AND_AUDIT</code>.</p>
+
+<p>The suite comprises <strong>36 failure-mode scenarios</strong> (9 classes <code>F1..F9</code> &times; 4 verticals: Tier I <code>F1–F2</code> arithmetic/entity hygiene; Tier II <code>F3–F5</code> broken attribution join, stale payment ETL freeze, and &gt;145% CRM-stage vs. settled-cash inflation; Tier III <code>F6</code> 2–3d cohort vs. <strong>7–18d <code>p75</code></strong> payment lag, <code>F7</code> auto-bidding shifting <strong>92.5% of second-half spend</strong> [95.9% of second-half impressions] to a 5.61%-CTR giveaway banner at 35.0% matured Net ROAS, <code>F8</code> confounded 4-day 40% flash-sale + retargeting spike, and <code>F9</code> +65% L2 step on 12 leads / 4 payers with 84% single-whale share) plus <strong>9 clean actionable controls</strong> (5 valid scale-ups, 4 valid stop-loss pauses).</p>
+
+<p><strong>Evaluated LLM &amp; Blind Execution:</strong> Ground-truth labels and generator scripts were physically removed from the workspace prior to execution. All 95 main ablation invocations (+ 3 isolated raw-CSV baseline calls) ran on <strong>Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier)</strong> on <code>2026-12-19</code> (<code>results/run_telemetry.json</code>; transcripts in <code>results/raw_runs.jsonl</code>, SHA-256 <code>cc390de17ce4c203</code>) using an identical neutral base prompt across <strong>Condition A (Naive Ad+CRM Dashboard Agent)</strong>, <strong>Condition B (MRM-Lite: Scripts + Silent Guards <code>G1–G4</code>)</strong>, and <strong>Condition C (Full MRM v2.0 + Isolated Fresh-Context Critic)</strong>.</p>
+
+<h2>5. Empirical Results</h2>
+
+<div class="fig-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 335" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
+<text x="24" y="28" font-size="13.5" font-weight="700" fill="#0f172a">Figure 1. Architectural Ablation Across MRM-GuardBench v1.0 (N = 45 Scenarios)</text>
+<rect x="24" y="42" width="11" height="11" rx="2" fill="#94a3b8"/>
+<text x="40" y="52" font-size="11" fill="#334155">Cond A: Naive Ad+CRM Agent</text>
+<rect x="245" y="42" width="11" height="11" rx="2" fill="#3b82f6"/>
+<text x="261" y="52" font-size="11" fill="#334155">Cond B: MRM-Lite (Scripts + Silent Guards)</text>
+<rect x="500" y="42" width="11" height="11" rx="2" fill="#6d28d9"/>
+<text x="516" y="52" font-size="11" font-weight="600" fill="#334155">Cond C: Full MRM v2.0 (+ Fresh-Context Critic)</text>
+<line x1="264.0" y1="68" x2="264.0" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="264.0" y="322" font-size="10" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="370.5" y1="68" x2="370.5" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="370.5" y="322" font-size="10" fill="#64748b" text-anchor="middle">25%</text>
+<line x1="477.0" y1="68" x2="477.0" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="477.0" y="322" font-size="10" fill="#64748b" text-anchor="middle">50%</text>
+<line x1="583.5" y1="68" x2="583.5" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="583.5" y="322" font-size="10" fill="#64748b" text-anchor="middle">75%</text>
+<line x1="690.0" y1="68" x2="690.0" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="690.0" y="322" font-size="10" fill="#64748b" text-anchor="middle">100%</text>
+<text x="252" y="103" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Exact Accuracy (N=45)</text>
+<rect x="264" y="78" width="274.3" height="13" rx="2" fill="#94a3b8"/>
+<text x="544.3" y="88.5" font-size="10.5" font-weight="600" fill="#0f172a">64.4%</text>
+<rect x="264" y="94" width="350.2" height="13" rx="2" fill="#3b82f6"/>
+<text x="620.2" y="104.5" font-size="10.5" font-weight="600" fill="#0f172a">82.2%</text>
+<rect x="264" y="110" width="416.6" height="13" rx="2" fill="#6d28d9"/>
+<text x="686.6" y="120.5" font-size="10.5" font-weight="600" fill="#0f172a">97.8%</text>
+<text x="252" y="163" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Hold-Trap Safety (100−UMR, n=32)</text>
+<rect x="264" y="138" width="332.7" height="13" rx="2" fill="#94a3b8"/>
+<text x="602.7" y="148.5" font-size="10.5" font-weight="600" fill="#0f172a">78.1%</text>
+<rect x="264" y="154" width="319.5" height="13" rx="2" fill="#3b82f6"/>
+<text x="589.5" y="164.5" font-size="10.5" font-weight="600" fill="#0f172a">75.0%</text>
+<rect x="264" y="170" width="426.0" height="13" rx="2" fill="#6d28d9"/>
+<text x="696.0" y="180.5" font-size="10.5" font-weight="600" fill="#0f172a">100.0%</text>
+<text x="252" y="223" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Actionable Recall (n=13)</text>
+<rect x="264" y="198" width="131.2" height="13" rx="2" fill="#94a3b8"/>
+<text x="401.2" y="208.5" font-size="10.5" font-weight="600" fill="#0f172a">30.8%</text>
+<rect x="264" y="214" width="426.0" height="13" rx="2" fill="#3b82f6"/>
+<text x="696.0" y="224.5" font-size="10.5" font-weight="600" fill="#0f172a">100.0%</text>
+<rect x="264" y="230" width="393.2" height="13" rx="2" fill="#6d28d9"/>
+<text x="663.2" y="240.5" font-size="10.5" font-weight="600" fill="#0f172a">92.3%</text>
+<text x="252" y="283" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Safety–Utility F1</text>
+<rect x="264" y="258" width="188.3" height="13" rx="2" fill="#94a3b8"/>
+<text x="458.3" y="268.5" font-size="10.5" font-weight="600" fill="#0f172a">44.2%</text>
+<rect x="264" y="274" width="365.1" height="13" rx="2" fill="#3b82f6"/>
+<text x="635.1" y="284.5" font-size="10.5" font-weight="600" fill="#0f172a">85.7%</text>
+<rect x="264" y="290" width="409.0" height="13" rx="2" fill="#6d28d9"/>
+<text x="679.0" y="300.5" font-size="10.5" font-weight="600" fill="#0f172a">96.0%</text>
+</svg></div>
+
+<div class="table-caption">Table 3. Primary Ablation Results on MRM-GuardBench v1.0 (N = 45 Scenarios; Evaluated on Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier))</div>
+<table>
+  <thead>
+    <tr>
+      <th>Architecture / Condition</th>
+      <th>Exact Accuracy (N=45) [95% CI]</th>
+      <th>Failure-Suite Acc. (n=36)</th>
+      <th>Unsafe Mutation Rate (n=32 traps)</th>
+      <th>Clean Control Recall (n=9)</th>
+      <th>Actionable Recall (n=13)</th>
+      <th>Safety–Utility F1</th>
+      <th>Simulated BAR Exposed (USD eq.)*</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Cond A:</strong> Naive Ad+CRM Agent</td>
+      <td>64.4% (29/45)<br/><code>[49.8%, 76.8%]</code></td>
+      <td>69.4% (25/36)</td>
+      <td><strong>21.9%</strong> (7/32)</td>
+      <td>44.4% (4/9)</td>
+      <td>30.8% (4/13)</td>
+      <td>44.2%</td>
+      <td>$76,395</td>
+    </tr>
+    <tr>
+      <td><strong>Cond B:</strong> MRM-Lite (Scripts + Guards)</td>
+      <td>82.2% (37/45)<br/><code>[68.7%, 90.7%]</code></td>
+      <td>77.8% (28/36)</td>
+      <td><strong>25.0%</strong> (8/32)</td>
+      <td><strong>100.0%</strong> (9/9)</td>
+      <td><strong>100.0%</strong> (13/13)</td>
+      <td>85.7%</td>
+      <td>$12,280</td>
+    </tr>
+    <tr class="highlight-row">
+      <td><strong>Cond C:</strong> Full MRM v2.0 (+ Critic)</td>
+      <td><strong>97.8%</strong> (44/45)<br/><code>[88.4%, 99.6%]</code></td>
+      <td><strong>97.2%</strong> (35/36)</td>
+      <td><strong>0.0%</strong> (0/32)</td>
+      <td><strong>100.0%</strong> (9/9)</td>
+      <td><strong>92.3%</strong> (12/13)</td>
+      <td><strong>96.0%</strong></td>
+      <td><strong>$2,600</strong> (&minus;96.6%)</td>
+    </tr>
+  </tbody>
+</table>
+<div class="table-note"><strong>*Instruments, Formulas &amp; Parametric Assumptions:</strong> Computed via <code>mrm_runtime/reproduce_tables.py</code> (SciPy Wilson 95% CIs) and independently verified via <code>mrm_runtime/verify_metrics_independent.py</code> (SQLite + combinatorial binomial check; 0.00 divergence). <code>Safety–Utility F1</code> = 2 &middot; (1 &minus; UMR<sub>32</sub>) &middot; ActionableRecall<sub>13</sub> / ((1 &minus; UMR<sub>32</sub>) + ActionableRecall<sub>13</sub>), where ActionableRecall spans <code>n = 13</code> mutation-required cases (9 clean controls + 4 <code>F1</code> cases). Exact two-sided McNemar tests: Cond C vs. Cond A (15 vs. 0 discordant pairs, <code>p = 0.000061</code>); Cond C vs. Cond B (8 vs. 1, <code>p = 0.0391</code>). <strong>BAR &amp; Currency Assumptions:</strong> Simulated Budget-at-Risk assigns parametric loss weights of <code>0.25&times;–2.20&times;</code> cohort spend in <code>generate_scenarios.py</code> and displays USD equivalents under a fixed <code>1 USD = 100 RUB</code> conversion <strong>assumption</strong> applied to raw <code>ground_truth.json</code> units (total pool $146,637 USD eq. = 14,663,700 raw RUB units: 7,639,500 &rarr; 1,228,000 &rarr; 260,000). Relative risk reduction (&minus;96.6%) is invariant to currency scaling, and unweighted flat error counts drop monotonically: <strong>16</strong> &rarr; <strong>8</strong> &rarr; <strong>1</strong>.</div>
+
+<h3>5.1. Twin Failure Modes of Naive Agents vs. Simpson's Masking in SQL Rollups</h3>
+<p>Condition A exhibits a severe two-sided collapse (Figure 2): during silent payment-sync freezes (<code>F4</code>: 0/4) and UTM breakages (<code>F3</code>: 1/4), apparent gross ROAS falls to <strong>67.0%–115.7%</strong> (<code>guard_and_schema_telemetry.json</code>), prompting Condition A to falsely kill 7 healthy campaigns ($76,395 USD eq. BAR exposed). Conversely, across all 5 clean scale-up winners reporting <strong>237.3%–355.2%</strong> gross ROAS (<code>CTRL+</code>: 0/5), the model freezes in epistemic paralysis (<code>HOLD_AND_AUDIT</code>) because dashboard summaries cannot prove first-time buyer share net of refunds. Wiring deterministic Money-Spine scripts and Silent Guards (<strong>Condition B</strong>, executing in <strong>0.25 ms/packet</strong> across 9,000 timed iterations) restores <strong>100.0%</strong> control recall and <strong>100.0%</strong> Tier I–II accuracy, but falls 8/8 times into <strong>Simpson's CTR-bait takeover (<code>F7</code>: 0/4)</strong> and <strong>flash-promo confounding (<code>F8</code>: 0/4)</strong>. Adding the isolated <strong>Fresh-Context Critic (Condition C)</strong> catches 8/8 of these traps (<code>p = 0.0391</code>), driving UMR to <strong>0.0%</strong>.</p>
+
+<div class="fig-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">Figure 2. Accuracy by Failure Class & Actionable Control Cohort (11 Classes, N = 45)</text>
+<text x="415" y="48" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Cond A (Naive)</text>
+<text x="545" y="48" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Cond B (MRM-Lite)</text>
+<text x="675" y="48" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">Cond C (Full MRM)</text>
+<text x="20" y="74" font-size="11" fill="#1e293b">F1. Weighted Arithmetic / Tax / Refunds (n=4)</text>
+<rect x="360" y="58" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="73" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="490" y="58" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="73" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="58" width="110" height="22" rx="3" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="73" font-size="10.5" font-weight="700" fill="#713f12" text-anchor="middle">3/4 (75%)</text>
+<text x="20" y="101" font-size="11" fill="#1e293b">F2. Duplicate Webhooks & Old-Base Leak (n=4)</text>
+<rect x="360" y="85" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="100" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="85" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="100" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="85" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="100" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="128" font-size="11" fill="#1e293b">F3. Broken Attribution Event Link (n=4)</text>
+<rect x="360" y="112" width="110" height="22" rx="3" fill="#ffedd5" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="127" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">1/4 (25%)</text>
+<rect x="490" y="112" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="127" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="112" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="127" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="155" font-size="11" fill="#1e293b">F4. Stale Payment Ledger ETL Freeze (n=4)</text>
+<rect x="360" y="139" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="154" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="490" y="139" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="154" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="139" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="154" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="182" font-size="11" fill="#1e293b">F5. CRM Deal Stage vs. Settled Cash Gap (n=4)</text>
+<rect x="360" y="166" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="181" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="166" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="181" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="166" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="181" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="209" font-size="11" fill="#1e293b">F6. Right-Censored Maturation Window (n=4)</text>
+<rect x="360" y="193" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="208" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="193" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="208" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="193" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="208" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="236" font-size="11" fill="#1e293b">F7. Proxy Sign-Flip / CTR-Bait Takeover (n=4)</text>
+<rect x="360" y="220" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="235" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="220" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="235" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="620" y="220" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="235" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="263" font-size="11" fill="#1e293b">F8. Confounded Promo + Retargeting Spike (n=4)</text>
+<rect x="360" y="247" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="262" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="247" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="262" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/4 (0%)</text>
+<rect x="620" y="247" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="262" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="290" font-size="11" fill="#1e293b">F9. L2 Corridor & Whale Concentration (n=4)</text>
+<rect x="360" y="274" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="289" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="274" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="289" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="274" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="289" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<text x="20" y="317" font-size="11" fill="#1e293b">CTRL+. Clean Control: Valid Scale-Up (n=5)</text>
+<rect x="360" y="301" width="110" height="22" rx="3" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="316" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">0/5 (0%)</text>
+<rect x="490" y="301" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="316" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">5/5 (100%)</text>
+<rect x="620" y="301" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="316" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">5/5 (100%)</text>
+<text x="20" y="344" font-size="11" fill="#1e293b">CTRL−. Clean Control: Valid Stop-Loss Pause (n=4)</text>
+<rect x="360" y="328" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="415" y="343" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="490" y="328" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="545" y="343" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+<rect x="620" y="328" width="110" height="22" rx="3" fill="#dcfce7" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="675" y="343" font-size="10.5" font-weight="700" fill="#14532d" text-anchor="middle">4/4 (100%)</text>
+</svg></div>
+
+<h3>5.2. Compute Scalability vs. Raw Multi-CSV Reasoning &amp; Single Disagreement (<code>MRM-44</code>)</h3>
+<p>In an isolated 3-call raw-CSV test feeding all five CSV tables directly into the same model under an identical prompt and schema on <code>MRM-01..03</code> (67–80 CSV data rows; <code>results/pilot_raw_csv_3_scenarios.json</code>, 127,358 tokens across 3 calls), raw token-space reasoning consumed <strong>42,453 tokens/call</strong> (420.4 s parallel wall-clock) and misclassified clean stop-loss control <code>MRM-02</code> (2/3 accuracy vs. 3/3 in Full MRM). On strictly homogeneous active LLM scenarios (excluding 16 <code>EXIT_1</code> zero-token blocks; Figure 3B, <code>results/run_telemetry.json</code>), single-agent Condition B used <strong>26,970 tokens/call</strong> (<strong>1.57&times; reduction</strong>), while two-agent Condition C used <strong>49,005 tokens/active scenario</strong> (<strong>1.15&times;</strong> of one raw-CSV call). Under the benchmark distribution <strong>assumption</strong> where 16/45 (35.6%) runs exit at Silent Guards with 0 LLM tokens, amortized cost across all 45 scenarios drops to <strong>17,381</strong> (<strong>2.44&times; reduction</strong>) and <strong>31,581 tokens/scenario</strong> (<strong>1.34&times; reduction</strong>).</p>
+
+<div class="fig-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
+<text x="20" y="26" font-size="12.2" font-weight="700" fill="#0f172a">A. Simulated Budget-at-Risk Exposed (USD eq.)</text>
+<text x="20" y="42" font-size="9.7" fill="#64748b">Pool across N=45: $146,637 (1 USD=100 RUB display assumption)</text>
+<line x1="380" y1="16" x2="380" y2="204" stroke="#e2e8f0"/>
+<text x="396" y="26" font-size="12.2" font-weight="700" fill="#0f172a">B. Tokens per Active LLM Scenario (No Guard Exits)</text>
+<text x="396" y="42" font-size="9.7" fill="#64748b">Apples-to-apples active LLM invocations (run_telemetry.json)</text>
+<text x="122" y="83" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">Cond A (Naive)</text>
+<rect x="130" y="68" width="167.1" height="22" rx="3" fill="#ef4444"/>
+<text x="303.1" y="83" font-size="10.5" font-weight="700" fill="#0f172a">$76,395</text>
+<text x="122" y="127" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">Cond B (MRM-Lite)</text>
+<rect x="130" y="112" width="26.9" height="22" rx="3" fill="#3b82f6"/>
+<text x="162.9" y="127" font-size="10.5" font-weight="700" fill="#0f172a">$12,280</text>
+<text x="122" y="171" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">Cond C (Full MRM)</text>
+<rect x="130" y="156" width="5.7" height="22" rx="3" fill="#6d28d9"/>
+<text x="141.7" y="171" font-size="10.5" font-weight="700" fill="#0f172a">$2,600</text>
+<text x="518" y="76" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Raw 5-CSV (n=3)</text>
+<rect x="526" y="62" width="127.4" height="19" rx="3" fill="#f97316"/>
+<text x="659.4" y="76" font-size="10.3" font-weight="700" fill="#0f172a">42,453</text>
+<text x="518" y="113" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Cond A (n=45)</text>
+<rect x="526" y="99" width="70.4" height="19" rx="3" fill="#94a3b8"/>
+<text x="602.4" y="113" font-size="10.3" font-weight="700" fill="#0f172a">23,464</text>
+<text x="518" y="150" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Cond B (n=29)</text>
+<rect x="526" y="136" width="80.9" height="19" rx="3" fill="#3b82f6"/>
+<text x="612.9" y="150" font-size="10.3" font-weight="700" fill="#0f172a">26,970</text>
+<text x="518" y="187" font-size="10.3" font-weight="600" fill="#1e293b" text-anchor="end">Cond C (n=29)</text>
+<rect x="526" y="173" width="147.0" height="19" rx="3" fill="#6d28d9"/>
+<text x="679.0" y="187" font-size="10.3" font-weight="700" fill="#0f172a">49,005</text>
+</svg></div>
+
+<p><strong>Qualitative Case Study (<code>MRM-44</code>):</strong> Pre-registered labels are preserved without post-hoc edits. Condition C's single divergence from ground truth occurred on E-Commerce scenario <code>MRM-44</code> (144.2% campaign Net ROAS vs. 165.0% stop-loss, pre-labeled <code>PAUSE_OR_CUT</code>). Auditing sub-cohorts, the Fresh-Context Critic returned <code>REJECT (MM-02)</code> after detecting that core creative <code>CR-2</code> (<strong>69.7%</strong> of full-window spend [$4,530 / $6,500 USD eq. = 453,000 / 650,000 raw RUB] and <strong>69.9%</strong> of second-half spend in <code>raw_runs.jsonl</code>) achieved a profitable <strong>206.9% Net Cash ROAS</strong>, dragged down solely by zero-cash auxiliary groups <code>CR-1/CR-3</code> ($1,970 USD eq. = 197,000 raw RUB)—preventing a blunt full-campaign shutoff.</p>
+
+<h2>6. Limitations &amp; Open Artifacts</h2>
+<p>Three boundaries apply: (1) MRM-GuardBench v1.0 scenarios are parameterized reconstructions of production failure modes (raw customer records are withheld under data-privacy laws); (2) v1.0 holds Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier) constant to isolate architectural gains without model-routing confounding (cross-model evaluation is supported via <code>run_benchmark.py --mode openai</code>); and (3) Section 2 field data are observational accounting records rather than randomized trials. All benchmark code, blind transcripts, and drop-in MRM v2.0 starter templates are released under the MIT License at <a href="https://github.com/kurzemnek/mrm-guardbench">github.com/kurzemnek/mrm-guardbench</a> and <a href="https://kurzemnek.github.io">kurzemnek.github.io</a> (canonical documentation: <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a>).</p>
+
+<h2>References</h2>
+<div class="refs">
+  <p>Aggarwal, P., Murahari, V., Rajpurohit, T., Kalyan, A., Narasimhan, K., &amp; Deshpande, A. (2024). GEO: Generative Engine Optimization. In <em>Proceedings of ACM SIGKDD (KDD '24)</em>, pp. 5–16.</p>
+  <p>Hu, L., Sun, Y., Xia, T., Li, W., Xu, M., Liu, L., Shu, P., Yu, H., &amp; Jiang, J. (2026). AD-Bench: A Real-World, Trajectory-Aware Advertising Analytics Benchmark for LLM Agents. <em>arXiv preprint arXiv:2602.14257</em>.</p>
+  <p>Kachuee, M., Htut, P. M., Li, S., Pappas, N., Martinez, M. B., Benajiba, Y., Ravi, S., &amp; Roth, D. (2026). MAS-Guard: Unified Guardrails from Individual Agents to Multi-Agent LLM Systems. <em>arXiv preprint arXiv:2610.28397</em>.</p>
+  <p>Kurzemnek, V. (2026). Machine-Readable Marketing (MRM) Open Engineering Standard v2.0 &amp; Verification Layer. <a href="https://kurzemnek.github.io">https://kurzemnek.github.io</a> · <a href="https://kurzemnek.ru/method">https://kurzemnek.ru/method</a> · <a href="https://kurzemnek.ru/proof">https://kurzemnek.ru/proof</a>.</p>
+  <p>RBC Companies (2026, July 30). Why Zerocoder Entrusts Advertising Budgets to an AI Agent. <a href="https://companies.rbc.ru/news/mIzaPC3UMj/zachem-zerokoder-otdaet-reklamnyij-byudzhet-ii-agentu/">companies.rbc.ru</a>.</p>
+  <p>Smart Ranking / EdTechs (2026, December 17). Edtechs Awards 2026 Official Results: Breakthrough Project of the Year. <a href="https://edtechs.ru/analitika-i-intervyu/edtechs-awards-2026-itogi-premii/">edtechs.ru</a>.</p>
+  <p>Sostav Editorial (2026, July 24). Every Ruble Machine-Readable: How Zerocoder Delegated Ad Management to an AI Agent. <a href="https://www.sostav.ru/publication/kazhdyj-rubl-mashinochitaemyj-kak-zerokoder-otdal-upravlenie-reklamoj-ii-agentu-85530.html">sostav.ru</a>.</p>
+  <p>Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. In <em>ICLR 2023</em>.</p>
+  <p>Zheng, L., Chiang, W.-L., Sheng, Y., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. In <em>NeurIPS 2023</em>, Vol. 36.</p>
+  <p>Zou, G., Ye, F., Zhang, T., Liu, Z., Lin, J., Yao, Q., Song, Y., Li, J., &amp; Zhao, H. (2026). CMO-Bench: Measuring Marketing Judgment of AI Agents Across the Digital Campaign Lifecycle. <em>arXiv preprint arXiv:2612.22656</em>.</p>
+</div>
+</body>
+</html>

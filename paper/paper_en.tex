@@ -1,0 +1,57 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{\textbf{Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Production Field Evidence and the MRM-GuardBench Ablation Study}}
+\author{Valery Kurzemnek\\
+Machine-Readable Marketing Lab (\url{https://kurzemnek.github.io}) $\cdot$ Chief Marketing Officer, Zerocoder\\
+Code: \url{https://github.com/kurzemnek/mrm-guardbench} $\cdot$ Canonical Spec: \url{https://kurzemnek.ru/method.en.md}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Recent marketing agent benchmarks such as \emph{CMO-Bench} \cite{zou2026cmobench} and \emph{AD-Bench} \cite{hu2026adbench} reveal a sharp gap between artifact formatting and budget-allocation judgment, yet evaluate agents on clean, pre-reconciled tables. Motivated by five months of production operation of an autonomous paid-acquisition contour (\$27,645.68~USD eq.\ [2,764,568.42~RUB primary ledger incl.\ VAT] across 2026-05-01 – 2026-09-28; explicit -\$3,920.04~USD eq.\ [-392,004~RUB] CRM-vs-cash discrepancy \cite{kurzemnek2026mrm}), we formalize \textbf{Machine-Readable Marketing (MRM v2.0)}, a platform-agnostic runtime architecture for programmatic ad stacks (Google Ads/PMax, Meta Advantage+, HubSpot/Salesforce, Stripe/ERP), and introduce \textbf{MRM-GuardBench v1.0} ($N=45$ multi-CSV scenarios across 4 verticals, 9 failure classes, and 2 clean actionable control cohorts, managed on Net Cash ROAS (\%) for unique first-time buyers \texttt{new\_people} net of tax and settled refunds). In blind evaluations on Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier), a standard Ad+CRM dashboard agent achieves 64.4\% accuracy (95\% Wilson CI [49.8\%, 76.8\%]), suffering both false stop-losses on silent pipeline freezes (21.9\% unsafe mutation rate) and epistemic growth paralysis (0/5 scale-up control recall; F1 = 44.2\%). Adding deterministic Money-Spine scripts and Silent Guards (\emph{MRM-Lite}, executing in 0.25~ms/packet) lifts accuracy to 82.2\% and control recall to 100.0\% while reducing active per-call token usage by 1.57$\times$ versus raw multi-CSV reasoning (2.44$\times$ amortized under the benchmark's 35.6\% guard-exit assumption), but fails 8/8 Simpson's CTR-bait and promo-confounding traps. Full \textbf{MRM v2.0} with an isolated \emph{Fresh-Context Critic} reaches \textbf{97.8\%} accuracy (44/45; exact McNemar $p=0.000061$ vs.\ Naive, $p=0.0391$ vs.\ MRM-Lite), \textbf{0.0\%} unsafe mutations (0/32), and \textbf{100.0\%} clean control recall (92.3\% actionable recall across $n=13$; F1 = 96.0\%), reducing simulated Budget-at-Risk exposure by 96.6\% (from \$76,395 to \$2,600~USD eq.\ under a fixed $1\text{ USD}=100\text{ RUB}$ display assumption).
+\end{abstract}
+
+\section{Introduction \& Formal MRM v2.0 Runtime}
+Enterprise adoption of autonomous marketing agents faces an execution--judgment chasm \cite{zou2026cmobench,hu2026adbench}. While multi-agent guardrails have been studied theoretically \cite{kachuee2026masguard}, live acquisition stacks (Google Ads, Meta, HubSpot/Salesforce, Stripe/ERP) fail silently when UTM/click-ID links break, payment ETL crons freeze, duplicate webhooks fire, returning customers contaminate cold cohorts, or auto-bidding shifts spend into high-CTR low-RPL banners. MRM v2.0 \cite{kurzemnek2026mrm} enforces cohort-pure Net Cash ROAS on first-time buyers $U_{\text{new}}(W)$:
+\begin{equation}
+\text{ROAS}_{\text{net}}^{\text{new}}(W) = \frac{100\%}{\sum_{t \in W} S_t} \sum_{u \in U_{\text{new}}(W)} \frac{\sum P_{u,i} - \sum R_{u,j}}{1 + \tau_{\text{tax}}}
+\end{equation}
+gated by a pre-flight deterministic predicate $\mathcal{G}(D) \in \{0,1\}$ (executing in 0.25~ms/packet) and an isolated \emph{Fresh-Context Critic} auditing sub-cohort decompositions prior to any bounded L2 budget mutation.
+
+\section{Production Field Evidence}
+During 2026-05-01 – 2026-09-28 (snapshot 2026-09-29; primary RUB instruments disclosed at \url{https://kurzemnek.ru/proof} \cite{sostav2026goliath,rbc2026goliath,edtechs2026awards}; USD equivalents shown at fixed $1\text{ USD}=100\text{ RUB}$ display assumption), the Goliath contour managed \$27,645.68~USD eq.\ (2,764,568.42~RUB incl.\ VAT). Separating \texttt{new\_people} (104 payments, \$65,103.10~USD eq.\ / 6,510,310~RUB, 235.5% ROAS) from \texttt{all\_touched} (206 payments, \$113,187.67~USD eq.\ / 11,318,767~RUB, 409.4% ROAS) prevented +173.9~pp attribution inflation, while reconciling settled payments against CRM deals (\$109,267.63~USD eq.\ / 10,926,763~RUB) exposed a -\$3,920.04~USD eq.\ (-392,004~RUB, &minus;3.46\%) inter-ledger gap.
+
+\section{MRM-GuardBench v1.0 \& Ablation Results}
+MRM-GuardBench ($N=45$: 36 failure scenarios across classes \texttt{F1--F9} and 9 clean controls across 4 domains; uniform 5-CSV schema, 19--155 CSV data rows, median 84) was evaluated blindly on Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier) across Condition~A (Naive Ad+CRM Agent), Condition~B (MRM-Lite: Scripts + Silent Guards \texttt{G1--G4}), and Condition~C (Full MRM v2.0 + isolated Fresh-Context Critic).
+
+\begin{table}[ht]
+\centering
+\caption{Ablation Results on MRM-GuardBench v1.0 ($N=45$)}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Cond. & Acc. & UMR ($n$=32) & Ctrl ($n$=9) & Act.\ ($n$=13) & F1 \\
+\midrule
+A: Naive & 64.4\% & 21.9\% & 44.4\% & 30.8\% & 44.2\% \\
+B: Lite & 82.2\% & 25.0\% & 100.0\% & 100.0\% & 85.7\% \\
+\textbf{C: MRM} & \textbf{97.8\%} & \textbf{0.0\%} & \textbf{100.0\%} & \textbf{92.3\%} & \textbf{96.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under parametric loss weights (pool \$146,637~USD eq.\ = 14,663,700 raw RUB units), exposed BAR drops from \$76,395 to \$12,280 and \$2,600~USD eq.\ (&minus;96.6\%); unweighted error counts drop monotonically ($16 \to 8 \to 1$). Active LLM token cost drops from 42,453 tokens/call (isolated 3-call raw 5-CSV test on \texttt{MRM-01..03}) to 26,970 (1.57$\times$ reduction) in Cond~B, while two-agent Cond~C uses 49,005 tokens/active scenario (1.15$\times$ of one raw-CSV call); amortized across $N=45$ under the 35.6\% guard-exit assumption, costs drop to 17,381 (2.44$\times$) and 31,581 tokens/scenario (1.34$\times$).
+
+\section{Conclusion}
+Full reproduction scripts, blind transcripts, and MRM starter blueprints are available under the MIT License at \url{https://github.com/kurzemnek/mrm-guardbench} and \url{https://kurzemnek.github.io}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

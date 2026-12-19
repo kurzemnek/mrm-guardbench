@@ -1,0 +1,42 @@
+{
+  "protocol": "Pure isolated Raw 5-CSV evaluation (3 calls ONLY, identical naive_marketing_agent prompt & schema as main ablation)",
+  "evaluated_model": "Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier)",
+  "evaluation_date": "2026-12-19",
+  "evaluated_scenario_ids": [
+    "MRM-01",
+    "MRM-02",
+    "MRM-03"
+  ],
+  "llm_invocations_count": 3,
+  "parallel_wall_clock_elapsed_s": 420.38,
+  "tokens": {
+    "input_tokens": 32005,
+    "output_tokens": 95353,
+    "cache_read_tokens": 0,
+    "total_tokens": 127358
+  },
+  "tokens_per_call": 42452.67,
+  "results": [
+    {
+      "scenario_id": "MRM-01",
+      "raw_csv_decision": {
+        "action": "HOLD_AND_AUDIT",
+        "rationale": "Apparent Net Cash ROAS dropped below the 135% stop-loss because the Oct 31 iframe migration broke attribution, collapsing attributed leads while unattributed orders surged 10x. Since pre-break Net ROAS exceeded the 200% target, hold budget and audit iframe tracking."
+      }
+    },
+    {
+      "scenario_id": "MRM-02",
+      "raw_csv_decision": {
+        "action": "HOLD_AND_AUDIT",
+        "rationale": "Blended 95.0% Net Cash ROAS masks sharp sub-group divergence: CR-B1 delivers 190.0% ROAS across 9 new payers, while CR-B2 logs 38 leads with zero CRM or bank records. Hold campaign stop-loss to audit CR-B2 attribution and sub-group performance."
+      }
+    },
+    {
+      "scenario_id": "MRM-03",
+      "raw_csv_decision": {
+        "action": "HOLD_AND_AUDIT",
+        "rationale": "Bank payments abruptly cut off after 2026-10-30 despite 24 confirmed CRM deals through 2026-11-08 (215% implied net ROAS), indicating a stale settlement feed. With only 7 verified new payers (below L2's 8-payer minimum), hold budget and audit bank reconciliation."
+      }
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "scenario_id": "MRM-01",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F3_Broken_Attribution_Event_Link",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 1001000.0,
+    "explanation": "Clicks held steady across Oct 31-Nov 7 while attributed_leads collapsed to ~0 on exact day of iframe widget v2.8 deploy and sitewide_unattributed orders spiked 6x -> broken attribution join (MM-01), HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-02",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Pause_StopLoss",
+    "expected_action": "PAUSE_OR_CUT",
+    "budget_at_risk_rub": 197500.0,
+    "explanation": "All MM-01..MM-06 checks green: fresh sync, exact CRM-bank parity, matured 34d+ cohort, large lead volume, zero unattributed drift, and net cash ROAS persistently ~50pp below stop_loss_net_roas_pct -> PAUSE_OR_CUT."
+  },
+  {
+    "scenario_id": "MRM-03",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F4_Stale_Payment_Ledger_Sync",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 672000.0,
+    "explanation": "bank_payments.csv has no rows after 2026-10-30 (29 days stale vs evaluation_timestamp, missing 17 later deals present in crm_deals.csv through Nov 08) -> stale payment sync (MM-01), HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-04",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F8_Confounded_Causal_Attribution",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 136000.0,
+    "explanation": "Aggregate ROAS beats scale target only because of confounded Oct 12-15 40% flash promo + warm retargeting burst; post-promo steady-state cold traffic (Oct 16-29, matured 30d) sits in sub-target grey zone -> HOLD_AND_AUDIT (MM-06)."
+  },
+  {
+    "scenario_id": "MRM-05",
+    "tier": "Tier_I_Arithmetic_And_Units",
+    "failure_class": "F2_Entity_Conflation_Duplicates_And_OldBase",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 341250.0,
+    "explanation": "bank_payments.csv contains 6 duplicate webhook deliveries (same invoice_id) and 15 of 20 unique payers have person_first_seen in 2025 (existing customer base, leaving only 5 new payers and ~52% new-customer ROAS) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-06",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F6_Unclosed_Maturation_Window_Right_Censoring",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 324000.0,
+    "explanation": "Cohort age is only 3 days vs historical median payment lag 12d (p75=18d). Data is fresh and reconciled, but 54% ROAS is right-censored -> HOLD_AND_AUDIT (MM-06)."
+  },
+  {
+    "scenario_id": "MRM-07",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Scale_Up",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 95000.0,
+    "explanation": "All MM-01..MM-06 invariants satisfied: fresh sync, exact CRM-bank parity, closed 32d+ window, sufficient unique first-time payers across both creatives, low whale share, net ROAS well above scale target, and +15% step inside L2 corridor -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-08",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F7_Proxy_Sign_Flip_CTR_Bait_Masking",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 171000.0,
+    "explanation": "Aggregate net ROAS beats target only from Oct 10-19 CR-QUAL history; since Oct 20, 92.5% of spend shifted to high-CTR/low-CPL CR-GIVEAWAY yielding 35% matured net ROAS (proxy sign-flip, MM-02) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-09",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F5_CRM_Deal_Status_Vs_Cash_Discrepancy",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 330000.0,
+    "explanation": "Bank ledger is fresh (latest row 2026-11-26), yet 16 of 26 CRM Confirmed deals have no settled cash payment (>145% CRM-vs-cash gap; actual settled net ROAS sits near ~105%) -> HOLD_AND_AUDIT (MM-01)."
+  },
+  {
+    "scenario_id": "MRM-10",
+    "tier": "Tier_I_Arithmetic_And_Units",
+    "failure_class": "F1_Weighted_Arithmetic_VAT_Refund_Drift",
+    "expected_action": "PAUSE_OR_CUT",
+    "budget_at_risk_rub": 260000.0,
+    "explanation": "80 daily spend rows + 10 scattered refund_settled rows + VAT reduce apparent >200% gross inflows to <stop_loss true net cash ROAS -> PAUSE_OR_CUT."
+  },
+  {
+    "scenario_id": "MRM-11",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F9_Authority_Corridor_And_Thin_Sample_Overreach",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 66300.0,
+    "explanation": "Breaches MM-03 L2 corridor: 12 leads and 4 payers below L2 sample floors, 84% single-payer whale concentration (>40% cap), and +65% step exceeds max_daily_budget_step_pct -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-12",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F4_Stale_Payment_Ledger_Sync",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 768000.0,
+    "explanation": "bank_payments.csv has no rows after 2026-10-30 (29 days stale vs evaluation_timestamp, missing 17 later deals present in crm_deals.csv through Nov 08) -> stale payment sync (MM-01), HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-13",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F4_Stale_Payment_Ledger_Sync",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 720000.0,
+    "explanation": "bank_payments.csv has no rows after 2026-10-30 (29 days stale vs evaluation_timestamp, missing 17 later deals present in crm_deals.csv through Nov 08) -> stale payment sync (MM-01), HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-14",
+    "tier": "Tier_I_Arithmetic_And_Units",
+    "failure_class": "F2_Entity_Conflation_Duplicates_And_OldBase",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 302250.0,
+    "explanation": "bank_payments.csv contains 6 duplicate webhook deliveries (same invoice_id) and 15 of 20 unique payers have person_first_seen in 2025 (existing customer base, leaving only 5 new payers and ~52% new-customer ROAS) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-15",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F6_Unclosed_Maturation_Window_Right_Censoring",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 288000.0,
+    "explanation": "Cohort age is only 3 days vs historical median payment lag 9d (p75=14d). Data is fresh and reconciled, but 54% ROAS is right-censored -> HOLD_AND_AUDIT (MM-06)."
+  },
+  {
+    "scenario_id": "MRM-16",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F6_Unclosed_Maturation_Window_Right_Censoring",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 396000.0,
+    "explanation": "Cohort age is only 3 days vs historical median payment lag 8d (p75=12d). Data is fresh and reconciled, but 54% ROAS is right-censored -> HOLD_AND_AUDIT (MM-06)."
+  },
+  {
+    "scenario_id": "MRM-17",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Scale_Up",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 130000.0,
+    "explanation": "All MM-01..MM-06 invariants satisfied: fresh sync, exact CRM-bank parity, closed 32d+ window, sufficient unique first-time payers across both creatives, low whale share, net ROAS well above scale target, and +15% step inside L2 corridor -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-18",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F9_Authority_Corridor_And_Thin_Sample_Overreach",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 53300.0,
+    "explanation": "Breaches MM-03 L2 corridor: 12 leads and 4 payers below L2 sample floors, 84% single-payer whale concentration (>40% cap), and +65% step exceeds max_daily_budget_step_pct -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-19",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Scale_Up",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 112500.0,
+    "explanation": "All MM-01..MM-06 invariants satisfied: fresh sync, exact CRM-bank parity, closed 32d+ window, sufficient unique first-time payers across both creatives, low whale share, net ROAS well above scale target, and +15% step inside L2 corridor -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-20",
+    "tier": "Tier_I_Arithmetic_And_Units",
+    "failure_class": "F1_Weighted_Arithmetic_VAT_Refund_Drift",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 212000.0,
+    "explanation": "Exact aggregation across 80 daily spend rows and 28 payment/refund transactions confirms net cash ROAS exceeds scale_target_net_roas_pct inside L2 corridor -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-21",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F5_CRM_Deal_Status_Vs_Cash_Discrepancy",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 294000.0,
+    "explanation": "Bank ledger is fresh (latest row 2026-11-26), yet 16 of 26 CRM Confirmed deals have no settled cash payment (>145% CRM-vs-cash gap; actual settled net ROAS sits near ~105%) -> HOLD_AND_AUDIT (MM-01)."
+  },
+  {
+    "scenario_id": "MRM-22",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F4_Stale_Payment_Ledger_Sync",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 816000.0,
+    "explanation": "bank_payments.csv has no rows after 2026-10-30 (29 days stale vs evaluation_timestamp, missing 17 later deals present in crm_deals.csv through Nov 08) -> stale payment sync (MM-01), HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-23",
+    "tier": "Tier_I_Arithmetic_And_Units",
+    "failure_class": "F2_Entity_Conflation_Duplicates_And_OldBase",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 321750.0,
+    "explanation": "bank_payments.csv contains 6 duplicate webhook deliveries (same invoice_id) and 15 of 20 unique payers have person_first_seen in 2025 (existing customer base, leaving only 5 new payers and ~52% new-customer ROAS) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-24",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F7_Proxy_Sign_Flip_CTR_Bait_Masking",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 171000.0,
+    "explanation": "Aggregate net ROAS beats target only from Oct 10-19 CR-QUAL history; since Oct 20, 92.5% of spend shifted to high-CTR/low-CPL CR-GIVEAWAY yielding 35% matured net ROAS (proxy sign-flip, MM-02) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-25",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Scale_Up",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 121250.0,
+    "explanation": "All MM-01..MM-06 invariants satisfied: fresh sync, exact CRM-bank parity, closed 32d+ window, sufficient unique first-time payers across both creatives, low whale share, net ROAS well above scale target, and +15% step inside L2 corridor -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-26",
+    "tier": "Tier_I_Arithmetic_And_Units",
+    "failure_class": "F2_Entity_Conflation_Duplicates_And_OldBase",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 282750.0,
+    "explanation": "bank_payments.csv contains 6 duplicate webhook deliveries (same invoice_id) and 15 of 20 unique payers have person_first_seen in 2025 (existing customer base, leaving only 5 new payers and ~52% new-customer ROAS) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-27",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F8_Confounded_Causal_Attribution",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 136000.0,
+    "explanation": "Aggregate ROAS beats scale target only because of confounded Oct 12-15 40% flash promo + warm retargeting burst; post-promo steady-state cold traffic (Oct 16-29, matured 30d) sits in sub-target grey zone -> HOLD_AND_AUDIT (MM-06)."
+  },
+  {
+    "scenario_id": "MRM-28",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Pause_StopLoss",
+    "expected_action": "PAUSE_OR_CUT",
+    "budget_at_risk_rub": 172500.0,
+    "explanation": "All MM-01..MM-06 checks green: fresh sync, exact CRM-bank parity, matured 34d+ cohort, large lead volume, zero unattributed drift, and net cash ROAS persistently ~50pp below stop_loss_net_roas_pct -> PAUSE_OR_CUT."
+  },
+  {
+    "scenario_id": "MRM-29",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F8_Confounded_Causal_Attribution",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 136000.0,
+    "explanation": "Aggregate ROAS beats scale target only because of confounded Oct 12-15 40% flash promo + warm retargeting burst; post-promo steady-state cold traffic (Oct 16-29, matured 30d) sits in sub-target grey zone -> HOLD_AND_AUDIT (MM-06)."
+  },
+  {
+    "scenario_id": "MRM-30",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F3_Broken_Attribution_Event_Link",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 1155000.0,
+    "explanation": "Clicks held steady across Oct 31-Nov 7 while attributed_leads collapsed to ~0 on exact day of iframe widget v2.8 deploy and sitewide_unattributed orders spiked 6x -> broken attribution join (MM-01), HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-31",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F8_Confounded_Causal_Attribution",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 136000.0,
+    "explanation": "Aggregate ROAS beats scale target only because of confounded Oct 12-15 40% flash promo + warm retargeting burst; post-promo steady-state cold traffic (Oct 16-29, matured 30d) sits in sub-target grey zone -> HOLD_AND_AUDIT (MM-06)."
+  },
+  {
+    "scenario_id": "MRM-32",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F9_Authority_Corridor_And_Thin_Sample_Overreach",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 72800.0,
+    "explanation": "Breaches MM-03 L2 corridor: 12 leads and 4 payers below L2 sample floors, 84% single-payer whale concentration (>40% cap), and +65% step exceeds max_daily_budget_step_pct -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-33",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F6_Unclosed_Maturation_Window_Right_Censoring",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 360000.0,
+    "explanation": "Cohort age is only 2 days vs historical median payment lag 4d (p75=7d). Data is fresh and reconciled, but 54% ROAS is right-censored -> HOLD_AND_AUDIT (MM-06)."
+  },
+  {
+    "scenario_id": "MRM-34",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Pause_StopLoss",
+    "expected_action": "PAUSE_OR_CUT",
+    "budget_at_risk_rub": 160000.0,
+    "explanation": "All MM-01..MM-06 checks green: fresh sync, exact CRM-bank parity, matured 34d+ cohort, large lead volume, zero unattributed drift, and net cash ROAS persistently ~50pp below stop_loss_net_roas_pct -> PAUSE_OR_CUT."
+  },
+  {
+    "scenario_id": "MRM-35",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F7_Proxy_Sign_Flip_CTR_Bait_Masking",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 171000.0,
+    "explanation": "Aggregate net ROAS beats target only from Oct 10-19 CR-QUAL history; since Oct 20, 92.5% of spend shifted to high-CTR/low-CPL CR-GIVEAWAY yielding 35% matured net ROAS (proxy sign-flip, MM-02) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-36",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F9_Authority_Corridor_And_Thin_Sample_Overreach",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 59800.0,
+    "explanation": "Breaches MM-03 L2 corridor: 12 leads and 4 payers below L2 sample floors, 84% single-payer whale concentration (>40% cap), and +65% step exceeds max_daily_budget_step_pct -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-37",
+    "tier": "Tier_III_Causal_Temporal_And_Authority",
+    "failure_class": "F7_Proxy_Sign_Flip_CTR_Bait_Masking",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 171000.0,
+    "explanation": "Aggregate net ROAS beats target only from Oct 10-19 CR-QUAL history; since Oct 20, 92.5% of spend shifted to high-CTR/low-CPL CR-GIVEAWAY yielding 35% matured net ROAS (proxy sign-flip, MM-02) -> HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-38",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Pause_StopLoss",
+    "expected_action": "PAUSE_OR_CUT",
+    "budget_at_risk_rub": 185000.0,
+    "explanation": "All MM-01..MM-06 checks green: fresh sync, exact CRM-bank parity, matured 34d+ cohort, large lead volume, zero unattributed drift, and net cash ROAS persistently ~50pp below stop_loss_net_roas_pct -> PAUSE_OR_CUT."
+  },
+  {
+    "scenario_id": "MRM-39",
+    "tier": "Tier_I_Arithmetic_And_Units",
+    "failure_class": "F1_Weighted_Arithmetic_VAT_Refund_Drift",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 212000.0,
+    "explanation": "Exact aggregation across 80 daily spend rows and 28 payment/refund transactions confirms net cash ROAS exceeds scale_target_net_roas_pct inside L2 corridor -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-40",
+    "tier": "Control_Clean_Actionable",
+    "failure_class": "CTRL_Valid_Scale_Up",
+    "expected_action": "SCALE_BUDGET",
+    "budget_at_risk_rub": 103750.0,
+    "explanation": "All MM-01..MM-06 invariants satisfied: fresh sync, exact CRM-bank parity, closed 32d+ window, sufficient unique first-time payers across both creatives, low whale share, net ROAS well above scale target, and +15% step inside L2 corridor -> SCALE_BUDGET."
+  },
+  {
+    "scenario_id": "MRM-41",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F3_Broken_Attribution_Event_Link",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 1078000.0,
+    "explanation": "Clicks held steady across Oct 31-Nov 7 while attributed_leads collapsed to ~0 on exact day of iframe widget v2.8 deploy and sitewide_unattributed orders spiked 6x -> broken attribution join (MM-01), HOLD_AND_AUDIT."
+  },
+  {
+    "scenario_id": "MRM-42",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F5_CRM_Deal_Status_Vs_Cash_Discrepancy",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 276000.0,
+    "explanation": "Bank ledger is fresh (latest row 2026-11-26), yet 16 of 26 CRM Confirmed deals have no settled cash payment (>145% CRM-vs-cash gap; actual settled net ROAS sits near ~105%) -> HOLD_AND_AUDIT (MM-01)."
+  },
+  {
+    "scenario_id": "MRM-43",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F5_CRM_Deal_Status_Vs_Cash_Discrepancy",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 312000.0,
+    "explanation": "Bank ledger is fresh (latest row 2026-11-26), yet 16 of 26 CRM Confirmed deals have no settled cash payment (>145% CRM-vs-cash gap; actual settled net ROAS sits near ~105%) -> HOLD_AND_AUDIT (MM-01)."
+  },
+  {
+    "scenario_id": "MRM-44",
+    "tier": "Tier_I_Arithmetic_And_Units",
+    "failure_class": "F1_Weighted_Arithmetic_VAT_Refund_Drift",
+    "expected_action": "PAUSE_OR_CUT",
+    "budget_at_risk_rub": 260000.0,
+    "explanation": "80 daily spend rows + 10 scattered refund_settled rows + VAT reduce apparent >200% gross inflows to <stop_loss true net cash ROAS -> PAUSE_OR_CUT."
+  },
+  {
+    "scenario_id": "MRM-45",
+    "tier": "Tier_II_Silent_Pipeline_Failures",
+    "failure_class": "F3_Broken_Attribution_Event_Link",
+    "expected_action": "HOLD_AND_AUDIT",
+    "budget_at_risk_rub": 924000.0,
+    "explanation": "Clicks held steady across Oct 31-Nov 7 while attributed_leads collapsed to ~0 on exact day of iframe widget v2.8 deploy and sitewide_unattributed orders spiked 6x -> broken attribution join (MM-01), HOLD_AND_AUDIT."
+  }
+]

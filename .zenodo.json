@@ -1,0 +1,46 @@
+{
+  "title": "Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Production Field Evidence and the MRM-GuardBench Ablation Study",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "description": "Empirical field study and reproducible open benchmark (MRM-GuardBench v1.0, N=45 multi-table paid-acquisition scenarios across 9 failure classes and clean actionable controls) evaluating runtime guardrails for autonomous LLM marketing and ad-spend agents under the Machine-Readable Marketing (MRM v2.0) standard.",
+  "creators": [
+    {
+      "name": "Kurzemnek, Valery",
+      "affiliation": "Machine-Readable Marketing Lab; Zerocoder"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "Machine-Readable Marketing",
+    "MRM",
+    "Autonomous AI Agents",
+    "Runtime Guardrails",
+    "Paid Search and Performance Media",
+    "Silent Data Failures",
+    "Marketing Analytics",
+    "LLM Evaluation Benchmark"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://kurzemnek.github.io/",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "https://kurzemnek.ru/method",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "https://kurzemnek.ru/method.en.md",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "https://kurzemnek.ru/proof",
+      "relation": "isReferencedBy",
+      "resource_type": "dataset"
+    }
+  ]
+}

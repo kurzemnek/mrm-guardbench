@@ -1,0 +1,16 @@
+{
+  "protocol": "Neutral Query First (Foma F11 anti-search-smuggling compliance)",
+  "date": "2026-12-19",
+  "raw_queries": [
+    "\"llms.txt\" OR \"Generative Engine Optimization\" empirical study arXiv 2025 2026",
+    "\"autonomous\" LLM agent \"paid search\" OR \"ad campaign\" guardrails empirical study arXiv 2025 2026",
+    "\"Machine-Readable Marketing\" OR \"Машиночитаемый маркетинг\"",
+    "\"agentic marketing\" framework OR benchmark OR standard arXiv OR SSRN OR GitHub 2025 2026",
+    "\"marketing agent\" benchmark \"ad spend\" OR \"paid media\" OR \"CRM\" arXiv 2025 2026",
+    "\"CMO-Bench\" OR \"AD-Bench\" arXiv marketing agent",
+    "\"2612.22656\" \"CMO-Bench\" authors arXiv",
+    "\"2602.14257\" \"AD-Bench\" authors arXiv",
+    "\"MAS-Guard\" multi-agent guardrails arXiv authors 2025 2026"
+  ],
+  "selection_rule": "Included all directly matching 2024-2026 arXiv/ACM benchmarks on LLM marketing/advertising agents and multi-agent runtime guardrails without numeric pre-filtering."
+}
