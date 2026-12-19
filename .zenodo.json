@@ -9,7 +9,7 @@
       "affiliation": "Machine-Readable Marketing Lab; Zerocoder"
     }
   ],
-  "license": "MIT",
+  "license": "mit",
   "access_right": "open",
   "keywords": [
     "Machine-Readable Marketing",
@@ -23,24 +23,24 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://kurzemnek.github.io/",
+      "identifier": "https://kurzemnek.github.io/mrm-guardbench/",
       "relation": "isDocumentedBy",
-      "resource_type": "publication-technicalnote"
+      "scheme": "url"
     },
     {
       "identifier": "https://kurzemnek.ru/method",
       "relation": "isSupplementTo",
-      "resource_type": "publication-technicalnote"
+      "scheme": "url"
     },
     {
       "identifier": "https://kurzemnek.ru/method.en.md",
       "relation": "isDerivedFrom",
-      "resource_type": "publication-technicalnote"
+      "scheme": "url"
     },
     {
       "identifier": "https://kurzemnek.ru/proof",
       "relation": "isReferencedBy",
-      "resource_type": "dataset"
+      "scheme": "url"
     }
   ]
 }
