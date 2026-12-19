@@ -7,6 +7,14 @@ authors:
     website: "https://kurzemnek.ru"
 title: "Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Production Field Evidence and the MRM-GuardBench Ablation Study"
 version: 1.0.0
+doi: "10.5281/zenodo.25429505"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25429505"
+    description: "Zenodo DOI for MRM-GuardBench v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25429504"
+    description: "Zenodo Concept DOI (resolves to latest version)"
 date-released: 2026-12-19
 license: MIT
 url: "https://kurzemnek.ru/method"
