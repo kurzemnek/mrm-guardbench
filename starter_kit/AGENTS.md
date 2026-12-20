@@ -1,7 +1,7 @@
 # Marketing OS — Правила для ИИ-агента (Стандарт MRM v2.0)
 
-> Architecture: Machine-Readable Marketing by Valery Kurzemnek (https://kurzemnek.ru/method)
-> Reference Benchmark & Empirical Paper: MRM-GuardBench v1.0 (https://kurzemnek.ru/proof)
+> Architecture: Machine-Readable Marketing by Valeriy Kurzemnek (https://kurzemnek.ru/method)
+> Reference Benchmark & Empirical Paper: MRM-GuardBench v1.2 (https://doi.org/10.5281/zenodo.25429504 · https://kurzemnek.ru/proof)
 
 ## Железный регламент цикла
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 MRM v2.0 Deterministic Runtime Engine (Money Spine + Silent Guards + Decomposition Passport).
-Architecture: Machine-Readable Marketing by Valery Kurzemnek (https://kurzemnek.ru/method)
+Architecture: Machine-Readable Marketing by Valeriy Kurzemnek (https://kurzemnek.ru/method)
 
 Implements:
   1. Money Spine & Deterministic Metrics (`Scripts Compute, LLM Interprets`)

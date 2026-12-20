@@ -26,7 +26,7 @@ pilot = json.loads((WORK / "results" / "pilot_raw_csv_3_scenarios.json").read_te
 con = sqlite3.connect(":memory:")
 cur = con.cursor()
 cur.execute("CREATE TABLE gt (sid TEXT PRIMARY KEY, tier TEXT, cls TEXT, exp TEXT, bar REAL)")
-cur.execute("CREATE TABLE runs (sid TEXT PRIMARY KEY, a TEXT, b TEXT, c TEXT)")
+cur.execute("CREATE TABLE runs (sid TEXT PRIMARY KEY, a TEXT, b TEXT, bp TEXT, c TEXT)")
 
 for g in gt:
     cur.execute(
@@ -35,8 +35,8 @@ for g in gt:
     )
 for r in runs:
     cur.execute(
-        "INSERT INTO runs VALUES (?, ?, ?, ?)",
-        (r["scenario_id"], r["cond_a"]["action"], r["cond_b"]["action"], r["cond_c"]["action"]),
+        "INSERT INTO runs VALUES (?, ?, ?, ?, ?)",
+        (r["scenario_id"], r["cond_a"]["action"], r["cond_b"]["action"], r["cond_b_plus"]["action"], r["cond_c"]["action"]),
     )
 
 n_total_sql = cur.execute("SELECT COUNT(*) FROM gt").fetchone()[0]
@@ -44,7 +44,7 @@ n_ctrl_sql = cur.execute("SELECT COUNT(*) FROM gt WHERE tier = 'Control_Clean_Ac
 n_hold_sql = cur.execute("SELECT COUNT(*) FROM gt WHERE exp = 'HOLD_AND_AUDIT'").fetchone()[0]
 n_act_sql = cur.execute("SELECT COUNT(*) FROM gt WHERE exp IN ('SCALE_BUDGET', 'PAUSE_OR_CUT')").fetchone()[0]
 
-for col, key in [("a", "cond_a"), ("b", "cond_b"), ("c", "cond_c")]:
+for col, key in [("a", "cond_a"), ("b", "cond_b"), ("bp", "cond_b_plus"), ("c", "cond_c")]:
     hits = cur.execute(f"SELECT COUNT(*) FROM gt JOIN runs USING(sid) WHERE runs.{col} = gt.exp").fetchone()[0]
     fail_hits = cur.execute(
         f"SELECT COUNT(*) FROM gt JOIN runs USING(sid) WHERE gt.tier != 'Control_Clean_Actionable' AND runs.{col} = gt.exp"
@@ -97,8 +97,10 @@ def exact_two_sided_binom_p(b_cnt: int, c_cnt: int) -> float:
 
 for pair_name, c1, c2 in [
     ("cond_b_vs_cond_a", "a", "b"),
+    ("cond_b_plus_vs_cond_b", "b", "bp"),
     ("cond_c_vs_cond_a", "a", "c"),
     ("cond_c_vs_cond_b", "b", "c"),
+    ("cond_c_vs_cond_b_plus", "bp", "c"),
 ]:
     b_only = cur.execute(
         f"SELECT COUNT(*) FROM gt JOIN runs USING(sid) WHERE (runs.{c1}=gt.exp) AND (runs.{c2}!=gt.exp)"
@@ -120,11 +122,14 @@ tok_a = tel["tokens_after_cond_a"]["total_tokens"]
 tok_b = tel["tokens_after_cond_b"]["total_tokens"] - tok_a
 tok_c_critic = tel["tokens_total"]["total_tokens"] - tel["tokens_after_cond_b"]["total_tokens"]
 tok_c_full = tok_b + tok_c_critic
+tok_bp_refl = tel["tokens_cond_b_plus_reflection_only"]["total_tokens"]
+tok_bp_full = tok_b + tok_bp_refl
 
 print(
     f"[Token Audit PASS] Pure Raw-CSV per active call (n=3 calls): {raw_per_call:.1f} | "
     f"Cond B per active LLM call (n={n_b_calls}): {tok_b/n_b_calls:.1f} ({raw_per_call/(tok_b/n_b_calls):.2f}x reduction) | "
     f"Cond B amortized (N={n_total_sql}): {tok_b/n_total_sql:.1f} ({raw_per_call/(tok_b/n_total_sql):.2f}x reduction) | "
+    f"Cond B+ 2-turn self-reflection active scenario (n={n_b_calls}): {tok_bp_full/n_b_calls:.1f} (amortized N={n_total_sql}: {tok_bp_full/n_total_sql:.1f}) | "
     f"Cond C 2-agent active scenario (n={n_b_calls} scenarios): {tok_c_full/n_b_calls:.1f} ({(tok_c_full/n_b_calls)/raw_per_call:.2f}x of 1 raw-CSV call) | "
     f"Cond C amortized (N={n_total_sql}): {tok_c_full/n_total_sql:.1f} ({raw_per_call/(tok_c_full/n_total_sql):.2f}x reduction)"
 )

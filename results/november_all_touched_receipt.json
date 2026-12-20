@@ -1,0 +1,25 @@
+{
+  "receipt_id": "goliath-owner-20261130-160034",
+  "instrument": "goliath/routines/pg_owner_report.py (money_by_class summary over goliath/proactivity/finance_pg.py)",
+  "database_source": "zerocoder_anonymised_postgres_gc_v1 (SSL read-only repeatable-read, identities=gc_account_user_id, 0 PII)",
+  "server_log_origin": "goliath-owner-20261130-160034.log (collected 2026-11-30T16:02+03:00)",
+  "closed_window": {
+    "from_inclusive": "2026-11-01",
+    "to_inclusive": "2026-11-29",
+    "timezone": "Europe/Moscow"
+  },
+  "cabinet_spend_with_vat_rub": 466225.99,
+  "cabinet_spend_note": "Full cabinet porg-6vgf2ozq spend incl. 22% VAT (matches finance.json and 2026-11-30_goliath-engine-complete/README.md; full Nov 01..30 cabinet spend = 482,783.47 RUB incl. 5,838.68 RUB unmapped campaign 715652464, pure Nov 01..30 FLEET = 476,944.79 RUB)",
+  "u_own_first_accounts": 335,
+  "u_own_cpl_with_vat_rub": 1391.72,
+  "u_own_payments": 13,
+  "u_own_gross_revenue_rub": 770905.00,
+  "u_own_net_received_after_gateway_fees_rub": 658767.83,
+  "u_own_wm_roas_pct": 165.35,
+  "non_own_retention_and_shared_revenue_rub": 1682268.00,
+  "non_own_roas_on_total_spend_pct": 360.83,
+  "total_all_touched_attributed_revenue_rub": 2453173.00,
+  "total_all_touched_roas_pct": 526.18,
+  "all_touched_to_u_own_multiplier": 3.1822,
+  "non_own_share_of_total_cash_pct": 68.58
+}

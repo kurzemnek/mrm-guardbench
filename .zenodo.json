@@ -1,0 +1,56 @@
+{
+  "title": "Silent Data Failures, Multi-Attribution Divergence, and Runtime Guardrails in Autonomous Ad-Spend Agents: Longitudinal Field Evidence and the MRM-GuardBench v1.2 Ablation Study",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-20",
+  "creators": [
+    {
+      "name": "Kurzemnek, Valeriy",
+      "affiliation": "Machine-Readable Marketing Lab; Zerocoder"
+    }
+  ],
+  "description": "<p>Empirical longitudinal field study and 60-scenario four-condition controlled ablation benchmark (<strong>MRM-GuardBench v1.2</strong>) formalizing <strong>Machine-Readable Marketing (MRM v2.0)</strong> for autonomous paid-acquisition AI agents. Grounded in a 605-day pre-agent corporate advertising archive ($1,748,433.03 USD eq. / 174,843,303.19 RUB across 1,224 campaigns, 6,847 ads, and 1,099,908 CRM contacts) followed by seven months of autonomous production operation ($38,006 USD eq. / 3,800,592 RUB across 212 non-overlapping closed epoch ledgers during 2026-05-01 – 2026-11-30 [pure mapped fleet excluding unmapped campaign 715652464: $37,947.54 / 3,794,754 RUB]; $38,779.39 / 3,877,938.60 RUB across 214 continuous full-cabinet days under a fixed 1 USD = 100 RUB display assumption), we demonstrate a <strong>3.77x</strong> apparent ROAS divergence across six attribution lenses on identical six-month spend ($33,951.55 / 3,395,155.13 RUB): from 108.60% same-month first-touch own cash ($36,871.25) and 170.31% matured first-touch own cash ($57,824.45; $51,976.60 net of -10.11% gateway/BNPL fees) to 409.39% broad all-touched cash ($138,992.77 across 4,298 disjoint accounts, 58.40% driven by pre-existing CRM contacts and cross-channel leads; plus $24,531.73 / 526.18% all-touched vs. $7,709.05 / 165.35% own in Nov 1–29).</p><p>Across 164 blind main-ablation LLM calls (+ 3 raw-CSV baseline calls) on Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier), a naive Ad+CRM dashboard agent achieves 61.7% accuracy (37/60; 27.3% unsafe mutation rate across 44 traps; F1 = 43.7%). Deterministic Money-Spine scripts and Silent Guards G1–G5 (0.12 ms/packet) lift accuracy to 73.3% (44/60) yet fail 16/16 causal, sub-MDE A/B noise (&lt;1.64x A/A floor), and sales-SLA traps (F7, F8, F11, F12). Crucially, a compute-matched <strong>2-Turn Intrinsic Self-Reflection baseline (Cond B+, 47,651 active tokens/scenario)</strong> rubber-stamps 32/32 Turn-1 proposals, catching <strong>0/16</strong> traps (73.3% accuracy, McNemar p = 1.000). Only <strong>Full MRM v2.0 (+ Sub-Cohort Decomposition &amp; Isolated Fresh-Context Critic, Cond C, 51,256 active tokens/scenario)</strong> resolves 16/16 traps, achieving <strong>98.3% accuracy (59/60; exact McNemar p = 0.00000048 vs. Naive, p = 0.000275 vs. Cond B and Cond B+)</strong>, <strong>0.0% unsafe mutations (0/44)</strong>, <strong>100.0% clean control recall (F1 = 96.8%)</strong>, and a <strong>97.3% reduction in simulated Budget-at-Risk</strong> ($96,600 to $2,600 USD eq.).</p>",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "version": "1.2.0",
+  "keywords": [
+    "Machine-Readable Marketing",
+    "MRM",
+    "Autonomous AI Agents",
+    "Runtime Guardrails",
+    "Marketing Attribution",
+    "Programmatic Advertising",
+    "Silent Data Failures",
+    "Fresh-Context Critic",
+    "LLM Self-Correction",
+    "Multi-Agent Systems",
+    "Benchmark"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://kurzemnek.github.io/mrm-guardbench/",
+      "relation": "isIdenticalTo",
+      "resource_type": "publication-preprint",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://kurzemnek.ru/method",
+      "relation": "isPartOf",
+      "resource_type": "publication-technicalnote",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://kurzemnek.ru/proof",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://kurzemnek.ru/cases/goliath",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-report",
+      "scheme": "url"
+    }
+  ]
+}

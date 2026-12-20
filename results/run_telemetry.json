@@ -1,5 +1,5 @@
 {
-  "benchmark_version": "1.1.0",
+  "benchmark_version": "1.2.0",
   "elapsed_seconds": 6600.11,
   "v11_expansion_elapsed_seconds": 1816.62,
   "n_scenarios": 60,
@@ -40,5 +40,14 @@
     "tokens_per_call": 42452.67
   },
   "evaluated_model": "Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier)",
-  "evaluation_date": "2026-12-19"
+  "evaluation_date": "2026-12-19",
+  "llm_calls_cond_b_plus_reflection": 32,
+  "cond_b_plus_reflection_elapsed_seconds": 488.79,
+  "tokens_cond_b_plus_reflection_only": {
+    "input_tokens": 247516,
+    "output_tokens": 445272,
+    "cache_read_tokens": 0,
+    "total_tokens": 692788
+  },
+  "v12_reflection_evaluation_date": "2026-12-20"
 }

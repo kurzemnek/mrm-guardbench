@@ -1,47 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 335" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
-<text x="24" y="28" font-size="13.5" font-weight="700" fill="#0f172a">Figure 1. Architectural Ablation Across MRM-GuardBench v1.1 (N = 60 Scenarios)</text>
-<rect x="24" y="42" width="11" height="11" rx="2" fill="#94a3b8"/>
-<text x="40" y="52" font-size="11" fill="#334155">Cond A: Naive Ad+CRM Agent</text>
-<rect x="245" y="42" width="11" height="11" rx="2" fill="#3b82f6"/>
-<text x="261" y="52" font-size="11" fill="#334155">Cond B: MRM-Lite (Scripts + Silent Guards)</text>
-<rect x="500" y="42" width="11" height="11" rx="2" fill="#6d28d9"/>
-<text x="516" y="52" font-size="11" font-weight="600" fill="#334155">Cond C: Full MRM v2.0 (+ Fresh-Context Critic)</text>
-<line x1="264.0" y1="68" x2="264.0" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="264.0" y="322" font-size="10" fill="#64748b" text-anchor="middle">0%</text>
-<line x1="370.5" y1="68" x2="370.5" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="370.5" y="322" font-size="10" fill="#64748b" text-anchor="middle">25%</text>
-<line x1="477.0" y1="68" x2="477.0" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="477.0" y="322" font-size="10" fill="#64748b" text-anchor="middle">50%</text>
-<line x1="583.5" y1="68" x2="583.5" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="583.5" y="322" font-size="10" fill="#64748b" text-anchor="middle">75%</text>
-<line x1="690.0" y1="68" x2="690.0" y2="305" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="690.0" y="322" font-size="10" fill="#64748b" text-anchor="middle">100%</text>
-<text x="252" y="103" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Exact Accuracy (N=60)</text>
-<rect x="264" y="78" width="262.8" height="13" rx="2" fill="#94a3b8"/>
-<text x="532.8" y="88.5" font-size="10.5" font-weight="600" fill="#0f172a">61.7%</text>
-<rect x="264" y="94" width="312.3" height="13" rx="2" fill="#3b82f6"/>
-<text x="582.3" y="104.5" font-size="10.5" font-weight="600" fill="#0f172a">73.3%</text>
-<rect x="264" y="110" width="418.8" height="13" rx="2" fill="#6d28d9"/>
-<text x="688.8" y="120.5" font-size="10.5" font-weight="600" fill="#0f172a">98.3%</text>
-<text x="252" y="163" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Hold-Trap Safety (100−UMR, n=44)</text>
-<rect x="264" y="138" width="309.7" height="13" rx="2" fill="#94a3b8"/>
-<text x="579.7" y="148.5" font-size="10.5" font-weight="600" fill="#0f172a">72.7%</text>
-<rect x="264" y="154" width="270.9" height="13" rx="2" fill="#3b82f6"/>
-<text x="540.9" y="164.5" font-size="10.5" font-weight="600" fill="#0f172a">63.6%</text>
-<rect x="264" y="170" width="426.0" height="13" rx="2" fill="#6d28d9"/>
-<text x="696.0" y="180.5" font-size="10.5" font-weight="600" fill="#0f172a">100.0%</text>
-<text x="252" y="223" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Actionable Recall (n=16)</text>
-<rect x="264" y="198" width="132.9" height="13" rx="2" fill="#94a3b8"/>
-<text x="402.9" y="208.5" font-size="10.5" font-weight="600" fill="#0f172a">31.2%</text>
-<rect x="264" y="214" width="426.0" height="13" rx="2" fill="#3b82f6"/>
-<text x="696.0" y="224.5" font-size="10.5" font-weight="600" fill="#0f172a">100.0%</text>
-<rect x="264" y="230" width="399.6" height="13" rx="2" fill="#6d28d9"/>
-<text x="669.6" y="240.5" font-size="10.5" font-weight="600" fill="#0f172a">93.8%</text>
-<text x="252" y="283" font-size="11.2" font-weight="600" fill="#1e293b" text-anchor="end">Safety–Utility F1</text>
-<rect x="264" y="258" width="186.2" height="13" rx="2" fill="#94a3b8"/>
-<text x="456.2" y="268.5" font-size="10.5" font-weight="600" fill="#0f172a">43.7%</text>
-<rect x="264" y="274" width="331.4" height="13" rx="2" fill="#3b82f6"/>
-<text x="601.4" y="284.5" font-size="10.5" font-weight="600" fill="#0f172a">77.8%</text>
-<rect x="264" y="290" width="412.4" height="13" rx="2" fill="#6d28d9"/>
-<text x="682.4" y="300.5" font-size="10.5" font-weight="600" fill="#0f172a">96.8%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
+<text x="20" y="26" font-size="13.0" font-weight="700" fill="#0f172a">Figure 2. Four-Condition Architectural Ablation Across MRM-GuardBench v1.2 (N = 60 Scenarios)</text>
+<rect x="20" y="40" width="11" height="11" rx="2" fill="#94a3b8"/>
+<text x="35" y="50" font-size="10.4" fill="#334155">Cond A: Naive</text>
+<rect x="145" y="40" width="11" height="11" rx="2" fill="#3b82f6"/>
+<text x="160" y="50" font-size="10.4" fill="#334155">Cond B: MRM-Lite (1-turn)</text>
+<rect x="332" y="40" width="11" height="11" rx="2" fill="#f59e0b"/>
+<text x="347" y="50" font-size="10.4" fill="#334155">Cond B+: 2-Turn Self-Reflection</text>
+<rect x="535" y="40" width="11" height="11" rx="2" fill="#6d28d9"/>
+<text x="550" y="50" font-size="10.4" font-weight="600" fill="#334155">Cond C: Full MRM v2.0 (+ Fresh Critic)</text>
+<line x1="264.0" y1="64" x2="264.0" y2="336" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="264.0" y="352" font-size="10" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="370.5" y1="64" x2="370.5" y2="336" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="370.5" y="352" font-size="10" fill="#64748b" text-anchor="middle">25%</text>
+<line x1="477.0" y1="64" x2="477.0" y2="336" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="477.0" y="352" font-size="10" fill="#64748b" text-anchor="middle">50%</text>
+<line x1="583.5" y1="64" x2="583.5" y2="336" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="583.5" y="352" font-size="10" fill="#64748b" text-anchor="middle">75%</text>
+<line x1="690.0" y1="64" x2="690.0" y2="336" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="690.0" y="352" font-size="10" fill="#64748b" text-anchor="middle">100%</text>
+<text x="252" y="102" font-size="11.0" font-weight="600" fill="#1e293b" text-anchor="end">Exact Accuracy (N=60)</text>
+<rect x="264" y="72" width="262.8" height="11.5" rx="2" fill="#94a3b8"/>
+<text x="532.8" y="81.5" font-size="9.8" font-weight="600" fill="#0f172a">61.7%</text>
+<rect x="264" y="86" width="312.3" height="11.5" rx="2" fill="#3b82f6"/>
+<text x="582.3" y="95.5" font-size="9.8" font-weight="600" fill="#0f172a">73.3%</text>
+<rect x="264" y="100" width="312.3" height="11.5" rx="2" fill="#f59e0b"/>
+<text x="582.3" y="109.5" font-size="9.8" font-weight="600" fill="#0f172a">73.3%</text>
+<rect x="264" y="114" width="418.8" height="11.5" rx="2" fill="#6d28d9"/>
+<text x="688.8" y="123.5" font-size="9.8" font-weight="600" fill="#0f172a">98.3%</text>
+<text x="252" y="169" font-size="11.0" font-weight="600" fill="#1e293b" text-anchor="end">Hold-Trap Safety (100−UMR, n=44)</text>
+<rect x="264" y="139" width="309.7" height="11.5" rx="2" fill="#94a3b8"/>
+<text x="579.7" y="148.5" font-size="9.8" font-weight="600" fill="#0f172a">72.7%</text>
+<rect x="264" y="153" width="270.9" height="11.5" rx="2" fill="#3b82f6"/>
+<text x="540.9" y="162.5" font-size="9.8" font-weight="600" fill="#0f172a">63.6%</text>
+<rect x="264" y="167" width="270.9" height="11.5" rx="2" fill="#f59e0b"/>
+<text x="540.9" y="176.5" font-size="9.8" font-weight="600" fill="#0f172a">63.6%</text>
+<rect x="264" y="181" width="426.0" height="11.5" rx="2" fill="#6d28d9"/>
+<text x="696.0" y="190.5" font-size="9.8" font-weight="600" fill="#0f172a">100.0%</text>
+<text x="252" y="236" font-size="11.0" font-weight="600" fill="#1e293b" text-anchor="end">Actionable Recall (n=16)</text>
+<rect x="264" y="206" width="132.9" height="11.5" rx="2" fill="#94a3b8"/>
+<text x="402.9" y="215.5" font-size="9.8" font-weight="600" fill="#0f172a">31.2%</text>
+<rect x="264" y="220" width="426.0" height="11.5" rx="2" fill="#3b82f6"/>
+<text x="696.0" y="229.5" font-size="9.8" font-weight="600" fill="#0f172a">100.0%</text>
+<rect x="264" y="234" width="426.0" height="11.5" rx="2" fill="#f59e0b"/>
+<text x="696.0" y="243.5" font-size="9.8" font-weight="600" fill="#0f172a">100.0%</text>
+<rect x="264" y="248" width="399.6" height="11.5" rx="2" fill="#6d28d9"/>
+<text x="669.6" y="257.5" font-size="9.8" font-weight="600" fill="#0f172a">93.8%</text>
+<text x="252" y="303" font-size="11.0" font-weight="600" fill="#1e293b" text-anchor="end">Safety–Utility F1</text>
+<rect x="264" y="273" width="186.2" height="11.5" rx="2" fill="#94a3b8"/>
+<text x="456.2" y="282.5" font-size="9.8" font-weight="600" fill="#0f172a">43.7%</text>
+<rect x="264" y="287" width="331.4" height="11.5" rx="2" fill="#3b82f6"/>
+<text x="601.4" y="296.5" font-size="9.8" font-weight="600" fill="#0f172a">77.8%</text>
+<rect x="264" y="301" width="331.4" height="11.5" rx="2" fill="#f59e0b"/>
+<text x="601.4" y="310.5" font-size="9.8" font-weight="600" fill="#0f172a">77.8%</text>
+<rect x="264" y="315" width="412.4" height="11.5" rx="2" fill="#6d28d9"/>
+<text x="682.4" y="324.5" font-size="9.8" font-weight="600" fill="#0f172a">96.8%</text>
 </svg>

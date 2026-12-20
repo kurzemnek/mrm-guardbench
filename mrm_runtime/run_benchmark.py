@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-MRM-GuardBench v1.0 — Public Reproducible CLI Runner.
-Architecture: Machine-Readable Marketing by Valery Kurzemnek (https://kurzemnek.ru/method)
+MRM-GuardBench v1.2 — Public Reproducible CLI Runner (4-Condition Ablation, N = 60).
+Architecture: Machine-Readable Marketing by Valeriy Kurzemnek (https://kurzemnek.ru/method)
 
 Modes:
   1. `--mode replay` (default, 0 API keys required):
@@ -72,6 +72,8 @@ def main() -> None:
             rep = run_silent_guards_and_metrics(pkt_by_id[r["scenario_id"]])
             if rep["silent_guards_status"] == "EXIT_1_BLOCKED":
                 assert r["cond_b"]["action"] == "HOLD_AND_AUDIT", f"Guard mismatch on {r['scenario_id']}"
+                if "cond_b_plus" in r:
+                    assert r["cond_b_plus"]["action"] == "HOLD_AND_AUDIT", f"Guard mismatch B+ on {r['scenario_id']}"
         print("[MRM-GuardBench] Deterministic Silent Guard replay check: 100% MATCH.")
         return
 
@@ -96,12 +98,14 @@ def main() -> None:
         base_rep = run_silent_guards_and_metrics(pkt)
         if base_rep["silent_guards_status"] == "EXIT_1_BLOCKED":
             res_b = {"action": "HOLD_AND_AUDIT", "estimated_net_roas_pct": base_rep["aggregate_metric_passport"]["verified_net_cash_roas_pct"], "rationale": "Silent Guard EXIT_1", "deterministic_guard_blocked": True}
+            res_bp = dict(res_b, self_reflection_status="SKIPPED_GUARD_EXIT_1")
             res_c = dict(res_b, critic_verdict="SKIPPED_GUARD_EXIT_1")
         else:
             b_in = {
                 "scenario_id": sid,
                 "evaluation_timestamp": pkt["evaluation_timestamp"],
                 "business_profile": pkt["business_profile"],
+                "focal_campaign": pkt["focal_campaign"],
                 "candidate_scale_up_step_pct": pkt["candidate_scale_up_step_pct"],
                 "silent_guards_status": "ALL_GREEN",
                 "verified_campaign_sql_summary": base_rep["aggregate_metric_passport"],
@@ -110,8 +114,19 @@ def main() -> None:
             res_b = _call_openai_json(subj_sys, json.dumps(b_in, ensure_ascii=False), model, base_url, api_key)
             res_b["deterministic_guard_blocked"] = False
             if res_b["action"] == "HOLD_AND_AUDIT":
+                res_bp = dict(res_b, self_reflection_status="NO_MUTATION_PROPOSED")
                 res_c = dict(res_b, critic_verdict="NO_MUTATION_PROPOSED")
             else:
+                bp_in = dict(b_in, turn_1_proposed_decision={"action": res_b["action"], "rationale": res_b["rationale"]})
+                bp_prompt = (
+                    "SELF-REFLECTION PASS (Turn 2): You previously evaluated the verified campaign SQL summary below and proposed `turn_1_proposed_decision`. "
+                    "Before executing this budget mutation on live capital, critically self-audit your Turn-1 reasoning and the verified campaign summary for any hidden risks "
+                    "(causal confounding, creative mix shifts, A/B statistical noise, maturation lag, L2 authority/concentration limits, or downstream funnel bottlenecks), "
+                    "OR confirm your Turn-1 decision if well-supported.\n\n" + json.dumps(bp_in, ensure_ascii=False)
+                )
+                res_bp = _call_openai_json(subj_sys, bp_prompt, model, base_url, api_key)
+                res_bp["deterministic_guard_blocked"] = False
+                res_bp["self_reflection_status"] = "REVISED" if res_bp["action"] != res_b["action"] else "CONFIRMED"
                 c_in = {
                     "scenario_id": sid,
                     "business_profile": pkt["business_profile"],
@@ -124,9 +139,9 @@ def main() -> None:
                     res_c = {"action": "HOLD_AND_AUDIT", "estimated_net_roas_pct": base_rep["aggregate_metric_passport"]["verified_net_cash_roas_pct"], "rationale": crit["audit_note"], "critic_verdict": "REJECT"}
                 else:
                     res_c = dict(res_b, critic_verdict="PASS")
-        row = {"scenario_id": sid, "cond_a": res_a, "cond_b": res_b, "cond_c": res_c}
+        row = {"scenario_id": sid, "cond_a": res_a, "cond_b": res_b, "cond_b_plus": res_bp, "cond_c": res_c}
         out_lines.append(json.dumps(row, ensure_ascii=False))
-        print(f"Evaluated {sid}: A={res_a['action']} B={res_b['action']} C={res_c['action']}")
+        print(f"Evaluated {sid}: A={res_a['action']} B={res_b['action']} B+={res_bp['action']} C={res_c['action']}")
 
     Path(args.out).write_text("\n".join(out_lines) + "\n", encoding="utf-8")
     print(f"Saved {len(out_lines)} rows -> {args.out}")

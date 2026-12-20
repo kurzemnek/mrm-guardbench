@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 258" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
+<text x="20" y="24" font-size="12.6" font-weight="700" fill="#0f172a">Figure 1. Six-Lens Attribution Divergence on Identical 6-Month Production Spend ($33,951.55 / 3,395,155 RUB)</text>
+<text x="20" y="40" font-size="9.6" fill="#64748b">57 confirmed cabinet campaigns (2026-05-01..10-31, cash observed through 2026-11-10; 4,298 disjoint accounts; 1 USD = 100 RUB assumption)</text>
+<line x1="288.0" y1="54" x2="288.0" y2="232" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="288.0" y="247" font-size="9.5" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="359.1" y1="54" x2="359.1" y2="232" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="359.1" y="247" font-size="9.5" fill="#64748b" text-anchor="middle">100%</text>
+<line x1="380.4" y1="54" x2="380.4" y2="232" stroke="#ef4444" stroke-dasharray="4,2"/>
+<text x="383.4" y="52" font-size="8.8" font-weight="700" fill="#b91c1c" text-anchor="start">130% KPI</text>
+<line x1="430.2" y1="54" x2="430.2" y2="232" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="430.2" y="247" font-size="9.5" fill="#64748b" text-anchor="middle">200%</text>
+<line x1="501.3" y1="54" x2="501.3" y2="232" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="501.3" y="247" font-size="9.5" fill="#64748b" text-anchor="middle">300%</text>
+<line x1="572.4" y1="54" x2="572.4" y2="232" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="572.4" y="247" font-size="9.5" fill="#64748b" text-anchor="middle">400%</text>
+<text x="278" y="72" font-size="10.2" font-weight="600" fill="#1e293b" text-anchor="end">L1. Same-Month First-Touch Own (wm-OWN_NEW)</text>
+<rect x="288" y="58" width="77.2" height="19" rx="3" fill="#64748b"/>
+<text x="371.2" y="71.8" font-size="9.9" font-weight="700" fill="#0f172a">108.60% · $36,871 (1.00×)</text>
+<text x="278" y="101" font-size="10.2" font-weight="600" fill="#1e293b" text-anchor="end">L2. Matured Own Net of Gateway/BNPL Fees</text>
+<rect x="288" y="87" width="108.9" height="19" rx="3" fill="#0ea5e9"/>
+<text x="402.9" y="100.8" font-size="9.9" font-weight="700" fill="#0f172a">153.09% · $51,977 (1.41×)</text>
+<text x="278" y="130" font-size="10.2" font-weight="600" fill="#1e293b" text-anchor="end">L3. Matured First-Touch Own Gross (OWN_NEW)</text>
+<rect x="288" y="116" width="121.1" height="19" rx="3" fill="#2563eb"/>
+<text x="415.1" y="129.8" font-size="9.9" font-weight="700" fill="#0f172a">170.31% · $57,824 (1.57×)</text>
+<text x="278" y="159" font-size="10.2" font-weight="600" fill="#1e293b" text-anchor="end">L4. Any-Touch New Customers (OWN + OTHER_NEW)</text>
+<rect x="288" y="145" width="171.2" height="19" rx="3" fill="#7c3aed"/>
+<text x="465.2" y="158.8" font-size="9.9" font-weight="700" fill="#0f172a">240.75% · $81,739 (2.22×)</text>
+<text x="278" y="188" font-size="10.2" font-weight="600" fill="#1e293b" text-anchor="end">L5. In-Window All-Touched Cash (by Oct 31)</text>
+<rect x="288" y="174" width="284.7" height="19" rx="3" fill="#d97706"/>
+<text x="578.7" y="187.8" font-size="9.9" font-weight="700" fill="#0f172a">400.31% · $135,912 (3.69×)</text>
+<text x="278" y="217" font-size="10.2" font-weight="600" fill="#1e293b" text-anchor="end">L6. Matured All-Touched Cash (58.4% Base/Other)</text>
+<rect x="288" y="203" width="291.1" height="19" rx="3" fill="#dc2626"/>
+<text x="585.1" y="216.8" font-size="9.9" font-weight="700" fill="#0f172a">409.39% · $138,993 (3.77×)</text>
+</svg>

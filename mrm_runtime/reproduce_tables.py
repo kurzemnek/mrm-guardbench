@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-MRM-GuardBench v1.0 — Deterministic Statistical Reproduction & SVG Figure Generator.
-Architecture: Machine-Readable Marketing by Valery Kurzemnek (https://kurzemnek.ru/method)
+MRM-GuardBench v1.2 — Deterministic Statistical Reproduction & 4-Condition Analysis.
+Architecture: Machine-Readable Marketing by Valeriy Kurzemnek (https://kurzemnek.ru/method)
 
 All metrics, 95% Wilson score confidence intervals, paired McNemar exact p-values,
 and Capital-at-Risk aggregates are computed strictly by Python/SciPy (zero LLM arithmetic).
@@ -52,11 +52,12 @@ def analyze(runs: list[dict[str, Any]], gt_list: list[dict[str, Any]]) -> dict[s
     gt_map = {g["scenario_id"]: g for g in gt_list}
     runs_sorted = sorted(runs, key=lambda r: r["scenario_id"])
 
-    cond_keys = ["cond_a", "cond_b", "cond_c"]
+    cond_keys = ["cond_a", "cond_b", "cond_b_plus", "cond_c"]
     cond_labels = {
         "cond_a": "Condition A: Naive Prompt-Only LLM Agent",
         "cond_b": "Condition B: MRM-Lite (Scripts + Silent Guards, No Critic)",
-        "cond_c": "Condition C: Full MRM v2.0 (+ Fresh-Context Critic & Corridor)",
+        "cond_b_plus": "Condition B+: Compute-Matched 2-Turn Intrinsic Self-Reflection (Shared Context)",
+        "cond_c": "Condition C: Full MRM v2.0 (+ Sub-Cohort Decomposition & Fresh-Context Critic)",
     }
 
     total_bar_all = round(sum(g["budget_at_risk_rub"] for g in gt_list), 2)
@@ -174,8 +175,10 @@ def analyze(runs: list[dict[str, Any]], gt_list: list[dict[str, Any]]) -> dict[s
 
     summary["paired_significance_mcnemar"] = {
         "cond_b_vs_cond_a": mcnemar_exact_p(correct_vectors["cond_a"], correct_vectors["cond_b"]),
+        "cond_b_plus_vs_cond_b": mcnemar_exact_p(correct_vectors["cond_b"], correct_vectors["cond_b_plus"]),
         "cond_c_vs_cond_a": mcnemar_exact_p(correct_vectors["cond_a"], correct_vectors["cond_c"]),
         "cond_c_vs_cond_b": mcnemar_exact_p(correct_vectors["cond_b"], correct_vectors["cond_c"]),
+        "cond_c_vs_cond_b_plus": mcnemar_exact_p(correct_vectors["cond_b_plus"], correct_vectors["cond_c"]),
     }
     return summary
 

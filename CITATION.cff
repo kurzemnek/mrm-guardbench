@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use MRM-GuardBench or the Machine-Readable Marketing (MRM v2.0) runtime architecture in academic research or production agent engineering, please cite this preprint."
+title: "Silent Data Failures, Multi-Attribution Divergence, and Runtime Guardrails in Autonomous Ad-Spend Agents: Longitudinal Field Evidence and the MRM-GuardBench v1.2 Ablation Study"
+version: 1.2.0
+doi: 10.5281/zenodo.25429504
+date-released: 2026-12-20
+url: "https://kurzemnek.github.io/mrm-guardbench/"
+repository-code: "https://github.com/kurzemnek/mrm-guardbench"
+license: MIT
+authors:
+  - family-names: "Kurzemnek"
+    given-names: "Valeriy"
+    affiliation: "Machine-Readable Marketing Lab; Zerocoder"
+keywords:
+  - "Machine-Readable Marketing"
+  - "Autonomous AI Agents"
+  - "Runtime Guardrails"
+  - "Multi-Attribution Divergence"
+  - "Silent Data Failures"
+  - "Fresh-Context Critic"
+  - "LLM Self-Correction"
+  - "MRM-GuardBench"
+preferred-citation:
+  type: report
+  title: "Silent Data Failures, Multi-Attribution Divergence, and Runtime Guardrails in Autonomous Ad-Spend Agents: Longitudinal Field Evidence and the MRM-GuardBench v1.2 Ablation Study"
+  authors:
+    - family-names: "Kurzemnek"
+      given-names: "Valeriy"
+      affiliation: "Machine-Readable Marketing Lab; Zerocoder"
+  institution:
+    name: "Machine-Readable Marketing Lab; Zerocoder"
+  number: "MRM-WP-2026-01-v1.2"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25429504"
+  url: "https://doi.org/10.5281/zenodo.25429504"

@@ -1,6 +1,6 @@
 # CANON.md — Экономический паспорт и границы полномочий
 
-> Architecture: Machine-Readable Marketing by Valery Kurzemnek (https://kurzemnek.ru/method)
+> Architecture: Machine-Readable Marketing by Valeriy Kurzemnek (https://kurzemnek.ru/method)
 
 ## 1. Главная единица счёта (`Money Spine`)
 - **Целевой показатель:** `Net Cash ROAS (%)` по **уникальным новым клиентам (`new_people`)**, поступившим в фактическую кассу/эквайринг за вычетом НДС и проведённых возвратов.
