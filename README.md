@@ -1,5 +1,7 @@
 # MRM-GuardBench v1.2 & Machine-Readable Marketing Standard Specification
 
+> **Author & Academic Index (`Valeriy Kurzemnek`):** [ORCID `0009-0004-4620-8541`](https://orcid.org/0009-0004-4620-8541) · [Google Scholar](https://scholar.google.com/citations?user=Uky5-0kAAAAJ) · [SSRN Author `14392028`](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=14392028) · [SSRN Abstract `7848179`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7848179)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25429504.svg)](https://doi.org/10.5281/zenodo.25429504) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
 > **Official CERN / Zenodo Preprint Concept DOI (All Versions):** [10.5281/zenodo.25429504](https://doi.org/10.5281/zenodo.25429504) *(v1.2.0 Preprint: [`10.5281/zenodo.25444351`](https://doi.org/10.5281/zenodo.25444351); v1.1.0: `10.5281/zenodo.25431236`; v1.0.0: `10.5281/zenodo.25429505`)*  

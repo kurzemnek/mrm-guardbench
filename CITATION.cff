@@ -10,6 +10,7 @@ license: MIT
 authors:
   - family-names: "Kurzemnek"
     given-names: "Valeriy"
+    orcid: "https://orcid.org/0009-0004-4620-8541"
     affiliation: "Machine-Readable Marketing Lab; Zerocoder"
 keywords:
   - "Machine-Readable Marketing"
@@ -26,6 +27,7 @@ preferred-citation:
   authors:
     - family-names: "Kurzemnek"
       given-names: "Valeriy"
+    orcid: "https://orcid.org/0009-0004-4620-8541"
       affiliation: "Machine-Readable Marketing Lab; Zerocoder"
   institution:
     name: "Machine-Readable Marketing Lab; Zerocoder"
