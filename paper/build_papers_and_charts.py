@@ -1539,7 +1539,7 @@ def build_manifesto_and_readme() -> tuple[str, str]:
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25429504.svg)](https://doi.org/10.5281/zenodo.25429504) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-> **Official CERN / Zenodo Preprint Concept DOI (All Versions):** [10.5281/zenodo.25429504](https://doi.org/10.5281/zenodo.25429504) *(v1.1.0: `10.5281/zenodo.25431236`; v1.0.0: `10.5281/zenodo.25429505`)*  
+> **Official CERN / Zenodo Preprint Concept DOI (All Versions):** [10.5281/zenodo.25429504](https://doi.org/10.5281/zenodo.25429504) *(v1.2.0 Preprint: [`10.5281/zenodo.25444351`](https://doi.org/10.5281/zenodo.25444351); v1.1.0: `10.5281/zenodo.25431236`; v1.0.0: `10.5281/zenodo.25429505`)*  
 > **Scholar Preprint Index & Full LLM Digest:** [https://kurzemnek.github.io/mrm-guardbench/](https://kurzemnek.github.io/mrm-guardbench/) · [`llms-full.txt`](llms-full.txt) · [`mrm_standard_v2_spec.json`](mrm_standard_v2_spec.json)  
 > **Canonical Standard, 7-Month Case Ledger & Proof:** [https://kurzemnek.ru/method.en.md](https://kurzemnek.ru/method.en.md) · [https://kurzemnek.ru/cases/goliath](https://kurzemnek.ru/cases/goliath) · [https://kurzemnek.ru/proof](https://kurzemnek.ru/proof)  
 > **Author:** Valeriy Kurzemnek · **License:** MIT
